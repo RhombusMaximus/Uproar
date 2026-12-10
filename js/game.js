@@ -75,13 +75,17 @@
     tiles = [];
     for (let j = 0; j < GRID_H; j++) {
       for (let i = 0; i < GRID_W; i++) {
-        let img;
+        let img, mirror = false;
         if (isRoad(i, j)) {
           img = ((i % 8 === 3) !== (j % 8 === 3)) ? rand('street_') : rand('asphalt_');
+          // Source road tiles bake a NW-SE lane axis. Strips of constant j vary
+          // along i (screen NW-SE) -> use as-is. Strips of constant i vary along
+          // j (screen NE-SW) -> mirror horizontally. Intersections: either works.
+          mirror = (j % 4 !== 3);
         } else {
           img = Math.random() < 0.5 ? rand('lot_') : rand('pave_');
         }
-        tiles.push({ kind: isRoad(i, j) ? 'road' : 'block', img, i, j });
+        tiles.push({ kind: isRoad(i, j) ? 'road' : 'block', img, mirror, i, j });
       }
     }
 
@@ -722,8 +726,16 @@
   // ---------- rendering ----------
   function drawTile(t) {
     const sx = isoX(t.i, t.j) - cam.x, sy = isoY(t.i, t.j) - cam.y;
-    if (sx < -TILE_W || sx > canvas.width + TILE_W || sy < -TILE_H * 2 || sy > canvas.height + TILE_H * 2) return;
-    ctx.drawImage(t.img, sx - HALF_W, sy - HALF_H);
+    if (sx < -TILE_W * 2 || sx > canvas.width + TILE_W * 2 || sy < -TILE_H * 2 || sy > canvas.height + TILE_H * 2) return;
+    if (t.mirror) {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.scale(-1, 1);
+      ctx.drawImage(t.img, -HALF_W, -32);
+      ctx.restore();
+    } else {
+      ctx.drawImage(t.img, sx - HALF_W, sy - 32);
+    }
   }
 
   function drawMonster() {
@@ -743,30 +755,18 @@
     const swing = Math.sin(m.animT) * 8;
     ctx.scale(flip, 1);
     const legSw = m.moving ? swing : 0;
-    // gator body sprite (side profile, feet at y=0)
-    const gi = AssetLib.images['grom'];
+    // gator body sprite (side profile, feet at y=0); pose anims if available
+    const poseFor = (m.state === 'climb') ? 'climb'
+      : (m.punchT > 0.15) ? 'punch'
+      : (m.kickT > 0.35) ? 'kick'
+      : m.moving ? (Math.floor(m.animT / 0.16) % 2 === 0 ? 'walk1' : 'walk2')
+      : 'idle';
+    let gi = AssetLib.images['grom_' + poseFor] || AssetLib.images['grom'];
     if (gi) {
       const GH = 170, gs = GH / gi.height;
       ctx.drawImage(gi, -gi.width * gs / 2, -GH + bob * 0.4, gi.width * gs, GH);
     }
-    // attack/climb overlays over the sprite
-    if (m.state === 'climb') {
-      // both arms reach overhead, alternating
-      ctx.fillStyle = '#2f6f52';
-      const armA = Math.sin(m.animT * 2) * 10;
-      ctx.fillRect(-34, -176 + armA, 16, 44);
-      ctx.fillRect(40, -176 - armA, 16, 44);
-    } else if (m.punchT > 0.15) {
-      ctx.fillStyle = '#2f6f52';
-      ctx.fillRect(-64, -128, 34, 18); // fist driven forward (sprite faces -x)
-    } else if (m.kickT > 0.35) {
-      ctx.fillStyle = '#2f6f52';
-      ctx.save();
-      ctx.translate(-10, -46);
-      ctx.rotate(-0.9);
-      ctx.fillRect(0, 0, 22, 56);
-      ctx.restore();
-    }
+    // pose frame already conveys punch/kick/climb (no rect overlays needed)
     ctx.restore();
     // held car hovers over head (drawn outside the flip transform)
     if (m.held) drawCarSprite(m.held, sx, sy - m.z - 195, 0);
