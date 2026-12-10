@@ -20,11 +20,14 @@ def trim(im):
 # ---- 1. Isometric diamond floor/road tiles from PHC_Floors&Roads.png ----
 # Sheet grid: 16 x 6 cells of 256x256; diamond content band ~ y+56..y+212 (verified via alpha runs)
 floors = Image.open(f"{SRC}/city/PHC_Floors&Roads.png").convert("RGBA")
-TW, TH = 128, 78  # output tile size (half scale)
+TW, TH = 128, 68  # half-scale: 2:1 diamond top face (64px) + 4px curb lip below
+# Measured source geometry: diamond top face y64..191 (256x128), curb lip to y199.
+# Crop band y64..200 so the diamond's center sits at exactly half the band height.
+DEF_Y0, DEF_Y1 = 64, 200
 def save_tile(row, col, name, count=8):
     for i in range(count):
         c = col + i
-        cell = floors.crop((c * 256, row * 256 + 56, (c + 1) * 256, row * 256 + 212))
+        cell = floors.crop((c * 256, row * 256 + DEF_Y0, (c + 1) * 256, row * 256 + DEF_Y1))
         cell = cell.resize((TW, TH), Image.Resampling.NEAREST)
         cell.save(f"{OUT}/city/{name}{i}.png")
         manifest["roads"][f"{name}{i}"] = {"file": f"assets/city/{name}{i}.png", "w": TW, "h": TH}

@@ -10,7 +10,7 @@
   const goText = document.getElementById('goText');
 
   // ---------- constants (asset-derived, see tools/prep_assets.py) ----------
-  const TILE_W = 128, TILE_H = 78;          // half-scale iso diamond tiles
+  const TILE_W = 128, TILE_H = 64;          // half-scale 2:1 iso diamond (true tile pitch)
   const HALF_W = TILE_W / 2, HALF_H = TILE_H / 2;
   const GRID_W = 20, GRID_H = 14;
   const PED_SCALE = 1.7;                    // human frames are 56x40

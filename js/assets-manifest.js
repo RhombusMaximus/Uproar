@@ -395,162 +395,162 @@ window.ASSET_MANIFEST = {
   "lot_0": {
    "file": "assets/city/lot_0.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "lot_1": {
    "file": "assets/city/lot_1.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "lot_2": {
    "file": "assets/city/lot_2.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "lot_3": {
    "file": "assets/city/lot_3.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "lot_4": {
    "file": "assets/city/lot_4.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "lot_5": {
    "file": "assets/city/lot_5.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "lot_6": {
    "file": "assets/city/lot_6.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "lot_7": {
    "file": "assets/city/lot_7.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "pave_0": {
    "file": "assets/city/pave_0.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "pave_1": {
    "file": "assets/city/pave_1.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "pave_2": {
    "file": "assets/city/pave_2.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "pave_3": {
    "file": "assets/city/pave_3.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "pave_4": {
    "file": "assets/city/pave_4.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "pave_5": {
    "file": "assets/city/pave_5.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "pave_6": {
    "file": "assets/city/pave_6.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "pave_7": {
    "file": "assets/city/pave_7.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "street_0": {
    "file": "assets/city/street_0.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "street_1": {
    "file": "assets/city/street_1.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "street_2": {
    "file": "assets/city/street_2.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "street_3": {
    "file": "assets/city/street_3.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "street_4": {
    "file": "assets/city/street_4.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "street_5": {
    "file": "assets/city/street_5.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "street_6": {
    "file": "assets/city/street_6.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "street_7": {
    "file": "assets/city/street_7.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "asphalt_0": {
    "file": "assets/city/asphalt_0.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "asphalt_1": {
    "file": "assets/city/asphalt_1.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "asphalt_2": {
    "file": "assets/city/asphalt_2.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "asphalt_3": {
    "file": "assets/city/asphalt_3.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "asphalt_4": {
    "file": "assets/city/asphalt_4.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "asphalt_5": {
    "file": "assets/city/asphalt_5.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "asphalt_6": {
    "file": "assets/city/asphalt_6.png",
    "w": 128,
-   "h": 78
+   "h": 68
   },
   "asphalt_7": {
    "file": "assets/city/asphalt_7.png",
    "w": 128,
-   "h": 78
+   "h": 68
   }
  }
 };
