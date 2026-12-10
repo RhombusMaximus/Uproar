@@ -1,0 +1,897 @@
+// UPROAR — isometric monster-crushes-city MVP. Plain canvas, no frameworks.
+/* global window, ASSET_MANIFEST, AssetLib */
+(function () {
+  'use strict';
+
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const overlay = document.getElementById('overlay');
+  const overlayText = document.getElementById('overlayText');
+  const goText = document.getElementById('goText');
+
+  // ---------- constants (asset-derived, see tools/prep_assets.py) ----------
+  const TILE_W = 128, TILE_H = 78;          // half-scale iso diamond tiles
+  const HALF_W = TILE_W / 2, HALF_H = TILE_H / 2;
+  const GRID_W = 20, GRID_H = 14;
+  const PED_SCALE = 1.7;                    // human frames are 56x40
+  const CAR_SCALE = 0.45;                   // car frames are 100..128 px
+  const DIRS = [ // screen-space facing vectors, index = sprite row (S,SW,W,NW,N,NE,E,SE)
+    [0, 1], [-0.707, 0.707], [-1, 0], [-0.707, -0.707], [0, -1], [0.707, -0.707], [1, 0], [0.707, 0.707]
+  ];
+
+  const M = window.ASSET_MANIFEST;
+
+  // ---------- state ----------
+  const state = {
+    mode: 'title',            // title | play | paused | over | won
+    score: 0,
+    health: 100,
+    buildingsTotal: 0,
+    shake: 0,
+    time: 0
+  };
+  const keys = {};
+  let tiles = [];             // {kind:'road'|'block', img}
+  let buildings = [];
+  let props = [];
+  let cars = [];
+  let peds = [];
+  let particles = [];
+  let floaters = [];          // score popups {x,y,txt,life,color}
+  let monster = null;
+  let police = null;
+  let cam = { x: 0, y: 0 };
+  let helpVisible = true;
+
+  // ---------- iso helpers ----------
+  function isoX(i, j) { return (i - j) * HALF_W; }
+  function isoY(i, j) { return (i + j) * HALF_H; }
+  function screenToIso(sx, sy) {
+    return { i: (sx / 64 + sy / 39) / 2, j: (sy / 39 - sx / 64) / 2 };
+  }
+  // convert a screen-space direction into world (tile) delta rates
+  function worldStep(sx, sy, spd, dt) {
+    return { wi: (sx / 64 + sy / 39) / 2 * spd * dt, wj: (sy / 39 - sx / 64) / 2 * spd * dt };
+  }
+  function dirFromVec(vx, vy) {
+    let best = 0, bd = -Infinity;
+    for (let d = 0; d < 8; d++) {
+      const dot = DIRS[d][0] * vx + DIRS[d][1] * vy;
+      if (dot > bd) { bd = dot; best = d; }
+    }
+    return best;
+  }
+
+  // ---------- world generation ----------
+  const CIVILIAN_CARS = ['PixelWheels_Ferrari_Red', 'PixelWheels_Ferrari_Yellow', 'PixelWheels_Ferrari_Green',
+    'PixelWheels_Dodge_Red', 'PixelWheels_Dodge_Blue', 'PixelWheels_Porsche_Red', 'PixelWheels_Taxi',
+    'PixelWheels_Ambulance', 'PixelWheels_OldVan', 'PixelWheels_IceCreamVan', 'PixelWheels_PickUp'];
+
+  function isRoad(i, j) { return (i % 4 === 3) || (j % 4 === 3); }
+
+  function genWorld() {
+    tiles = [];
+    for (let j = 0; j < GRID_H; j++) {
+      for (let i = 0; i < GRID_W; i++) {
+        let img;
+        if (isRoad(i, j)) {
+          img = ((i % 8 === 3) !== (j % 8 === 3)) ? rand('street_') : rand('asphalt_');
+        } else {
+          img = Math.random() < 0.5 ? rand('lot_') : rand('pave_');
+        }
+        tiles.push({ kind: isRoad(i, j) ? 'road' : 'block', img, i, j });
+      }
+    }
+
+    // buildings: one per block (blocks are the 3x3 interior between road strips)
+    buildings = [];
+    const bnames = Object.keys(M.buildings ? M.buildings : []);
+    for (let bi = 0; bi * 4 + 2 < GRID_W; bi++) {
+      for (let bj = 0; bj * 4 + 2 < GRID_H; bj++) {
+        if (Math.random() < 0.15) continue; // empty lot with props
+        const bx = bi * 4, by = bj * 4;
+        const b = placeBuilding(bx, by, 2, 2);
+        if (b) buildings.push(b);
+        // some blocks get a second small building
+        if (Math.random() < 0.35) {
+          const b2 = placeBuilding(bx + 2, by + 2, 1, 2, [b]);
+          if (b2) buildings.push(b2);
+        }
+      }
+    }
+    state.buildingsTotal = buildings.length;
+
+    // props sprinkled on block edges (never on building footprints)
+    props = [];
+    const propNames = ['Tree_1', 'Bench_Wooden', 'Hydrant_1', 'Wheelie_Bin_1A', 'Street_Light_1',
+      'Dumpster_1', 'Traffic_Light_1', 'Billboard_1', 'Palm_1', 'Carton_Box_1'];
+    for (let n = 0; n < 60; n++) {
+      const i = (Math.random() * GRID_W) | 0, j = (Math.random() * GRID_H) | 0;
+      if (isRoad(i, j) || insideBuilding(i, j)) continue;
+      const name = propNames[(Math.random() * propNames.length) | 0];
+      const img = AssetLib.images['prop_' + name];
+      if (!img) continue;
+      props.push({ x: isoX(i, j) + rnd(-30, 30), y: isoY(i, j) + rnd(-14, 14), img, s: 1 });
+    }
+
+    // parked cars along road strips (14 cars placed on road tiles)
+    cars = [];
+    for (let n = 0; n < 14; n++) placeParkedCar();
+
+    // pedestrians on roads/sidewalks
+    peds = [];
+    for (let n = 0; n < 18; n++) spawnPed(true);
+
+    particles = [];
+    floaters = [];
+    setupPolice();
+    // spawn the monster on a road tile near the city center (roads are always walkable)
+    let mi = GRID_W / 2, mj = GRID_H / 2;
+    outer: for (let rad = 0; rad < 8; rad++) {
+      for (let a = 0; a < 16; a++) {
+        const ci = Math.round(GRID_W / 2 + Math.cos(a / 16 * Math.PI * 2) * rad);
+        const cj = Math.round(GRID_H / 2 + Math.sin(a / 16 * Math.PI * 2) * rad);
+        if (ci > 0 && cj > 0 && ci < GRID_W && cj < GRID_H && isRoad(ci, cj)) { mi = ci + 0.5; mj = cj + 0.5; break outer; }
+      }
+    }
+    monster = {
+      i: mi, j: mj, dir: 0, animT: 0, state: 'idle',
+      punchT: 0, kickT: 0, held: null, eatT: 0, moving: false
+    };
+    cam.x = isoX(monster.i, monster.j) - canvas.width / 2;
+    cam.y = isoY(monster.i, monster.j) - canvas.height / 2;
+  }
+
+  function rand(prefix) { // pick random preloaded tile image named prefix<k>
+    let n = 0;
+    while (AssetLib.images['tile_' + prefix + n]) n++;
+    return AssetLib.images['tile_' + prefix + ((Math.random() * n) | 0)];
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function placeBuilding(bx, by, fw, fh, avoid) {
+    const idx = (Math.random() * M.buildings.length) | 0;
+    for (let t = 0; t < 4; t++) {
+      const cand = (idx + t) % M.buildings.length;
+      const ok = true;
+      if (avoid) for (const o of avoid) if (o && rectOverlap(bx, by, fw, fh, o)) ok = false;
+      if (!ok) continue;
+      const info = M.buildings[cand];
+      const hp = Math.round(60 + info.h * 1.2);
+      return { imgIndex: cand, bx, by, fw, fh, hp, maxHp: hp, dead: false,
+        fallT: 0, cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
+    }
+    return null;
+  }
+  function rectOverlap(ax, ay, aw, ah, o) {
+    return ax < o.bx + o.fw && ax + aw > o.bx && ay < o.by + o.fh && ay + ah > o.by;
+  }
+  function buildingAt(i, j) {
+    for (const b of buildings) {
+      if (i >= b.bx && i < b.bx + b.fw && j >= b.by && j < b.by + b.fh) return b;
+    }
+    return null;
+  }
+  function insideBuilding(i, j) { return !!buildingAt(Math.floor(i), Math.floor(j)); }
+
+  function placeParkedCar() {
+    for (let t = 0; t < 40; t++) {
+      const i = (Math.random() * GRID_W) | 0, j = (Math.random() * GRID_H) | 0;
+      if (!isRoad(i, j)) continue;
+      const dirVert = (i % 4 === 3) && !(j % 4 === 3); // north-south strip vs east-west strip
+      const name = CIVILIAN_CARS[(Math.random() * CIVILIAN_CARS.length) | 0];
+      const info = M.cars[name];
+      if (!info || !AssetLib.images['car_' + name]) continue;
+      cars.push({ name, info, img: AssetLib.images['car_' + name],
+        i: i + 0.5 + (dirVert ? rnd(-0.15, 0.15) : 0), j: j + 0.5 + (dirVert ? 0 : rnd(-0.15, 0.15)),
+        vert: dirVert, held: false, flying: false, vx: 0, vy: 0, z: 0, dead: false });
+      return;
+    }
+  }
+
+  function spawnPed(anywhere) {
+    let i, j, t = 0;
+    do { i = Math.random() * GRID_W; j = Math.random() * GRID_H; }
+    while (insideBuilding(i, j) && ++t < 30);
+    peds.push({ i, j, dir: (Math.random() * 8) | 0, animT: 0, state: 'wander',
+      speed: rnd(0.5, 0.9), deadT: 0, vx: 0, vy: 0 });
+  }
+
+  function setupPolice() {
+    police = { i: 3.5, j: 0.5, dir: 4, speed: 0, img: AssetLib.images['car_PixelWheels_PoliceCar'],
+      lightsImg: AssetLib.images['car_PixelWheels_PoliceCar_Lights'],
+      info: M.cars['PixelWheels_PoliceCar'], dead: false, respawn: 0 };
+  }
+
+  // ---------- input ----------
+  window.addEventListener('keydown', (e) => {
+    keys[e.code] = true;
+    if (e.code === 'Enter' && state.mode === 'title') startGame();
+    if (e.code === 'KeyR') startGame();
+    if (e.code === 'KeyH' && state.mode !== 'title') toggleHelp();
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+  });
+  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+  canvas.addEventListener('mousedown', () => { if (state.mode === 'title') startGame(); else if (state.mode === 'won' || state.mode === 'over') startGame(); });
+
+  function toggleHelp() {
+    if (state.mode === 'paused') { state.mode = 'play'; overlay.classList.add('hidden'); return; }
+    if (state.mode === 'play') {
+      state.mode = 'paused';
+      overlayText.textContent = 'PAUSED\n\n' + overlayText.dataset.help;
+      goText.textContent = '— H TO RESUME —';
+      overlay.classList.remove('hidden');
+    }
+  }
+  function startGame() {
+    overlay.classList.add('hidden');
+    state.mode = 'play';
+    state.score = 0;
+    state.health = 100;
+    state.time = 0;
+    genWorld();
+  }
+
+  // ---------- update ----------
+  function collideWorld(ni, nj) {
+    const r = 0.28;
+    for (const di of [-r, r]) for (const dj of [-r, r]) {
+      if (ni + di < 0.2 || nj + dj < 0.2 || ni + di > GRID_W - 0.2 || nj + dj > GRID_H - 0.2) return true;
+      const b = buildingAt(Math.floor(ni + di), Math.floor(nj + dj));
+      if (b && !b.dead) return true;
+    }
+    return false;
+  }
+
+  function updateMonster(dt) {
+    const m = monster;
+    let sx = 0, sy = 0;
+    if (keys.KeyW || keys.ArrowUp) sy -= 1;
+    if (keys.KeyS || keys.ArrowDown) sy += 1;
+    if (keys.KeyA || keys.ArrowLeft) sx -= 1;
+    if (keys.KeyD || keys.ArrowRight) sx += 1;
+    m.moving = sx !== 0 || sy !== 0;
+    if (m.moving) {
+      const len = Math.hypot(sx, sy); sx /= len; sy /= len;
+      m.dir = dirFromVec(sx, sy);
+      const w = worldStep(sx, sy, 300, dt);
+      if (!collideWorld(m.i + w.wi, m.j)) m.i += w.wi;
+      if (!collideWorld(m.i, m.j + w.wj)) m.j += w.wj;
+      m.animT += dt * 9;
+      m.state = 'walk';
+    } else { m.animT += dt * 3; m.state = 'idle'; }
+
+    m.punchT = Math.max(0, m.punchT - dt);
+    m.kickT = Math.max(0, m.kickT - dt);
+    if ((keys.KeyZ || keys.KeyJ) && m.punchT <= 0) { doAttack('punch'); m.punchT = 0.38; }
+    if ((keys.KeyX || keys.KeyK) && m.kickT <= 0) { doAttack('kick'); m.kickT = 0.65; }
+
+    // interaction: grab / throw / eat
+    if (keys.KeyE) { keys.KeyE = false; interact(); }
+
+    // squish pedestrians by walking over them (only if they aren't about to be eaten)
+    for (const p of peds) {
+      if (p.state === 'dead' || p.state === 'eaten') continue;
+      if (Math.hypot(p.i - m.i, p.j - m.j) < 0.55) { if (monster.eatT <= 0) squishPed(p, false); }
+    }
+  }
+
+  function facingWorld() {
+    const m = monster;
+    const d = DIRS[m.dir];
+    return { i: (d[0] / 64 + d[1] / 39) / 2, j: (d[1] / 39 - d[0] / 64) / 2 };
+  }
+
+  function doAttack(kind) {
+    const m = monster;
+    const dmg = kind === 'kick' ? 60 : 32;
+    const reach = kind === 'kick' ? 1.15 : 0.9;
+    const fw = facingWorld();
+    const fl = Math.hypot(fw.i, fw.j) || 1;
+    const hx = m.i + fw.i / fl * reach, hy = m.j + fw.j / fl * reach;
+    m.state = kind;
+    state.shake = kind === 'kick' ? 7 : 4;
+    let hit = false;
+    // buildings (compare in screen space, hit point slightly above ground)
+    let bestB = null, bd = 1e9;
+    for (const b of buildings) {
+      if (b.dead) continue;
+      const dx = b.cx - isoX(hx, hy), dy = b.cy + 30 - isoY(hx, hy);
+      const d = Math.hypot(dx / (TILE_W / 2), dy / (TILE_H / 2));
+      const tol = kind === 'kick' ? 1.9 : 1.55;
+      if (d < tol && d < bd) { bd = d; bestB = b; }
+    }
+    if (bestB) {
+      damageBuilding(bestB, dmg, isoX(hx, hy), isoY(hx, hy) + 20);
+      hit = true;
+    }
+    // police
+    if (police && !police.dead) {
+      const d = Math.hypot(police.i - hx, police.j - hy);
+      if (d < 1.1) { destroyPolice(); hit = true; }
+    }
+    // pedestrians in the arc
+    for (const p of peds) {
+      if (p.state !== 'wander' && p.state !== 'flee') continue;
+      if (Math.hypot(p.i - hx, p.j - hy) < 0.7) { squishPed(p, true); hit = true; }
+    }
+    // puff even on miss
+    puff(isoX(hx, hy), isoY(hx, hy) + 10, hit ? 14 : 5, hit ? '#ffd166' : '#8a8f98');
+    if (hit) addFloater(isoX(hx, hy), isoY(hx, hy) - 30, kind === 'kick' ? 'KICK!' : 'SMASH!', '#ff5f5f');
+  }
+
+  function damageBuilding(b, dmg, px, py) {
+    b.hp -= dmg;
+    state.score += dmg;
+    for (let n = 0; n < 10; n++) debris(px + rnd(-20, 20), py - rnd(10, 60), '#c9a17b');
+    if (b.hp <= 0 && !b.dead) collapseBuilding(b);
+  }
+
+  function collapseBuilding(b) {
+    b.dead = true;
+    b.fallT = 0;
+    state.score += 500;
+    state.shake = 12;
+    for (let n = 0; n < 40; n++) {
+      debris(b.cx + rnd(-60, 60), b.cy + rnd(-40, 40), ['#8a8f98', '#6e7278', '#c9a17b', '#4d4037'][(Math.random() * 4) | 0]);
+    }
+    addFloater(b.cx, b.cy - 80, '+500 CRUNCH!', '#ffd166');
+    // kill everything under the rubble
+    for (const p of peds) {
+      if (p.state !== 'dead' && p.i > b.bx - 0.3 && p.i < b.bx + b.fw + 0.3 && p.j > b.by - 0.3 && p.j < b.by + b.fh + 0.3) squishPed(p, true);
+    }
+  }
+
+  function destroyPolice() {
+    police.dead = true;
+    police.respawn = 6;
+    state.score += 1000;
+    puff(isoX(police.i, police.j), isoY(police.i, police.j) - 10, 30, '#ffb703');
+    addFloater(isoX(police.i, police.j), isoY(police.i, police.j) - 40, '+1000 SIREN SOUP', '#7dff5a');
+    state.shake = 10;
+  }
+
+  function interact() {
+    const m = monster;
+    if (m.held) { throwCar(); return; }
+    // grab nearest car
+    let best = null, bd = 1.3;
+    for (const c of cars) {
+      if (c.held || c.flying) continue;
+      const d = Math.hypot(c.i - m.i, c.j - m.j);
+      if (d < bd) { bd = d; best = c; }
+    }
+    if (best) {
+      best.held = true;
+      m.held = best;
+      addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 130, 'GRABBED!', '#7dff5a');
+      return;
+    }
+    // eat nearest ped
+    let bp = null, pd = 1.2;
+    for (const p of peds) {
+      if (p.state !== 'wander' && p.state !== 'flee') continue;
+      const d = Math.hypot(p.i - m.i, p.j - m.j);
+      if (d < pd) { pd = d; bp = p; }
+    }
+    if (bp) {
+      bp.state = 'eaten';
+      state.score += 300;
+      m.eatT = 0.4;
+      addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 120, 'YUM +300', '#7dff5a');
+      puff(isoX(bp.i, bp.j), isoY(bp.i, bp.j), 8, '#c1121f');
+      return;
+    }
+    addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 110, 'nothing to grab/eat', '#9aa0a6');
+  }
+
+  function throwCar() {
+    const m = monster;
+    const c = m.held;
+    if (!c) return;
+    c.held = false;
+    m.held = null;
+    c.flying = true;
+    const fw = facingWorld();
+    const fl = Math.hypot(fw.i, fw.j) || 1;
+    c.vx = fw.i / fl * 9; c.vy = fw.j / fl * 9;   // tiles/s along facing
+    c.z = 60;
+    state.shake = 4;
+  }
+
+  function updateCars(dt) {
+    for (const c of cars) {
+      if (c.flying) {
+        c.i += c.vx * dt; c.j += c.vy * dt;
+        c.z -= 140 * dt;
+        // building hit
+        const b = buildingAt(Math.floor(c.i), Math.floor(c.j));
+        if (b && !b.dead && c.z < 30) {
+          damageBuilding(b, 130, isoX(c.i, c.j), isoY(c.i, c.j) - 20);
+          c.flying = false; c.z = 0;
+          state.shake = 8;
+          addFloater(isoX(c.i, c.j), isoY(c.i, c.j) - 40, 'CRUNCH!', '#ff5f5f');
+        }
+        if (c.z <= 0) {
+          c.z = 0; c.flying = false;
+          for (const p of peds) {
+            if (p.state !== 'dead' && p.state !== 'eaten' && Math.hypot(p.i - c.i, p.j - c.j) < 0.5) squishPed(p, true);
+          }
+          puff(isoX(c.i, c.j), isoY(c.i, c.j), 12, '#8a8f98');
+          state.shake = 5;
+        }
+        c.i = Math.max(0.2, Math.min(GRID_W - 0.2, c.i));
+        c.j = Math.max(0.2, Math.min(GRID_H - 0.2, c.j));
+      }
+    }
+  }
+
+  function updatePolice(dt) {
+    const p = police;
+    if (!p) return;
+    if (p.dead) {
+      p.respawn -= dt;
+      if (p.respawn <= 0) { p.dead = false; p.i = 0.5; p.j = (Math.random() * GRID_H) | 0; }
+      return;
+    }
+    const distMon = Math.hypot(monster.i - p.i, monster.j - p.j);
+    const speed = distMon < 2.2 ? 70 : 160;
+    let ni = p.i, nj = p.j;
+    const d = DIRS[p.dir];
+    // world dir from screen dir
+    const w = worldStep(d[0], d[1], speed, dt);
+    ni += w.wi; nj += w.wj;
+    const onRoad = isRoad(Math.floor(ni), Math.floor(nj));
+    if (onRoad) { p.i = ni; p.j = nj; }
+    else {
+      // intersection: pick new direction that keeps on road
+      const cands = [];
+      for (let k = 0; k < 4; k++) {
+        const dd = DIRS[[0, 2, 4, 6][k]];
+        const w = worldStep(dd[0], dd[1], 1, 1);
+        if (isRoad(Math.floor(p.i + w.wi), Math.floor(p.j + w.wj))) cands.push([0, 2, 4, 6][k]);
+      }
+      p.dir = cands.length ? cands[(Math.random() * cands.length) | 0] : (p.dir + 4) % 8;
+    }
+    // siren damages the monster when very close
+    if (distMon < 1.6) {
+      state.health -= 10 * dt;
+      if (state.health <= 0 && state.mode === 'play') gameOver();
+    }
+  }
+
+  function updatePeds(dt) {
+    for (const p of peds) {
+      if (p.state === 'eaten') continue;
+      if (p.state === 'dead') { p.deadT += dt; continue; }
+      const dm = Math.hypot(monster.i - p.i, monster.j - p.j);
+      if (dm < 3.0) p.state = 'flee'; else if (p.state === 'flee' && dm > 5) p.state = 'wander';
+      let sp = p.speed;
+      if (p.state === 'flee') {
+        const fl = dm || 1;
+        p.dir = dirFromVec((p.i - monster.i) / fl, (p.j - monster.j) / fl);
+        sp = 1.6;
+      } else if (Math.random() < 0.01) {
+        p.dir = (Math.random() * 8) | 0;
+      }
+      const d = DIRS[p.dir];
+      const w = worldStep(d[0], d[1], sp * 100, dt);
+      const ni = p.i + w.wi, nj = p.j + w.wj;
+
+      if (!collideWorld(ni, nj)) { p.i = ni; p.j = nj; } else p.dir = (Math.random() * 8) | 0;
+      p.animT += dt * (p.state === 'flee' ? 11 : 6);
+    }
+  }
+
+  function squishPed(p, byAttack) {
+    p.state = 'dead';
+    p.deadT = 0;
+    state.score += byAttack ? 150 : 100;
+    puff(isoX(p.i, p.j), isoY(p.i, p.j), 10, '#c1121f');
+    addFloater(isoX(p.i, p.j), isoY(p.i, p.j) - 30, byAttack ? 'BONK +150' : 'SQUISH +100', '#ff9e00');
+  }
+
+  function gameOver() {
+    state.mode = 'over';
+    overlayText.dataset.help = overlayText.textContent;
+    overlayText.textContent = 'THE S.W.A.T. DRAGGED YOU DOWN.\n\nFINAL SCORE: ' + state.score + '\nDESTRUCTION: ' + destructionPct() + '%';
+    goText.textContent = '— PRESS R TO RAMPAGE AGAIN —';
+    overlay.classList.remove('hidden');
+  }
+  function checkWin() {
+    if (destructionPct() >= 60 && state.mode === 'play') {
+      state.mode = 'won';
+      overlayText.dataset.help = overlayText.textContent;
+      overlayText.textContent = 'CITY LEVELED! THE UPROAR IS COMPLETE.\n\nSCORE: ' + state.score + '\nDESTRUCTION: ' + destructionPct() + '%';
+      goText.textContent = '— PRESS R TO RAMPAGE AGAIN —';
+      overlay.classList.remove('hidden');
+    }
+  }
+  function destructionPct() {
+    let dead = 0;
+    for (const b of buildings) if (b.dead) dead++;
+    return Math.round(100 * dead / Math.max(1, buildings.length));
+  }
+
+  // ---------- particles ----------
+  function debris(x, y, color) {
+    particles.push({ x, y, z: rnd(20, 70), vx: rnd(-80, 80), vy: rnd(-50, 10), vz: rnd(80, 260),
+      s: rnd(3, 7), color, life: rnd(0.8, 1.6) });
+  }
+  function puff(x, y, n, color) {
+    for (let i = 0; i < n; i++) {
+      particles.push({ x: x + rnd(-10, 10), y: y + rnd(-6, 6), z: rnd(5, 30), vx: rnd(-50, 50), vy: rnd(-40, 8),
+        vz: rnd(30, 120), s: rnd(4, 9), color, life: rnd(0.4, 0.9), soft: true });
+    }
+  }
+  function addFloater(x, y, txt, color) {
+    floaters.push({ x, y, txt, color, life: 1.4 });
+  }
+  function updateParticles(dt) {
+    for (const p of particles) {
+      p.life -= dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vz -= 500 * dt; p.z += p.vz * dt;
+      if (p.z < 0) { p.z = 0; p.vz *= -0.4; p.vx *= 0.6; }
+    }
+    particles = particles.filter((p) => p.life > 0);
+    for (const f of floaters) { f.life -= dt; f.y -= 34 * dt; }
+    floaters = floaters.filter((f) => f.life > 0);
+  }
+
+  // ---------- rendering ----------
+  function drawTile(t) {
+    const sx = isoX(t.i, t.j) - cam.x, sy = isoY(t.i, t.j) - cam.y;
+    if (sx < -TILE_W || sx > canvas.width + TILE_W || sy < -TILE_H * 2 || sy > canvas.height + TILE_H * 2) return;
+    ctx.drawImage(t.img, sx - HALF_W, sy - HALF_H);
+  }
+
+  function drawMonster() {
+    const m = monster;
+    const sx = isoX(m.i, m.j) - cam.x, sy = isoY(m.i, m.j) - cam.y;
+    const bounce = m.moving ? Math.abs(Math.sin(m.animT)) * 5 : Math.sin(m.animT * 0.5) * 2;
+    const flip = m.dir >= 2 && m.dir <= 3 ? -1 : 1; // facing west flips the body
+    ctx.save();
+    ctx.translate(sx, sy);
+    // shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 46, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const bob = -bounce;
+    const swing = Math.sin(m.animT) * 8;
+    ctx.scale(flip, 1);
+    const legSw = m.moving ? swing : 0;
+    // legs
+    ctx.fillStyle = '#3f7d2c';
+    ctx.fillRect(-30, -42 + (legSw > 0 ? -legSw * 0.6 : 0), 24, 42 + (legSw > 0 ? legSw * 0.6 : 0));
+    ctx.fillRect(2, -42 + (legSw < 0 ? legSw * 0.6 : 0), 24, 42 - (legSw < 0 ? legSw * 0.6 : 0));
+    // tail
+    ctx.fillStyle = '#356b25';
+    ctx.fillRect(-58, -30 + bob * 0.3, 30, 12);
+    ctx.fillRect(-70, -38 + bob * 0.3, 16, 10);
+    // torso (3 stories tall)
+    ctx.fillStyle = '#4e9936';
+    ctx.fillRect(-38, -128 + bob, 74, 88);
+    // belly
+    ctx.fillStyle = '#6fbf4a';
+    ctx.fillRect(-28, -112 + bob, 54, 58);
+    // spikes along back
+    ctx.fillStyle = '#2e5e20';
+    for (let k = 0; k < 4; k++) {
+      ctx.beginPath();
+      ctx.moveTo(-38, -120 + k * 20 + bob);
+      ctx.lineTo(-52, -112 + k * 20 + bob);
+      ctx.lineTo(-38, -104 + k * 20 + bob);
+      ctx.fill();
+    }
+    // back arm
+    ctx.fillStyle = '#3f7d2c';
+    ctx.fillRect(24, -120 + bob + (m.state === 'walk' ? -swing * 0.4 : 0), 16, 46);
+    // front arm: swings on punch/kick
+    let armAng = 0;
+    if (m.punchT > 0.15) armAng = -1.1;
+    else if (m.kickT > 0.35) armAng = -1.4;
+    ctx.save();
+    ctx.translate(-30, -118 + bob);
+    ctx.rotate(armAng);
+    ctx.fillStyle = '#4e9936';
+    ctx.fillRect(-12, 0, 18, 52);
+    ctx.fillStyle = '#2e5e20';   // claw fist
+    ctx.fillRect(-16, 44, 26, 20);
+    ctx.restore();
+    // head with jaw
+    ctx.fillStyle = '#5aa840';
+    ctx.fillRect(-26, -168 + bob, 52, 44);
+    ctx.fillStyle = '#2b3a2b'; // eye
+    ctx.fillRect(-4, -156 + bob, 12, 9);
+    ctx.fillStyle = '#e8e0c8'; // jaw
+    ctx.fillRect(-18, -128 + bob, 40, 10);
+    ctx.fillStyle = '#fff';
+    for (let t = 0; t < 4; t++) ctx.fillRect(-16 + t * 10, -128 + bob, 6, 5);
+    // kick leg raised
+    if (m.kickT > 0.3) {
+      ctx.fillStyle = '#3f7d2c';
+      ctx.save();
+      ctx.translate(-6, -48);
+      ctx.rotate(-0.9);
+      ctx.fillRect(0, 0, 22, 56);
+      ctx.restore();
+    }
+    ctx.restore();
+    // held car hovers over head (drawn outside the flip transform)
+    if (m.held) drawCarSprite(m.held, sx, sy - 195, 0);
+    // held car needs absolute coords — restore happened above, translate again
+  }
+
+  function drawCarSprite(c, sx, sy, zoff) {
+    const cell = c.info.cell;
+    const frame = c.vert ? 12 : 4; // rough heading choice from the 16-row sheet
+    const f = frame % 16;
+    const img = c.dead ? null : c.img;
+    if (!img) return;
+    ctx.save();
+    ctx.translate(sx, sy - zoff);
+    const s = CAR_SCALE;
+    ctx.drawImage(img, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
+    if (c === police && !police.dead) {
+      const li = police.lightsImg;
+      if (li) {
+        const blink = Math.floor(state.time * 6) % 2 ? 0.9 : 0.2;
+        ctx.globalAlpha = blink;
+        ctx.drawImage(li, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
+        ctx.globalAlpha = 1;
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPed(p) {
+    const sx = isoX(p.i, p.j) - cam.x, sy = isoY(p.i, p.j) - cam.y;
+    let anim = 'Walk', f = 0;
+    if (p.state === 'dead') {
+      anim = 'Die';
+      const per = M.chars.Die.frames_per_dir[p.dir];
+      f = Math.min(per - 1, Math.floor(p.deadT * 10));
+    } else if (p.state === 'flee') { anim = 'Run'; f = Math.floor(p.animT) % M.chars.Run.frames_per_dir[p.dir]; }
+    else { anim = p.state === 'wander' ? 'Walk' : 'Idle'; f = Math.floor(p.animT) % M.chars[anim].frames_per_dir[p.dir]; }
+    const img = AssetLib.images['ch_' + anim + '_' + p.dir + '_' + f];
+    if (!img) return;
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 12, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.drawImage(img, -img.width * PED_SCALE / 2, -img.height * PED_SCALE, img.width * PED_SCALE, img.height * PED_SCALE);
+    ctx.restore();
+  }
+
+  function drawBuilding(b) {
+    const img = AssetLib.images['bld_' + b.imgIndex];
+    if (!img) return;
+    const sx = b.cx - cam.x, sy = b.cy - cam.y;
+    if (sx < -300 || sx > canvas.width + 300 || sy < -300 || sy > canvas.height + 500) return;
+    // footprint diamond = source base (256-wide diamond) at half scale
+    const s = 0.5;
+    ctx.save();
+    if (b.dead) {
+      ctx.globalAlpha = Math.max(0, 1 - b.fallT / 1.2);
+      ctx.translate(0, Math.min(1, b.fallT) * 90);
+      ctx.scale(1 + b.fallT * 0.25, 1 - Math.min(1, b.fallT) * 0.75);
+    }
+    // anchor: bottom-center of sprite at the footprint diamond's bottom vertex
+    const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
+    const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
+    ctx.drawImage(img, bx - img.width * s / 2, by - img.height * s, img.width * s, img.height * s);
+    ctx.restore();
+    // crackage overlay
+    if (!b.dead && b.hp < b.maxHp * 0.7) {
+      const dmg = 1 - b.hp / b.maxHp;
+      ctx.save();
+      ctx.globalAlpha = Math.min(0.85, dmg + 0.2);
+      ctx.strokeStyle = '#1d1d24';
+      ctx.lineWidth = 2;
+      const cy = by - img.height * s * 0.5;
+      for (let k = 0; k < 3 + dmg * 5; k++) {
+        ctx.beginPath();
+        let px = bx + rndSeed(k * 7 + b.bx * 13, -img.width * 0.25, img.width * 0.25);
+        let py = cy + rndSeed(k * 31 + b.by * 7, -img.height * 0.3, 10);
+        ctx.moveTo(px, py);
+        for (let seg = 0; seg < 3; seg++) {
+          px += rndSeed(k * 11 + seg * 5 + b.bx, -14, 14);
+          py += rndSeed(k * 17 + seg * 9 + b.by, 4, 16);
+          ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // rubble pile after collapse
+    if (b.dead && b.fallT > 0.9) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, (b.fallT - 0.9) * 3);
+      ctx.fillStyle = '#5b5f66';
+      ctx.beginPath();
+      ctx.ellipse(sx, sy + 10, b.fw * TILE_W * 0.42, b.fh * TILE_H * 0.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#7d828a';
+      for (let k = 0; k < 7; k++) {
+        const px = sx + rndSeed(k * 3 + b.bx * 5, -b.fw * TILE_W * 0.3, b.fw * TILE_W * 0.3);
+        const py = sy + 4 + rndSeed(k * 9 + b.by * 3, -b.fh * TILE_H * 0.25, b.fh * TILE_H * 0.2);
+        ctx.fillRect(px, py, 10 + (k % 3) * 5, 6 + (k % 4) * 4);
+      }
+      ctx.restore();
+    }
+  }
+
+  // deterministic pseudo-random so cracks don't flicker
+  function rndSeed(seed, a, b) {
+    const x = Math.sin(seed * 127.1) * 43758.5453;
+    const f = x - Math.floor(x);
+    return a + f * (b - a);
+  }
+
+  function drawProp(p) {
+    const sx = p.x - cam.x, sy = p.y - cam.y;
+    if (sx < -80 || sx > canvas.width + 80 || sy < -200 || sy > canvas.height + 80) return;
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.beginPath();
+    ctx.ellipse(sx, sy - 2, Math.max(6, p.img.width * 0.18), 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.drawImage(p.img, sx - p.img.width / 2, sy - p.img.height, p.img.width, p.img.height);
+  }
+
+  function drawParticles() {
+    for (const p of particles) {
+      ctx.globalAlpha = Math.min(1, p.life * 2);
+      ctx.fillStyle = p.color;
+      if (p.soft) {
+        ctx.globalAlpha *= 0.55;
+        ctx.beginPath();
+        ctx.arc(p.x - cam.x, p.y - p.z - cam.y, p.s * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(p.x - cam.x - p.s / 2, p.y - p.z - cam.y - p.s / 2, p.s, p.s);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.font = 'bold 16px monospace';
+    ctx.textAlign = 'center';
+    for (const f of floaters) {
+      ctx.globalAlpha = Math.min(1, f.life);
+      ctx.fillStyle = '#000';
+      ctx.fillText(f.txt, f.x - cam.x + 2, f.y - cam.y + 2);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.txt, f.x - cam.x, f.y - cam.y);
+    }
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'left';
+  }
+
+  function drawHUD() {
+    ctx.save();
+    ctx.fillStyle = 'rgba(10,10,18,0.75)';
+    ctx.fillRect(8, 8, 380, 86);
+    ctx.fillStyle = '#ffe066';
+    ctx.font = 'bold 22px monospace';
+    ctx.fillText('SCORE ' + state.score, 18, 34);
+    ctx.font = '14px monospace';
+    ctx.fillStyle = '#cfd2d6';
+    const pct = destructionPct();
+    ctx.fillText('CITY DESTROYED: ' + pct + '% (60% = WIN)', 18, 54);
+    // health bar
+    ctx.fillStyle = '#33383f';
+    ctx.fillRect(18, 62, 300, 14);
+    ctx.fillStyle = state.health > 40 ? '#7dff5a' : '#ff5f5f';
+    ctx.fillRect(18, 62, 300 * Math.max(0, state.health) / 100, 14);
+    ctx.fillStyle = '#cfd2d6';
+    ctx.fillText('GROM health', 326, 74);
+    // controls
+    if (helpVisible) {
+      ctx.fillStyle = 'rgba(10,10,18,0.6)';
+      ctx.fillRect(canvas.width - 320, canvas.height - 118, 312, 110);
+      ctx.fillStyle = '#9fe8a0';
+      ctx.font = '13px monospace';
+      ctx.fillText('WASD/arrows walk · Z/J punch · X/K kick', canvas.width - 308, canvas.height - 96);
+      ctx.fillText('E grab car / eat pedestrian / throw', canvas.width - 308, canvas.height - 78);
+      ctx.fillText('H toggle help · R restart', canvas.width - 308, canvas.height - 60);
+    }
+    // "GOAL" progress on collapsed near-completion
+    if (pct >= 45 && pct < 60) {
+      ctx.fillStyle = '#ff5f5f';
+      ctx.font = 'bold 20px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('ALMOST THERE — ' + (60 - pct) + '% TO GO', canvas.width / 2, 40);
+      ctx.textAlign = 'left';
+    }
+    if (monster.held) {
+      ctx.fillStyle = '#7dff5a';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText('CAR OVERHEAD — PRESS E TO THROW!', canvas.width / 2 - 130, canvas.height - 20);
+    }
+    ctx.restore();
+  }
+
+  // ---------- main loop ----------
+  let lastT = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    if (state.mode === 'play' || state.mode === 'over' || state.mode === 'won') {
+      state.time += dt;
+      if (state.mode === 'play') {
+        updateMonster(dt);
+        updatePeds(dt);
+        updateCars(dt);
+        updatePolice(dt);
+        for (const b of buildings) if (b.dead && b.fallT < 1.2) b.fallT += dt * 1.4;
+        checkWin();
+      }
+      updateParticles(dt);
+      // camera follow
+      const tx = isoX(monster.i, monster.j) - canvas.width / 2;
+      const ty = isoY(monster.i, monster.j) - canvas.height / 2;
+      cam.x += (tx - cam.x) * Math.min(1, dt * 6);
+      cam.y += (ty - cam.y) * Math.min(1, dt * 6);
+      state.shake = Math.max(0, state.shake - dt * 30);
+    }
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#12141c';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (state.shake > 0) {
+      ctx.translate(rnd(-state.shake, state.shake), rnd(-state.shake, state.shake));
+    }
+    if (!monster) return;
+    // visible tile range (min/max over screen corners; iso j grows toward screen bottom-left)
+    const c0 = screenToIso(cam.x, cam.y), c1 = screenToIso(cam.x + canvas.width, cam.y),
+      c2 = screenToIso(cam.x, cam.y + canvas.height), c3 = screenToIso(cam.x + canvas.width, cam.y + canvas.height);
+    const iMin = Math.min(c0.i, c1.i, c2.i, c3.i), iMax = Math.max(c0.i, c1.i, c2.i, c3.i);
+    const jMin = Math.min(c0.j, c1.j, c2.j, c3.j), jMax = Math.max(c0.j, c1.j, c2.j, c3.j);
+    for (let j = Math.max(0, Math.floor(jMin) - 1); j <= Math.min(GRID_H - 1, Math.ceil(jMax) + 1); j++) {
+      for (let i = Math.max(0, Math.floor(iMin) - 1); i <= Math.min(GRID_W - 1, Math.ceil(iMax) + 1); i++) {
+        drawTile(tiles[j * GRID_W + i]);
+      }
+    }
+    // ground-level: props
+    for (const p of props) drawProp(p);
+    // corpses under things
+    for (const p of peds) if (p.state === 'dead') drawPed(p);
+    // rubble (ground layer)
+    for (const b of buildings) if (b.dead && b.fallT > 0.9) drawBuilding(b);
+    // depth-sorted entities: buildings (alive), cars, peds, monster, police
+    const ents = [];
+    for (const b of buildings) if (!(b.dead && b.fallT > 0.9)) ents.push({ d: b.cy, f: () => drawBuilding(b) });
+    for (const c of cars) {
+      if (c.held || c.dead) continue;
+      ents.push({ d: isoY(c.i, c.j), f: () => drawCarSprite(c, isoX(c.i, c.j) - cam.x, isoY(c.i, c.j) - cam.y, c.z) });
+    }
+    for (const p of peds) if (p.state !== 'dead' && p.state !== 'eaten') ents.push({ d: isoY(p.i, p.j), f: () => drawPed(p) });
+    if (police && !police.dead) ents.push({ d: isoY(police.i, police.j), f: () => drawCarSprite(police, isoX(police.i, police.j) - cam.x, isoY(police.i, police.j) - cam.y, 0) });
+    ents.push({ d: isoY(monster.i, monster.j) + 1, f: drawMonster });
+    ents.sort((a, b) => a.d - b.d);
+    for (const e of ents) e.f();
+    drawParticles();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (state.mode !== 'title') drawHUD();
+  }
+
+  // debug/test hook (harmless in production)
+  window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles,
+    get: () => ({ buildings, cars, peds, monster, police, particles }) };
+
+  // ---------- boot ----------
+  overlayText.dataset.help = overlayText.textContent;
+  document.getElementById('hint').textContent = 'UPROAR MVP';
+  AssetLib.load(AssetLib.buildImageList(), () => {
+    console.log('[uproar] assets loaded:', Object.keys(AssetLib.images).length, 'failed:', Object.values(AssetLib.images).filter((i) => !i.width).length);
+    genWorld(); // pre-generate so the title screen shows the city behind the overlay
+    overlay.style.background = 'rgba(10,8,20,0.55)';
+    requestAnimationFrame(frame);
+  });
+})();

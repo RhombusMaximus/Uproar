@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UPROAR — monster crushes city</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;padding:0;background:#0b0b12;height:100%;overflow:hidden;font-family:monospace}
+  #game{display:block;margin:0 auto;image-rendering:pixelated}
+  #overlay{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:#ffe066;background:rgba(10,8,20,.85);text-align:center}
+  #overlay h1{font-size:64px;letter-spacing:8px;margin:0 0 8px;color:#7dff5a;text-shadow:4px 4px 0 #143c14}
+  #overlay p{color:#ddd;font-size:16px;line-height:1.6;white-space:pre-line}
+  #overlay .go{margin-top:18px;font-size:22px;color:#fff;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.35}}
+  #overlay.hidden{display:none}
+  #hint{position:fixed;left:8px;bottom:8px;color:#8fa;font-size:12px;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="hint">UWU</div>
+<div id="overlay">
+  <h1>UPROAR</h1>
+  <p id="overlayText">You are GROM, a 60-meter lizard with a grudge.
+
+WASD / Arrows .... walk
+Z or J ........... punch
+X or K ........... kick (stronger)
+E ................ grab car / eat pedestrian / throw held car
+H ................ toggle this help
+R ................ restart
+
+Smash buildings. Eat people. Survive the police.</p>
+  <div class="go" id="goText">— PRESS ENTER TO RAMPAGE —</div>
+</div>
+<script src="js/assets-manifest.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

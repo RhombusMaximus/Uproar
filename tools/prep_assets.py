@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""One-time asset prep: slices source sheets into clean frames under assets/.
+Run from repo root: python3 tools/prep_assets.py
+Idempotent; writes assets/**/png + js/assets-manifest.js"""
+import json, os, re
+import numpy as np
+from PIL import Image
+
+SRC = "assets-src"
+OUT = "assets"
+os.makedirs(f"{OUT}/city", exist_ok=True)
+os.makedirs(f"{OUT}/chars", exist_ok=True)
+os.makedirs(f"{OUT}/cars", exist_ok=True)
+manifest = {"tiles": {}, "buildings": [], "props": [], "chars": {}, "cars": {}, "roads": {}}
+
+def trim(im):
+    bbox = im.getbbox()
+    return im.crop(bbox) if bbox else im
+
+# ---- 1. Isometric diamond floor/road tiles from PHC_Floors&Roads.png ----
+# Sheet grid: 16 x 6 cells of 256x256; diamond content band ~ y+56..y+212 (verified via alpha runs)
+floors = Image.open(f"{SRC}/city/PHC_Floors&Roads.png").convert("RGBA")
+TW, TH = 128, 78  # output tile size (half scale)
+def save_tile(row, col, name, count=8):
+    for i in range(count):
+        c = col + i
+        cell = floors.crop((c * 256, row * 256 + 56, (c + 1) * 256, row * 256 + 212))
+        cell = cell.resize((TW, TH), Image.Resampling.NEAREST)
+        cell.save(f"{OUT}/city/{name}{i}.png")
+        manifest["roads"][f"{name}{i}"] = {"file": f"assets/city/{name}{i}.png", "w": TW, "h": TH}
+
+save_tile(0, 0, "lot_")     # tan plaza / sidewalk tiles
+save_tile(1, 0, "pave_")    # gray brick pavement
+save_tile(2, 0, "street_")  # asphalt road w/ markings
+save_tile(3, 0, "asphalt_") # plain asphalt w/ curbs
+
+# ---- 2. Buildings: master sheets are complete buildings -> trim & save ----
+BUILDINGS = [
+    "PHC_Beige_Master", "PHC_Green_Master", "PHC_Green_Master_2",
+    "PHC_BrownLight_Master_1", "PHC_BrownLight_Master_2", "PHC_BrownLight_Master_3",
+    "PHC_BrownOld_Master_1", "PHC_BrownOld_Master_2", "PHC_BrownOld_Master_3",
+    "PHC_OldPinkHotel_Master_1", "PHC_OldPinkHotel_Master_2", "PHC_OldPinkHotel_Master_3",
+    "PHC_PinkHotel_Master", "PHC_Office_Building_1_Master", "PHC_Office_Building_2_Master_1",
+    "PHC_Office_Building_2_Master_2", "PHC_Office_Building_3_Master", "PHC_Office_Building_4_Master",
+    "PHC_Office_GrandHotel_Master", "PHC_LittleCafe_Master_1", "PHC_LittleCafe_Master_2",
+    "PHC_Motel_Oasis_Master",
+]
+for name in BUILDINGS:
+    p = f"{SRC}/city/{name}.png"
+    if not os.path.exists(p):
+        print("skip missing", name); continue
+    im = trim(Image.open(p).convert("RGBA"))
+    out = name.replace("PHC_", "").lower()
+    im.save(f"{OUT}/city/{out}.png")
+    manifest["buildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height})
+
+# ---- 3. Props: small standalone sprites (trim only) ----
+PROPS = ["Tree_1", "Street_Light_1", "Street_Light_2", "Hydrant_1", "Bench_Wooden",
+         "Bench_Concrete", "Wheelie_Bin_1A", "Public_Bin_1", "Dumpster_1", "Billboard_1",
+         "Billboard_2", "Palm_1", "Traffic_Light_1", "Carton_Box_1", "Water_Tank_1",
+         "AC_1", "Traffic_Cone_1", "Fence_Parking", "Parking_Meter_1"]
+for name in PROPS:
+    p = f"{SRC}/city/{name}.png"
+    if os.path.exists(p):
+        im = trim(Image.open(p).convert("RGBA"))
+        im.save(f"{OUT}/city/p_{name.lower()}.png")
+        manifest["props"].append({"file": f"assets/city/p_{name.lower()}.png",
+                                  "w": im.width, "h": im.height, "name": name})
+
+# ---- 4. Cars: whole sheets copied as RGBA; runtime slices a grid ----
+CARS = {  # name -> cell size (sheet is 4 cols x 16 rows)
+    "PixelWheels_Ferrari_Red": 100, "PixelWheels_Ferrari_Yellow": 100, "PixelWheels_Ferrari_Green": 100,
+    "PixelWheels_Dodge_Red": 100, "PixelWheels_Dodge_Blue": 100, "PixelWheels_Porsche_Red": 100,
+    "PixelWheels_Taxi": 128, "PixelWheels_PoliceCar": 100, "PixelWheels_PoliceCar_Lights": 100,
+    "PixelWheels_Ambulance": 128, "PixelWheels_OldVan": 128, "PixelWheels_IceCreamVan": 128,
+    "PixelWheels_PickUp": 128,
+}
+for name, cell in CARS.items():
+    p = f"{SRC}/cars/{name}.png"
+    if not os.path.exists(p):
+        print("skip car", name); continue
+    im = Image.open(p).convert("RGBA")
+    im.save(f"{OUT}/cars/{name}.png")
+    manifest["cars"][name] = {"file": f"assets/cars/{name}.png", "cell": cell,
+                              "cols": im.width // cell, "rows": im.height // cell}
+
+# ---- 5. Characters: PHC Tony Rico sheets: 8 rows = directions, N cols = frames ----
+CHARS = {"Idle": None, "Walk": None, "Run": None, "Die": None, "Action": None}
+FRAME_W, FRAME_H = 56, 40  # normalized canvas per frame
+for anim in CHARS:
+    p = f"{SRC}/characters/PHC_Character_TR_{anim}.png"
+    im = Image.open(p).convert("RGBA")
+    a = im.getchannel("A")
+    W, H = im.size
+    nrows = 8
+    fh = H // nrows
+    frames_out = []
+    counts = {}
+    for r in range(nrows):
+        band = a.crop((0, r * fh, W, (r + 1) * fh))
+        a_np = np.array(band) > 0  # fh x W alpha
+        cols_used = a_np.any(axis=0)
+        runs = []
+        s = None
+        for c in range(W):
+            if cols_used[c] and s is None: s = c
+            if not cols_used[c] and s is not None:
+                runs.append((s, c)); s = None
+        if s is not None: runs.append((s, W))
+        # merge runs separated by <3px (antialiasing gaps)
+        merged = []
+        for st, en in runs:
+            if merged and st - merged[-1][1] < 3:
+                merged[-1] = (merged[-1][0], en)
+            else:
+                merged.append((st, en))
+        for st, en in merged:
+            fr = im.crop((st, r * fh, en, (r + 1) * fh))
+            canvas = Image.new("RGBA", (FRAME_W, FRAME_H), (0, 0, 0, 0))
+            fx = (FRAME_W - fr.width) // 2
+            fy = FRAME_H - fr.height  # feet on bottom
+            canvas.alpha_composite(fr, (max(0, fx), max(0, fy)))
+            ridx = sum(counts_in_row[:r]) if False else None
+            idx = r * 100 + len([f for f in frames_out if f.startswith(f"{anim.lower()}_{r}_")])
+            canvas.save(f"{OUT}/chars/{anim.lower()}_{r}_f{len([f for f in frames_out if f.startswith(f'{anim.lower()}_{r}_')])}.png")
+            frames_out.append(f"{anim.lower()}_{r}_f{len([f for f in frames_out if f.startswith(f'{anim.lower()}_{r}_')])-1}.png")
+    counts = {}
+    for f in frames_out:
+        d = f.split("_")[1]
+        counts[d] = counts.get(d, 0) + 1
+    print(anim, "frames per direction:", counts)
+    manifest["chars"][anim] = {"dir": f"assets/chars/", "rows": 8, "frame_w": FRAME_W, "frame_h": FRAME_H,
+                               "frames_per_dir": counts}
+
+with open("js/assets-manifest.js", "w") as f:
+    f.write("// AUTO-GENERATED by tools/prep_assets.py — do not edit\n")
+    f.write("window.ASSET_MANIFEST = " + json.dumps(manifest, indent=1) + ";\n")
+print("manifest written; buildings:", len(manifest["buildings"]), "props:", len(manifest["props"]),
+      "cars:", len(manifest["cars"]))
