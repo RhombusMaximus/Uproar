@@ -17,7 +17,7 @@ window.AssetLib = (function () {
 
   function buildImageList() {
     const m = window.ASSET_MANIFEST;
-    const list = {};
+    const list = { grom: 'assets/monsters/gator.png' };
     for (const k in m.roads) list['tile_' + k] = m.roads[k].file;
     m.buildings.forEach((b, i) => { list['bld_' + i] = b.file; });
     m.props.forEach((p, i) => { list['prop_' + p.name] = p.file; });

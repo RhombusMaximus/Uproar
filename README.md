@@ -18,6 +18,7 @@ Opening `index.html` directly from disk also works (no fetches; assets load via 
 
 - **WASD / arrows** — walk (8-direction facing follows movement)
 - **Z / J** — punch · **X / K** — kick (stronger)
+- **SPACE (hold)** — move into a building to climb it; on roof: jump off. On the roof, punch (Z) damages the building below.
 - **E** — grab nearest car → throw it as a projectile · or **eat** a nearby pedestrian
 - **H** — help/pause · **R** — restart
 - Win: destroy **60%** of the buildings. Police hurt GROM when close; punching the cruiser destroys it (+1000).

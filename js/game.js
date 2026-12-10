@@ -15,6 +15,8 @@
   const GRID_W = 20, GRID_H = 14;
   const PED_SCALE = 1.7;                    // human frames are 56x40
   const CAR_SCALE = 0.45;                   // car frames are 100..128 px
+  const BLD_SCALE = 0.7;                    // 1.4x the old 0.5 — buildings dwarf GROM
+  const CLIMB_TIME = 0.8;                   // seconds to climb a facade
   const DIRS = [ // screen-space facing vectors, index = sprite row (S,SW,W,NW,N,NE,E,SE)
     [0, 1], [-0.707, 0.707], [-1, 0], [-0.707, -0.707], [0, -1], [0.707, -0.707], [1, 0], [0.707, 0.707]
   ];
@@ -136,7 +138,14 @@
     }
     monster = {
       i: mi, j: mj, dir: 0, animT: 0, state: 'idle',
-      punchT: 0, kickT: 0, held: null, eatT: 0, moving: false
+      punchT: 0, kickT: 0, held: null, eatT: 0, moving: false,
+      // climbing / rooftop state
+      on: 'ground',            // ground | climb | roof | fall
+      z: 0,                    // elevation above ground, screen px
+      vz: 0,                   // vertical velocity while falling (screen px/s)
+      wvx: 0, wvy: 0,          // horizontal drift while airborne (tiles/s)
+      b: null,                 // building ref (climb target / roof underfoot)
+      climbT: 0, clStart: null, clEnd: null
     };
     cam.x = isoX(monster.i, monster.j) - canvas.width / 2;
     cam.y = isoY(monster.i, monster.j) - canvas.height / 2;
@@ -158,8 +167,12 @@
       if (!ok) continue;
       const info = M.buildings[cand];
       const hp = Math.round(60 + info.h * 1.2);
+      const img = AssetLib.images['bld_' + cand];
+      // rooftop height in screen px above the footprint bottom vertex (matches draw scale)
+      const roofH = img ? Math.max(120, img.height * BLD_SCALE * 0.82) : 200;
       return { imgIndex: cand, bx, by, fw, fh, hp, maxHp: hp, dead: false,
-        fallT: 0, cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
+        fallT: 0, roofH,
+        cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
     }
     return null;
   }
@@ -243,20 +256,155 @@
     return false;
   }
 
+  // ---------- climbing / rooftop ----------
+  function startClimb(b, fromI, fromJ) {
+    const m = monster;
+    m.on = 'climb';
+    m.b = b;
+    m.climbT = 0;
+    m.clStart = { i: fromI, j: fromJ, z: 0 };
+    // snap to the nearest facade edge: closest point on the footprint border
+    const cx = Math.max(b.bx, Math.min(fromI, b.bx + b.fw - 1));
+    const cy = Math.max(b.by, Math.min(fromJ, b.by + b.fh - 1));
+    const ex = Math.max(b.bx + 0.25, Math.min(cx + 0.5, b.bx + b.fw - 0.25));
+    const ey = Math.max(b.by + 0.25, Math.min(cy + 0.5, b.by + b.fh - 0.25));
+    m.clEnd = { i: ex, j: ey };
+    m.i = fromI; m.j = fromJ;
+    keys.Space = false;
+  }
+
+  function startFall(vz, wvx, wvy) {
+    const m = monster;
+    m.on = 'fall';
+    m.vz = vz;
+    m.wvx = wvx; m.wvy = wvy;
+    m.b = null;
+  }
+
+  function clampToRoof(m) {
+    const b = m.b;
+    m.i = Math.max(b.bx + 0.2, Math.min(b.bx + b.fw - 0.2, m.i));
+    m.j = Math.max(b.by + 0.2, Math.min(b.by + b.fh - 0.2, m.j));
+  }
+
+  // roof at same height adjacent to the current one, reachable from tile (ni, nj)?
+  function adjacentRoof(ni, nj) {
+    const m = monster;
+    for (const b of buildings) {
+      if (b.dead || b === m.b) continue;
+      if (Math.abs(b.roofH - m.b.roofH) > 40) continue;
+      if (ni > b.bx - 0.45 && ni < b.bx + b.fw + 0.45 && nj > b.by - 0.45 && nj < b.by + b.fh + 0.45) {
+        return b;
+      }
+    }
+    return null;
+  }
+
   function updateMonster(dt) {
     const m = monster;
+
+    if (m.on === 'climb') {
+      m.climbT += dt / CLIMB_TIME;
+      const t = Math.min(1, m.climbT);
+      const e = t * t * (3 - 2 * t); // smoothstep
+      m.i = m.clStart.i + (m.clEnd.i - m.clStart.i) * e;
+      m.j = m.clStart.j + (m.clEnd.j - m.clStart.j) * e;
+      m.z = m.b.roofH * e;
+      m.animT += dt * 8;
+      m.state = 'climb';
+      if (t >= 1) { m.on = 'roof'; clampToRoof(m); addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 60, 'ON THE ROOF!', '#7dff5a'); }
+      return;
+    }
+
+    if (m.on === 'fall') {
+      m.vz -= 950 * dt;
+      m.z += m.vz * dt;
+      m.i += m.wvx * dt; m.j += m.wvy * dt;
+      m.state = 'fall';
+      m.animT += dt * 4;
+      m.i = Math.max(0.2, Math.min(GRID_W - 0.2, m.i));
+      m.j = Math.max(0.2, Math.min(GRID_H - 0.2, m.j));
+      if (m.vz < 0) {
+        // landing on another rooftop?
+        const b = buildingAt(Math.floor(m.i), Math.floor(m.j));
+        if (b && !b.dead && m.z <= b.roofH) {
+          m.on = 'roof'; m.b = b; m.z = b.roofH; clampToRoof(m);
+          puff(isoX(m.i, m.j), isoY(m.i, m.j) - 10, 6, '#8a8f98');
+          state.shake = 4;
+          return;
+        }
+      }
+      if (m.z <= 0) {
+        m.z = 0;
+        const fallPx = -m.vz;
+        m.on = 'ground';
+        m.wvx = m.wvy = 0; m.vz = 0;
+        state.shake = 6;
+        puff(isoX(m.i, m.j), isoY(m.i, m.j), 8, '#8a8f98');
+        if (fallPx > 380) { // only high falls hurt, lightly
+          const dmg = Math.min(15, Math.round((fallPx - 380) * 0.03));
+          if (dmg > 0) {
+            state.health -= dmg;
+            addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 60, 'OUCH -' + dmg, '#ff5f5f');
+            if (state.health <= 0 && state.mode === 'play') gameOver();
+          }
+        }
+      }
+      return;
+    }
+
     let sx = 0, sy = 0;
     if (keys.KeyW || keys.ArrowUp) sy -= 1;
     if (keys.KeyS || keys.ArrowDown) sy += 1;
     if (keys.KeyA || keys.ArrowLeft) sx -= 1;
     if (keys.KeyD || keys.ArrowRight) sx += 1;
     m.moving = sx !== 0 || sy !== 0;
+
+    if (m.on === 'roof') {
+      m.state = m.moving ? 'walk' : 'idle';
+      m.animT += dt * (m.moving ? 9 : 3);
+      if (m.moving) {
+        const len = Math.hypot(sx, sy); sx /= len; sy /= len;
+        m.dir = dirFromVec(sx, sy);
+        const w = worldStep(sx, sy, 260, dt);
+        const ni = m.i + w.wi, nj = m.j + w.wj;
+        const b = m.b;
+        if (ni > b.bx - 0.2 && ni < b.bx + b.fw + 0.2 && nj > b.by - 0.2 && nj < b.by + b.fh + 0.2) {
+          m.i = ni; m.j = nj; // stays on this rooftop
+        } else {
+          const nb = adjacentRoof(ni, nj);
+          if (nb) { m.b = nb; m.i = ni; m.j = nj; clampToRoof(m); }
+          else { startFall(0, w.wi / dt, w.wj / dt); return; } // walked off the edge
+        }
+      }
+      // SPACE on roof: jump off (facing drift carries you over the edge)
+      if (keys.Space) {
+        keys.Space = false;
+        const fw = facingWorld();
+        startFall(210, fw.i * 3.4, fw.j * 3.4); // small hop outward
+      }
+      m.punchT = Math.max(0, m.punchT - dt);
+      m.kickT = Math.max(0, m.kickT - dt);
+      if ((keys.KeyZ || keys.KeyJ) && m.punchT <= 0) { doAttack('punch'); m.punchT = 0.38; }
+      if ((keys.KeyX || keys.KeyK) && m.kickT <= 0) { doAttack('kick'); m.kickT = 0.65; }
+      return;
+    }
+
+    // ground state
     if (m.moving) {
       const len = Math.hypot(sx, sy); sx /= len; sy /= len;
       m.dir = dirFromVec(sx, sy);
       const w = worldStep(sx, sy, 300, dt);
-      if (!collideWorld(m.i + w.wi, m.j)) m.i += w.wi;
-      if (!collideWorld(m.i, m.j + w.wj)) m.j += w.wj;
+      const okI = !collideWorld(m.i + w.wi, m.j);
+      const okJ = !collideWorld(m.i, m.j + w.wj);
+      if (okI) m.i += w.wi;
+      if (okJ) m.j += w.wj;
+      // SPACE into a building facade -> climb it
+      if ((!okI || !okJ) && keys.Space) {
+        const target = buildingAt(Math.floor(m.i + w.wi * 8), Math.floor(m.j + w.wj * 8));
+        if (target && !target.dead) { startClimb(target, m.i, m.j); return; }
+        keys.Space = false;
+      }
       m.animT += dt * 9;
       m.state = 'walk';
     } else { m.animT += dt * 3; m.state = 'idle'; }
@@ -270,9 +418,16 @@
     if (keys.KeyE) { keys.KeyE = false; interact(); }
 
     // squish pedestrians by walking over them (only if they aren't about to be eaten)
-    for (const p of peds) {
-      if (p.state === 'dead' || p.state === 'eaten') continue;
-      if (Math.hypot(p.i - m.i, p.j - m.j) < 0.55) { if (monster.eatT <= 0) squishPed(p, false); }
+    if (m.on === 'ground') {
+      for (const p of peds) {
+        if (p.state === 'dead' || p.state === 'eaten') continue;
+        if (Math.hypot(p.i - m.i, p.j - m.j) < 0.55) { if (monster.eatT <= 0) squishPed(p, false); }
+      }
+    } else {
+      for (const p of peds) { // crushed while airborne overhead is impossible; squash on fall
+        if (p.state === 'dead' || p.state === 'eaten') continue;
+        if (m.on === 'fall' && m.z < 40 && Math.hypot(p.i - m.i, p.j - m.j) < 0.7) squishPed(p, false);
+      }
     }
   }
 
@@ -285,6 +440,23 @@
   function doAttack(kind) {
     const m = monster;
     const dmg = kind === 'kick' ? 60 : 32;
+    m.state = kind;
+    state.shake = kind === 'kick' ? 7 : 4;
+
+    // rooftop: punch DOWN into the building underfoot
+    if (m.on === 'roof') {
+      const b = m.b;
+      if (b && !b.dead) {
+        damageBuilding(b, Math.round(dmg * 1.3), b.cx + rnd(-30, 30), b.cy + rnd(-20, 20));
+        puff(b.cx + rnd(-40, 40), b.cy - b.roofH * 0.4, 12, '#c9a17b');
+        addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 50, kind === 'kick' ? 'KICK DOWN!' : 'SMASH DOWN!', '#ff5f5f');
+      } else {
+        addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 40, 'whiff', '#9aa0a6');
+      }
+      return;
+    }
+    if (m.on !== 'ground') return; // no attacks mid-climb/fall
+
     const reach = kind === 'kick' ? 1.15 : 0.9;
     const fw = facingWorld();
     const fl = Math.hypot(fw.i, fw.j) || 1;
@@ -340,6 +512,13 @@
     for (const p of peds) {
       if (p.state !== 'dead' && p.i > b.bx - 0.3 && p.i < b.bx + b.fw + 0.3 && p.j > b.by - 0.3 && p.j < b.by + b.fh + 0.3) squishPed(p, true);
     }
+    // monster rides the collapse down
+    const m = monster;
+    if ((m.on === 'roof' && m.b === b) || (m.on === 'climb' && m.b === b)) {
+      m.b = null;
+      startFall(60, 0, 0);
+      addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 40, 'RIDE IT DOWN!', '#ffd166');
+    }
   }
 
   function destroyPolice() {
@@ -353,6 +532,7 @@
 
   function interact() {
     const m = monster;
+    if (m.on !== 'ground') { addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 60, 'too high up', '#9aa0a6'); return; }
     if (m.held) { throwCar(); return; }
     // grab nearest car
     let best = null, bd = 1.3;
@@ -453,8 +633,8 @@
       }
       p.dir = cands.length ? cands[(Math.random() * cands.length) | 0] : (p.dir + 4) % 8;
     }
-    // siren damages the monster when very close
-    if (distMon < 1.6) {
+    // siren damages the monster when very close (not while elevated)
+    if (distMon < 1.6 && monster.z < 40) {
       state.health -= 10 * dt;
       if (state.health <= 0 && state.mode === 'play') gameOver();
     }
@@ -550,79 +730,48 @@
     const m = monster;
     const sx = isoX(m.i, m.j) - cam.x, sy = isoY(m.i, m.j) - cam.y;
     const bounce = m.moving ? Math.abs(Math.sin(m.animT)) * 5 : Math.sin(m.animT * 0.5) * 2;
-    const flip = m.dir >= 2 && m.dir <= 3 ? -1 : 1; // facing west flips the body
+    const flip = m.dir >= 2 && m.dir <= 3 ? 1 : -1; // gator sprite faces LEFT natively
     ctx.save();
     ctx.translate(sx, sy);
-    // shadow
+    // shadow stays on the ground under the monster
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath();
     ctx.ellipse(0, 0, 46, 16, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.translate(0, -m.z); // body lifted by elevation
     const bob = -bounce;
     const swing = Math.sin(m.animT) * 8;
     ctx.scale(flip, 1);
     const legSw = m.moving ? swing : 0;
-    // legs
-    ctx.fillStyle = '#3f7d2c';
-    ctx.fillRect(-30, -42 + (legSw > 0 ? -legSw * 0.6 : 0), 24, 42 + (legSw > 0 ? legSw * 0.6 : 0));
-    ctx.fillRect(2, -42 + (legSw < 0 ? legSw * 0.6 : 0), 24, 42 - (legSw < 0 ? legSw * 0.6 : 0));
-    // tail
-    ctx.fillStyle = '#356b25';
-    ctx.fillRect(-58, -30 + bob * 0.3, 30, 12);
-    ctx.fillRect(-70, -38 + bob * 0.3, 16, 10);
-    // torso (3 stories tall)
-    ctx.fillStyle = '#4e9936';
-    ctx.fillRect(-38, -128 + bob, 74, 88);
-    // belly
-    ctx.fillStyle = '#6fbf4a';
-    ctx.fillRect(-28, -112 + bob, 54, 58);
-    // spikes along back
-    ctx.fillStyle = '#2e5e20';
-    for (let k = 0; k < 4; k++) {
-      ctx.beginPath();
-      ctx.moveTo(-38, -120 + k * 20 + bob);
-      ctx.lineTo(-52, -112 + k * 20 + bob);
-      ctx.lineTo(-38, -104 + k * 20 + bob);
-      ctx.fill();
+    // gator body sprite (side profile, feet at y=0)
+    const gi = AssetLib.images['grom'];
+    if (gi) {
+      const GH = 170, gs = GH / gi.height;
+      ctx.drawImage(gi, -gi.width * gs / 2, -GH + bob * 0.4, gi.width * gs, GH);
     }
-    // back arm
-    ctx.fillStyle = '#3f7d2c';
-    ctx.fillRect(24, -120 + bob + (m.state === 'walk' ? -swing * 0.4 : 0), 16, 46);
-    // front arm: swings on punch/kick
-    let armAng = 0;
-    if (m.punchT > 0.15) armAng = -1.1;
-    else if (m.kickT > 0.35) armAng = -1.4;
-    ctx.save();
-    ctx.translate(-30, -118 + bob);
-    ctx.rotate(armAng);
-    ctx.fillStyle = '#4e9936';
-    ctx.fillRect(-12, 0, 18, 52);
-    ctx.fillStyle = '#2e5e20';   // claw fist
-    ctx.fillRect(-16, 44, 26, 20);
-    ctx.restore();
-    // head with jaw
-    ctx.fillStyle = '#5aa840';
-    ctx.fillRect(-26, -168 + bob, 52, 44);
-    ctx.fillStyle = '#2b3a2b'; // eye
-    ctx.fillRect(-4, -156 + bob, 12, 9);
-    ctx.fillStyle = '#e8e0c8'; // jaw
-    ctx.fillRect(-18, -128 + bob, 40, 10);
-    ctx.fillStyle = '#fff';
-    for (let t = 0; t < 4; t++) ctx.fillRect(-16 + t * 10, -128 + bob, 6, 5);
-    // kick leg raised
-    if (m.kickT > 0.3) {
-      ctx.fillStyle = '#3f7d2c';
+    // attack/climb overlays over the sprite
+    if (m.state === 'climb') {
+      // both arms reach overhead, alternating
+      ctx.fillStyle = '#2f6f52';
+      const armA = Math.sin(m.animT * 2) * 10;
+      ctx.fillRect(-34, -176 + armA, 16, 44);
+      ctx.fillRect(40, -176 - armA, 16, 44);
+    } else if (m.punchT > 0.15) {
+      ctx.fillStyle = '#2f6f52';
+      ctx.fillRect(-64, -128, 34, 18); // fist driven forward (sprite faces -x)
+    } else if (m.kickT > 0.35) {
+      ctx.fillStyle = '#2f6f52';
       ctx.save();
-      ctx.translate(-6, -48);
+      ctx.translate(-10, -46);
       ctx.rotate(-0.9);
       ctx.fillRect(0, 0, 22, 56);
       ctx.restore();
     }
     ctx.restore();
     // held car hovers over head (drawn outside the flip transform)
-    if (m.held) drawCarSprite(m.held, sx, sy - 195, 0);
-    // held car needs absolute coords — restore happened above, translate again
+    if (m.held) drawCarSprite(m.held, sx, sy - m.z - 195, 0);
   }
+
 
   function drawCarSprite(c, sx, sy, zoff) {
     const cell = c.info.cell;
@@ -671,9 +820,10 @@
     const img = AssetLib.images['bld_' + b.imgIndex];
     if (!img) return;
     const sx = b.cx - cam.x, sy = b.cy - cam.y;
-    if (sx < -300 || sx > canvas.width + 300 || sy < -300 || sy > canvas.height + 500) return;
-    // footprint diamond = source base (256-wide diamond) at half scale
-    const s = 0.5;
+    const cullX = img.width * BLD_SCALE + 200, cullY = img.height * BLD_SCALE + 200;
+    if (sx < -cullX || sx > canvas.width + cullX || sy < -cullY || sy > canvas.height + cullY) return;
+    // footprint diamond = source base diamond drawn at BLD_SCALE (1.4x the old 0.5)
+    const s = BLD_SCALE;
     ctx.save();
     if (b.dead) {
       ctx.globalAlpha = Math.max(0, 1 - b.fallT / 1.2);
@@ -790,12 +940,14 @@
     // controls
     if (helpVisible) {
       ctx.fillStyle = 'rgba(10,10,18,0.6)';
-      ctx.fillRect(canvas.width - 320, canvas.height - 118, 312, 110);
+      ctx.fillRect(canvas.width - 340, canvas.height - 136, 332, 128);
       ctx.fillStyle = '#9fe8a0';
       ctx.font = '13px monospace';
-      ctx.fillText('WASD/arrows walk · Z/J punch · X/K kick', canvas.width - 308, canvas.height - 96);
-      ctx.fillText('E grab car / eat pedestrian / throw', canvas.width - 308, canvas.height - 78);
-      ctx.fillText('H toggle help · R restart', canvas.width - 308, canvas.height - 60);
+      ctx.fillText('WASD/arrows walk · Z/J punch · X/K kick', canvas.width - 328, canvas.height - 114);
+      ctx.fillText('SPACE hold, move into building = climb', canvas.width - 328, canvas.height - 96);
+      ctx.fillText('SPACE on roof = jump off · Z = punch DOWN', canvas.width - 328, canvas.height - 78);
+      ctx.fillText('E grab car / eat pedestrian / throw', canvas.width - 328, canvas.height - 60);
+      ctx.fillText('H toggle help · R restart', canvas.width - 328, canvas.height - 42);
     }
     // "GOAL" progress on collapsed near-completion
     if (pct >= 45 && pct < 60) {
@@ -803,6 +955,13 @@
       ctx.font = 'bold 20px monospace';
       ctx.textAlign = 'center';
       ctx.fillText('ALMOST THERE — ' + (60 - pct) + '% TO GO', canvas.width / 2, 40);
+      ctx.textAlign = 'left';
+    }
+    if (monster.on === 'roof') {
+      ctx.fillStyle = '#7dff5a';
+      ctx.font = 'bold 16px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('ON THE ROOF — Z/X PUNCH DOWN · SPACE JUMP OFF', canvas.width / 2, canvas.height - 20);
       ctx.textAlign = 'left';
     }
     if (monster.held) {
@@ -831,7 +990,7 @@
       updateParticles(dt);
       // camera follow
       const tx = isoX(monster.i, monster.j) - canvas.width / 2;
-      const ty = isoY(monster.i, monster.j) - canvas.height / 2;
+      const ty = isoY(monster.i, monster.j) - monster.z * 0.75 - canvas.height / 2;
       cam.x += (tx - cam.x) * Math.min(1, dt * 6);
       cam.y += (ty - cam.y) * Math.min(1, dt * 6);
       state.shake = Math.max(0, state.shake - dt * 30);
@@ -873,7 +1032,8 @@
     }
     for (const p of peds) if (p.state !== 'dead' && p.state !== 'eaten') ents.push({ d: isoY(p.i, p.j), f: () => drawPed(p) });
     if (police && !police.dead) ents.push({ d: isoY(police.i, police.j), f: () => drawCarSprite(police, isoX(police.i, police.j) - cam.x, isoY(police.i, police.j) - cam.y, 0) });
-    ents.push({ d: isoY(monster.i, monster.j) + 1, f: drawMonster });
+    const md = monster.on === 'roof' && monster.b ? Math.max(isoY(monster.i, monster.j) + 1, monster.b.cy + 2) : isoY(monster.i, monster.j) + 1;
+    ents.push({ d: md, f: drawMonster });
     ents.sort((a, b) => a.d - b.d);
     for (const e of ents) e.f();
     drawParticles();
