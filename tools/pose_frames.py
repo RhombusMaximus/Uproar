@@ -25,9 +25,49 @@ def key_pose(path):
     rgba[m, 2] = (b[m] * 0.6).astype(np.uint8)
     img = Image.fromarray(rgba, "RGBA")
     img = img.crop(img.getbbox())
+    # drop debris: connected opaque components not touching the largest blob
+    arr = np.array(img)
+    keep = _largest_blob_mask(arr[:, :, 3] > 60)
+    arr[:, :, 3] = np.where(keep, arr[:, :, 3], 0)
+    img = Image.fromarray(arr, "RGBA")
     img.thumbnail((320, 320), Image.NEAREST)
     img = img.transpose(Image.FLIP_LEFT_RIGHT)  # game faces left
     return img
+
+def _largest_blob_mask(mask):
+    """Keep components with area >= 8% of the largest (kill specks, keep body parts)."""
+    h, w = mask.shape
+    ys, xs = np.where(mask)
+    if len(xs) == 0:
+        return mask
+    seen = np.zeros_like(mask, dtype=bool)
+    comps = []
+    from collections import deque
+    for y0, x0 in zip(ys, xs):
+        if seen[y0, x0]:
+            continue
+        comp = []
+        q = deque([(y0, x0)])
+        seen[y0, x0] = True
+        while q:
+            y, x = q.popleft()
+            comp.append((y, x))
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    ny, nx = y + dy, x + dx
+                    if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        q.append((ny, nx))
+        comps.append(comp)
+    if not comps:
+        return mask
+    biggest = max(len(c) for c in comps)
+    keepmap = np.zeros_like(mask, dtype=bool)
+    for c in comps:
+        if len(c) >= 0.08 * biggest or len(c) >= 400:
+            for y, x in c:
+                keepmap[y, x] = True
+    return keepmap
 
 # uniform display height: resize each pose so its bbox height matches the idle pose's
 frames = {}
