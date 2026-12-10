@@ -226,14 +226,16 @@
     if (e.code === 'Enter' && state.mode === 'title') startGame();
     if (e.code === 'KeyR') startGame();
     if (e.code === 'KeyH' && state.mode !== 'title') toggleHelp();
+    if (e.code === 'KeyM' && state.mode !== 'title') { const unmuted = SFX.toggle(); addFloater(isoX(monster.i, monster.j), isoY(monster.i, monster.j) - 200, unmuted ? 'SOUND ON' : 'SOUND OFF', '#9aa0a6'); }
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
   canvas.addEventListener('mousedown', () => { if (state.mode === 'title') startGame(); else if (state.mode === 'won' || state.mode === 'over') startGame(); });
 
   function toggleHelp() {
-    if (state.mode === 'paused') { state.mode = 'play'; overlay.classList.add('hidden'); return; }
+    if (state.mode === 'paused') { state.mode = 'play'; SFX.music(true); overlay.classList.add('hidden'); return; }
     if (state.mode === 'play') {
+      SFX.music(false);
       state.mode = 'paused';
       overlayText.textContent = 'PAUSED\n\n' + overlayText.dataset.help;
       goText.textContent = '— H TO RESUME —';
@@ -242,6 +244,7 @@
   }
   function startGame() {
     overlay.classList.add('hidden');
+    SFX.ensure(); SFX.play('start'); SFX.music(true);
     state.mode = 'play';
     state.score = 0;
     state.health = 100;
@@ -343,12 +346,14 @@
         const fallPx = -m.vz;
         m.on = 'ground';
         m.wvx = m.wvy = 0; m.vz = 0;
+        SFX.play('stomp');
         state.shake = 6;
         puff(isoX(m.i, m.j), isoY(m.i, m.j), 8, '#8a8f98');
         if (fallPx > 380) { // only high falls hurt, lightly
           const dmg = Math.min(15, Math.round((fallPx - 380) * 0.03));
           if (dmg > 0) {
             state.health -= dmg;
+            SFX.play('hurt');
             addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 60, 'OUCH -' + dmg, '#ff5f5f');
             if (state.health <= 0 && state.mode === 'play') gameOver();
           }
@@ -411,6 +416,8 @@
       }
       m.animT += dt * 9;
       m.state = 'walk';
+      m.stepT = (m.stepT || 0) + dt;
+      if (m.stepT > 0.42) { m.stepT = 0; SFX.play('stomp'); }
     } else { m.animT += dt * 3; m.state = 'idle'; }
 
     m.punchT = Math.max(0, m.punchT - dt);
@@ -445,6 +452,7 @@
     const m = monster;
     const dmg = kind === 'kick' ? 60 : 32;
     m.state = kind;
+    SFX.play(kind === 'kick' ? 'kick' : 'punch');
     state.shake = kind === 'kick' ? 7 : 4;
 
     // rooftop: punch DOWN into the building underfoot
@@ -499,6 +507,7 @@
   function damageBuilding(b, dmg, px, py) {
     b.hp -= dmg;
     state.score += dmg;
+    SFX.play('hit'); if (Math.random() < 0.6) SFX.play('crack');
     for (let n = 0; n < 10; n++) debris(px + rnd(-20, 20), py - rnd(10, 60), '#c9a17b');
     if (b.hp <= 0 && !b.dead) collapseBuilding(b);
   }
@@ -508,6 +517,7 @@
     b.fallT = 0;
     state.score += 500;
     state.shake = 12;
+    SFX.play('collapse'); SFX.play('roar');
     for (let n = 0; n < 40; n++) {
       debris(b.cx + rnd(-60, 60), b.cy + rnd(-40, 40), ['#8a8f98', '#6e7278', '#c9a17b', '#4d4037'][(Math.random() * 4) | 0]);
     }
@@ -528,6 +538,7 @@
   function destroyPolice() {
     police.dead = true;
     police.respawn = 6;
+    SFX.play('splat'); SFX.play('collapse');
     state.score += 1000;
     puff(isoX(police.i, police.j), isoY(police.i, police.j) - 10, 30, '#ffb703');
     addFloater(isoX(police.i, police.j), isoY(police.i, police.j) - 40, '+1000 SIREN SOUP', '#7dff5a');
@@ -548,6 +559,7 @@
     if (best) {
       best.held = true;
       m.held = best;
+      SFX.play('grab');
       addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 130, 'GRABBED!', '#7dff5a');
       return;
     }
@@ -562,6 +574,7 @@
       bp.state = 'eaten';
       state.score += 300;
       m.eatT = 0.4;
+      SFX.play('chomp');
       addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 120, 'YUM +300', '#7dff5a');
       puff(isoX(bp.i, bp.j), isoY(bp.i, bp.j), 8, '#c1121f');
       return;
@@ -576,6 +589,7 @@
     c.held = false;
     m.held = null;
     c.flying = true;
+    SFX.play('whoosh');
     const fw = facingWorld();
     const fl = Math.hypot(fw.i, fw.j) || 1;
     c.vx = fw.i / fl * 9; c.vy = fw.j / fl * 9;   // tiles/s along facing
@@ -639,6 +653,8 @@
     }
     // siren damages the monster when very close (not while elevated)
     if (distMon < 1.6 && monster.z < 40) {
+      police.sfxT = (police.sfxT || 0) + dt;
+      if (police.sfxT > 1.8) { police.sfxT = 0; SFX.play('siren'); }
       state.health -= 10 * dt;
       if (state.health <= 0 && state.mode === 'play') gameOver();
     }
@@ -670,12 +686,14 @@
   function squishPed(p, byAttack) {
     p.state = 'dead';
     p.deadT = 0;
+    SFX.play('splat');
     state.score += byAttack ? 150 : 100;
     puff(isoX(p.i, p.j), isoY(p.i, p.j), 10, '#c1121f');
     addFloater(isoX(p.i, p.j), isoY(p.i, p.j) - 30, byAttack ? 'BONK +150' : 'SQUISH +100', '#ff9e00');
   }
 
   function gameOver() {
+    SFX.play('lose'); SFX.music(false);
     state.mode = 'over';
     overlayText.dataset.help = overlayText.textContent;
     overlayText.textContent = 'THE S.W.A.T. DRAGGED YOU DOWN.\n\nFINAL SCORE: ' + state.score + '\nDESTRUCTION: ' + destructionPct() + '%';
@@ -684,6 +702,7 @@
   }
   function checkWin() {
     if (destructionPct() >= 60 && state.mode === 'play') {
+      SFX.play('win'); SFX.music(false);
       state.mode = 'won';
       overlayText.dataset.help = overlayText.textContent;
       overlayText.textContent = 'CITY LEVELED! THE UPROAR IS COMPLETE.\n\nSCORE: ' + state.score + '\nDESTRUCTION: ' + destructionPct() + '%';
