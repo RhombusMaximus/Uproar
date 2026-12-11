@@ -46,6 +46,12 @@ for k, (r, c) in enumerate([(2, 11), (3, 13), (3, 14), (3, 15)]):
 xc = floors.crop((11 * 256, 3 * 256 + 64, 12 * 256, 3 * 256 + 200)).resize((TW, TH), Image.Resampling.NEAREST)
 xc.save(f"{OUT}/city/xwalk_0.png")
 manifest["roads"]["xwalk_0"] = {"file": "assets/city/xwalk_0.png", "w": TW, "h": TH}
+wt = floors.crop((12 * 256, 0 * 256 + 64, 13 * 256, 0 * 256 + 200)).resize((TW, TH), Image.Resampling.NEAREST)
+wt.save(f"{OUT}/city/water_0.png")
+manifest["roads"]["water_0"] = {"file": "assets/city/water_0.png", "w": TW, "h": TH}
+gr = floors.crop((8 * 256, 0 * 256 + 64, 9 * 256, 0 * 256 + 200)).resize((TW, TH), Image.Resampling.NEAREST)
+gr.save(f"{OUT}/city/grass_0.png")
+manifest["roads"]["grass_0"] = {"file": "assets/city/grass_0.png", "w": TW, "h": TH}
 
 # ---- 2. Buildings: master sheets are complete buildings -> trim & save ----
 BUILDINGS = [

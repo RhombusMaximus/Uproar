@@ -576,6 +576,16 @@ window.ASSET_MANIFEST = {
    "file": "assets/city/xwalk_0.png",
    "w": 128,
    "h": 68
+  },
+  "water_0": {
+   "file": "assets/city/water_0.png",
+   "w": 128,
+   "h": 68
+  },
+  "grass_0": {
+   "file": "assets/city/grass_0.png",
+   "w": 128,
+   "h": 68
   }
  }
 };

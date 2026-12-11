@@ -13,7 +13,7 @@
   const TILE_W = 128, TILE_H = 64;          // half-scale 2:1 iso diamond (true tile pitch)
   const HALF_W = TILE_W / 2, HALF_H = TILE_H / 2;
   const GRID_W = 20, GRID_H = 14;
-  const PED_SCALE = 1.7;                    // human frames are 56x40
+  const PED_SCALE = 1.2;                    // humans are small next to a kaiju
   const CAR_SCALE = 0.45;                   // car frames are 100..128 px
   const BLD_SCALE = 0.7;                    // 1.4x the old 0.5 — buildings dwarf GROM
   const CLIMB_TIME = 0.8;                   // seconds to climb a facade
@@ -91,7 +91,13 @@
             mirror = (j % 4 !== 3);
           }
         } else {
-          img = Math.random() < 0.5 ? rand('lot_') : rand('pave_');
+          // weighted ground: wooden boardwalk + dirt/grass are terrain, keep rare
+          const r = Math.random();
+          if (r < 0.03) img = AssetLib.images['tile_lot_5'];        // boardwalk
+          else if (r < 0.08) img = AssetLib.images['tile_lot_6'];   // dirt
+          else if (r < 0.16) img = AssetLib.images['tile_lot_7'];   // grass
+          else if (r < 0.58) img = AssetLib.images['tile_lot_' + ((Math.random() * 5) | 0)];
+          else img = AssetLib.images['tile_pave_' + ((Math.random() * 8) | 0)];
         }
         tiles.push({ kind: isRoad(i, j) ? 'road' : 'block', img, mirror, i, j });
       }
@@ -102,8 +108,22 @@
     const bnames = Object.keys(M.buildings ? M.buildings : []);
     for (let bi = 0; bi * 4 + 2 < GRID_W; bi++) {
       for (let bj = 0; bj * 4 + 2 < GRID_H; bj++) {
-        if (Math.random() < 0.15) continue; // empty lot with props
         const bx = bi * 4, by = bj * 4;
+        if (Math.random() < 0.15) {
+          // empty lot: half become parks — grass with a pond + trees
+          if (Math.random() < 0.5 && window.AssetLib.images['tile_water_0']) {
+            for (let pi = bx; pi < bx + 3 && pi < GRID_W; pi++) {
+              for (let pj = by; pj < by + 3 && pj < GRID_H; pj++) {
+                const t = tiles[pj * GRID_W + pi];
+                if (!t || t.kind === 'road') continue;
+                const center = (pi === bx + 1 && pj === by + 1);
+                t.img = window.AssetLib.images[center ? 'tile_water_0' : 'tile_grass_0'];
+                t.mirror = false;
+              }
+            }
+          }
+          continue; // empty lot with props
+        }
         const b = placeBuilding(bx, by, 2, 2);
         if (b) buildings.push(b);
         // some blocks get a second small building
@@ -772,10 +792,10 @@
     const flip = m.dir >= 2 && m.dir <= 3 ? 1 : -1; // gator sprite faces LEFT natively
     ctx.save();
     ctx.translate(sx, sy);
-    // shadow stays on the ground under the monster
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    // shadow stays on the ground under the monster (dark asphalt needs a strong mark)
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
     ctx.beginPath();
-    ctx.ellipse(0, 0, 46, 16, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 50, 18, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.translate(0, -m.z); // body lifted by elevation
     const bob = -bounce;
@@ -790,13 +810,13 @@
       : 'idle';
     let gi = AssetLib.images['grom_' + poseFor] || AssetLib.images['grom'];
     if (gi) {
-      const GH = 170, gs = GH / gi.height;
+      const GH = 205, gs = GH / gi.height;
       ctx.drawImage(gi, -gi.width * gs / 2, -GH + bob * 0.4, gi.width * gs, GH);
     }
     // pose frame already conveys punch/kick/climb (no rect overlays needed)
     ctx.restore();
     // held car hovers over head (drawn outside the flip transform)
-    if (m.held) drawCarSprite(m.held, sx, sy - m.z - 195, 0);
+    if (m.held) drawCarSprite(m.held, sx, sy - m.z - 220, 0);
   }
 
 
@@ -1052,14 +1072,20 @@
     for (const b of buildings) if (b.dead && b.fallT > 0.9) drawBuilding(b);
     // depth-sorted entities: buildings (alive), cars, peds, monster, police
     const ents = [];
-    for (const b of buildings) if (!(b.dead && b.fallT > 0.9)) ents.push({ d: b.cy, f: () => drawBuilding(b) });
+    // buildings sort by their FRONT (south) footprint vertex — center depth
+    // under-orders tall buildings, making things in front of them draw on top
+    // (reads as if standing on the roof). bFront = isoY(bx+fw, by+fh).
+    const bFront = (b) => (b.bx + b.fw + b.by + b.fh) * 32;
+    for (const b of buildings) if (!(b.dead && b.fallT > 0.9)) ents.push({ d: bFront(b), f: () => drawBuilding(b) });
     for (const c of cars) {
       if (c.held || c.dead) continue;
       ents.push({ d: isoY(c.i, c.j), f: () => drawCarSprite(c, isoX(c.i, c.j) - cam.x, isoY(c.i, c.j) - cam.y, c.z) });
     }
     for (const p of peds) if (p.state !== 'dead' && p.state !== 'eaten') ents.push({ d: isoY(p.i, p.j), f: () => drawPed(p) });
     if (police && !police.dead) ents.push({ d: isoY(police.i, police.j), f: () => drawCarSprite(police, isoX(police.i, police.j) - cam.x, isoY(police.i, police.j) - cam.y, 0) });
-    const md = monster.on === 'roof' && monster.b ? Math.max(isoY(monster.i, monster.j) + 1, monster.b.cy + 2) : isoY(monster.i, monster.j) + 1;
+    const md = (monster.on === 'roof' || monster.on === 'climb') && monster.b
+      ? Math.max(isoY(monster.i, monster.j) + 1, bFront(monster.b) + 2)
+      : isoY(monster.i, monster.j) + 1;
     ents.push({ d: md, f: drawMonster });
     ents.sort((a, b) => a.d - b.d);
     for (const e of ents) e.f();

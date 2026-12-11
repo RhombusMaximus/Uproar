@@ -3,6 +3,7 @@
 bottom-anchored, left-facing sprite frames: assets/monsters/anim_*.png"""
 from PIL import Image
 import numpy as np, os, glob
+from collections import deque
 
 OUT = "/home/hermes/uproar/assets/monsters"
 os.makedirs(OUT, exist_ok=True)
@@ -29,10 +30,43 @@ def key_pose(path):
     arr = np.array(img)
     keep = _largest_blob_mask(arr[:, :, 3] > 60)
     arr[:, :, 3] = np.where(keep, arr[:, :, 3], 0)
-    img = Image.fromarray(arr, "RGBA")
+    img = _postprocess(Image.fromarray(arr, "RGBA"))
     img.thumbnail((320, 320), Image.NEAREST)
     img = img.transpose(Image.FLIP_LEFT_RIGHT)  # game faces left
     return img
+
+def _postprocess(img):
+    """Binarize alpha, fill interior keying holes (body color borrowed from
+    neighbours), trim. Holes exist because belly tones sat near the bg color."""
+    a = np.array(img).copy()
+    a[:, :, 3] = np.where(a[:, :, 3] >= 100, 255, 0).astype(np.uint8)
+    h, w = a.shape[:2]
+    solid = a[:, :, 3] > 0
+    outside = np.zeros((h, w), dtype=bool)
+    q = deque()
+    for x in range(w):
+        for y in (0, h - 1):
+            if not solid[y, x]: outside[y, x] = True; q.append((y, x))
+    for y in range(h):
+        for x in (0, w - 1):
+            if not solid[y, x]: outside[y, x] = True; q.append((y, x))
+    while q:
+        y, x = q.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < h and 0 <= nx < w and not solid[ny, nx] and not outside[ny, nx]:
+                outside[ny, nx] = True; q.append((ny, nx))
+    # interior = transparent and NOT reachable from the border -> solid body
+    fillmask = (~solid) & (~outside)
+    a[:, :, 3] = np.where(solid | fillmask, 255, 0).astype(np.uint8)
+    ys, xs = np.where(fillmask)
+    for y, x in zip(ys, xs):
+        region = a[max(0, y - 8):y + 9, max(0, x - 8):x + 9]
+        m = region[:, :, 3] > 0
+        if m.any():
+            a[y, x, :3] = np.median(region[m, :3], axis=0).astype(np.uint8)
+    out = Image.fromarray(a, "RGBA")
+    return out.crop(out.getbbox())
 
 def _largest_blob_mask(mask):
     """Keep components with area >= 8% of the largest (kill specks, keep body parts)."""
