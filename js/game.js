@@ -111,23 +111,25 @@
     // buildings: one per block (blocks are the 3x3 interior between road strips)
     buildings = [];
     const bnames = Object.keys(M.buildings ? M.buildings : []);
+    const parkTiles = new Set(), parkOpen = [];
     for (let bi = 0; bi * 4 + 2 < GRID_W; bi++) {
       for (let bj = 0; bj * 4 + 2 < GRID_H; bj++) {
         const bx = bi * 4, by = bj * 4;
         if (Math.random() < 0.15) {
-          // empty lot: half become parks — grass with a pond + trees
-          if (Math.random() < 0.5 && window.AssetLib.images['tile_water_0']) {
-            for (let pi = bx; pi < bx + 3 && pi < GRID_W; pi++) {
-              for (let pj = by; pj < by + 3 && pj < GRID_H; pj++) {
-                const t = tiles[pj * GRID_W + pi];
-                if (!t || t.kind === 'road') continue;
-                const center = (pi === bx + 1 && pj === by + 1);
-                t.img = window.AssetLib.images[center ? 'tile_water_0' : 'tile_grass_0'];
-                t.mirror = false;
-              }
+          // buildingless lot = city park: all grass, some with a pond
+          const pond = Math.random() < 0.45 && !!window.AssetLib.images['tile_water_0'];
+          for (let pi = bx; pi < bx + 3 && pi < GRID_W; pi++) {
+            for (let pj = by; pj < by + 3 && pj < GRID_H; pj++) {
+              const t = tiles[pj * GRID_W + pi];
+              if (!t || t.kind === 'road') continue;
+              const center = pond && pi === bx + 1 && pj === by + 1;
+              t.img = window.AssetLib.images[center ? 'tile_water_0' : 'tile_grass_0'];
+              t.mirror = false;
+              parkTiles.add(pj * GRID_W + pi);
+              if (!center) parkOpen.push([pi, pj]);
             }
           }
-          continue; // empty lot with props
+          continue; // park block
         }
         const b = placeBuilding(bx, by, 2, 2);
         if (b) buildings.push(b);
@@ -174,13 +176,24 @@
       }
     }
 
-    // props sprinkled on block edges (never on building footprints)
+    // park furniture: benches, trash cans, trees on open park grass
     props = [];
+    const parkPropNames = ['Bench_Wooden', 'Bench_Concrete', 'Public_Bin_1', 'Tree_1', 'Palm_1', 'Wheelie_Bin_1A'];
+    for (const [i, j] of parkOpen) {
+      const count = 1 + ((Math.random() * 2) | 0); // 1-2 items per free park tile
+      for (let n = 0; n < count; n++) {
+        const name = parkPropNames[(Math.random() * parkPropNames.length) | 0];
+        const img = AssetLib.images['prop_' + name];
+        if (!img) continue;
+        props.push({ x: isoX(i, j) + rnd(-26, 26), y: isoY(i, j) + rnd(-10, 10), img, s: 1 });
+      }
+    }
+    // props sprinkled on block edges (never on building footprints or parks)
     const propNames = ['Tree_1', 'Bench_Wooden', 'Hydrant_1', 'Wheelie_Bin_1A', 'Street_Light_1',
       'Dumpster_1', 'Traffic_Light_1', 'Billboard_1', 'Palm_1', 'Carton_Box_1'];
     for (let n = 0; n < 60; n++) {
       const i = (Math.random() * GRID_W) | 0, j = (Math.random() * GRID_H) | 0;
-      if (isRoad(i, j) || insideBuilding(i, j)) continue;
+      if (isRoad(i, j) || insideBuilding(i, j) || parkTiles.has(j * GRID_W + i)) continue;
       const name = propNames[(Math.random() * propNames.length) | 0];
       const img = AssetLib.images['prop_' + name];
       if (!img) continue;
