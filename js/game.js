@@ -101,8 +101,8 @@
           if (r < 0.01) img = AssetLib.images['tile_lot_5'];        // boardwalk — rare
           else if (r < 0.05) img = AssetLib.images['tile_lot_6'];   // dirt
           else if (r < 0.13) img = AssetLib.images['tile_lot_7'];   // grass
-          else if (r < 0.57) img = AssetLib.images['tile_lot_' + ((Math.random() * 5) | 0)];
-          else img = AssetLib.images['tile_pave_' + ((Math.random() * 8) | 0)];
+          // pure families only — path-variant tiles are reserved for entrances
+          else img = AssetLib.images[r < 0.56 ? 'tile_lot_0' : 'tile_pave_0'];
         }
         tiles.push({ kind: isRoad(i, j) ? 'road' : 'block', img, i, j });
       }
@@ -140,21 +140,37 @@
     }
     state.buildingsTotal = buildings.length;
 
-    // ground under buildings: consistent courtyard pad per footprint + a tan
-    // walkway leading to the south face (the entrance), never over roads
+    // ground under buildings — family-matched (grey brick w/ grey, tan w/ tan):
+    //   tan families (beige/pink/motel): lot_0 pure tan pad, lot_1-3 accents
+    //   grey families (brick/office/green/glass): pave_0 pad, pave_1-3 accents
+    // the accent variants carry the pack's contrasting entrance paths
+    const bFamily = (b) => {
+      const f = (b.small ? M.smallBuildings[b.imgIndex] : M.buildings[b.imgIndex]).file;
+      return /beige|pink|motel/.test(f) ? 'tan' : 'gray';
+    };
+    const padImg  = (fam) => AssetLib.images['tile_' + (fam === 'tan' ? 'lot_0' : 'pave_0')];
+    // accents: tan family = lot_1-3 (gray paths); gray family = pave_1-6
+    // (tan paths AND light-gray paths — the pave set has both)
+    const accImg  = (fam) => AssetLib.images['tile_' + (fam === 'tan' ? 'lot_' : 'pave_') + (1 + ((Math.random() * (fam === 'tan' ? 3 : 6)) | 0))];
+    const setTile = (i, j, img) => {
+      if (i < 0 || j < 0 || i >= GRID_W || j >= GRID_H) return;
+      if (isRoad(i, j)) return;
+      const t = tiles[j * GRID_W + i];
+      if (t) t.img = img;
+    };
+    // primary buildings paint their whole 3x3 lot; corner shops paint their tile
     for (const b of buildings) {
-      const pad = AssetLib.images['tile_pave_' + ((b.bx * 3 + b.by * 7) % 8)];
-      if (pad) for (let i = b.bx; i < b.bx + b.fw; i++) for (let j = b.by; j < b.by + b.fh; j++) {
-        const t = tiles[j * GRID_W + i];
-        if (t && !isRoad(i, j)) t.img = pad;
-      }
-      // walkway tiles flanking the footprint's south vertex
-      for (const [wi, wj] of [[b.bx + b.fw - 1, b.by + b.fh], [b.bx + b.fw, b.by + b.fh - 1]]) {
-        if (wi < 0 || wj < 0 || wi >= GRID_W || wj >= GRID_H || isRoad(wi, wj)) continue;
-        if (insideBuilding(wi, wj)) continue;
-        const t = tiles[wj * GRID_W + wi];
-        const walk = AssetLib.images['tile_lot_0'];
-        if (t && walk) t.img = walk;
+      const fam = bFamily(b), pad = padImg(fam);
+      b.family = fam;
+      const span = b.fw === 2 ? 3 : 1; // primary 2x2 covers the 3x3 lot interior
+      for (let i = b.bx; i < b.bx + span; i++) for (let j = b.by; j < b.by + span; j++) setTile(i, j, pad);
+      // entrance accents flanking the footprint's south vertex
+      if (b.fw === 2) {
+        setTile(b.bx + 1, b.by + 2, accImg(fam));
+        setTile(b.bx + 2, b.by + 1, accImg(fam));
+      } else {
+        setTile(b.bx, b.by + 1, accImg(fam));
+        setTile(b.bx + 1, b.by, accImg(fam));
       }
     }
 
