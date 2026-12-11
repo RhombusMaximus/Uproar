@@ -164,15 +164,22 @@
     for (const b of buildings) {
       const fam = bFamily(b), pad = padImg(fam);
       b.family = fam;
-      const span = b.fw === 2 ? 3 : 1; // primary 2x2 covers the 3x3 lot interior
-      for (let i = b.bx; i < b.bx + span; i++) for (let j = b.by; j < b.by + span; j++) setTile(i, j, pad);
-      // entrance accents flanking the footprint's south vertex
+      // footprint = pure pad; the block-edge ring gets path/transition tiles
+      // (buildings never extend past the path ring)
+      for (let i = b.bx; i < b.bx + b.fw; i++) for (let j = b.by; j < b.by + b.fh; j++) setTile(i, j, pad);
       if (b.fw === 2) {
-        setTile(b.bx + 1, b.by + 2, accImg(fam));
-        setTile(b.bx + 2, b.by + 1, accImg(fam));
+        // the visible block-edge ring (3x3 lot minus footprint) = path tiles;
+        // the corner-shop tile (if any) keeps its own pad via insideBuilding
+        for (let i = b.bx; i < b.bx + 3; i++) for (let j = b.by; j < b.by + 3; j++) {
+          if (i >= b.bx && i < b.bx + b.fw && j >= b.by && j < b.by + b.fh) continue;
+          if (insideBuilding(i, j)) continue;
+          setTile(i, j, accImg(fam));
+        }
       } else {
-        setTile(b.bx, b.by + 1, accImg(fam));
-        setTile(b.bx + 1, b.by, accImg(fam));
+        // walkway on the two tiles flanking the shop's south vertex
+        for (const [wi, wj] of [[b.bx + b.fw - 1, b.by + b.fh], [b.bx + b.fw, b.by + b.fh - 1]]) {
+          if (!insideBuilding(wi, wj)) setTile(wi, wj, accImg(fam));
+        }
       }
     }
 
@@ -260,9 +267,13 @@
       const hp = Math.round(60 + info.h * 1.2);
       const img = AssetLib.images[key + cand];
       // rooftop height in screen px above the footprint bottom vertex (matches draw scale)
-      const s = small ? SMALL_BLD_SCALE : BLD_SCALE;
+      const base = small ? SMALL_BLD_SCALE : BLD_SCALE;
+      // sprite may never be wider than its footprint diamond minus a margin —
+      // otherwise tall/wide art spills over the block edge into the road
+      const fitW = (fw + fh) * 64 * 0.92 / img.width;
+      const s = Math.min(base, fitW);
       const roofH = img ? Math.max(70, img.height * s * 0.82) : 120;
-      return { imgIndex: cand, small: !!small, bx, by, fw, fh, hp, maxHp: hp, dead: false,
+      return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
         fallT: 0, roofH,
         cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
     }
@@ -919,7 +930,7 @@
     const img = AssetLib.images['bld_' + b.imgIndex];
     if (!img) return;
     const sx = b.cx - cam.x, sy = b.cy - cam.y;
-    const s = b.small ? SMALL_BLD_SCALE : BLD_SCALE;
+    const s = b.s;
     const cullX = img.width * s + 200, cullY = img.height * s + 200;
     if (sx < -cullX || sx > canvas.width + cullX || sy < -cullY || sy > canvas.height + cullY) return;
     ctx.save();
@@ -1134,9 +1145,22 @@
     }
     for (const p of peds) if (p.state !== 'dead' && p.state !== 'eaten') ents.push({ d: isoY(p.i, p.j), f: () => drawPed(p) });
     if (police && !police.dead) ents.push({ d: isoY(police.i, police.j), f: () => drawCarSprite(police, isoX(police.i, police.j) - cam.x, isoY(police.i, police.j) - cam.y, 0) });
-    const md = (monster.on === 'roof' || monster.on === 'climb') && monster.b
+    let md = (monster.on === 'roof' || monster.on === 'climb') && monster.b
       ? Math.max(isoY(monster.i, monster.j) + 1, bFront(monster.b) + 2)
       : isoY(monster.i, monster.j) + 1;
+    // a kaiju isn't hidden by buildings shorter than himself — small shops
+    // that overlap him on screen must draw BEFORE him (no floating read)
+    for (const b of buildings) {
+      if (b.dead || b.roofH > 150) continue;
+      const img = AssetLib.images['bld_' + b.imgIndex];
+      if (!img) continue;
+      const bx2 = isoX(b.bx + b.fw, b.by + b.fh) - cam.x, by2 = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
+      const sx = isoX(monster.i, monster.j) - cam.x, sy = isoY(monster.i, monster.j) - cam.y;
+      const bw = img.width * b.s, bh = img.height * b.s;
+      if (sx + 60 > bx2 - bw / 2 && sx - 60 < bx2 + bw / 2 && sy + 4 > by2 - bh && sy - 205 < by2) {
+        md = Math.max(md, bFront(b) + 1);
+      }
+    }
     ents.push({ d: md, f: drawMonster });
     ents.sort((a, b) => a.d - b.d);
     for (const e of ents) e.f();
@@ -1159,13 +1183,12 @@
     const mx = isoX(m.i, m.j) - cam.x, my = isoY(m.i, m.j) - cam.y;
     const mw = 130, mhTop = 210;
     for (const b of buildings) {
-      if (b.dead || (b.bx + b.fw + b.by + b.fh) * 32 <= md) continue;
+      if (b.dead || b.roofH > 150 || (b.bx + b.fw + b.by + b.fh) * 32 <= md) continue;
       const img = AssetLib.images['bld_' + b.imgIndex];
       if (!img) continue;
       const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
       const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
-      const bs = b.small ? SMALL_BLD_SCALE : BLD_SCALE;
-      const bw = img.width * bs, bh = img.height * bs;
+const bw = img.width * b.s, bh = img.height * b.s;
       if (mx + mw / 2 > bx - bw / 2 && mx - mw / 2 < bx + bw / 2 &&
           my - mhTop < by && my > by - bh) return true;
     }
