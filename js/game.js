@@ -16,6 +16,7 @@
   const PED_SCALE = 1.2;                    // humans are small next to a kaiju
   const CAR_SCALE = 0.45;                   // car frames are 100..128 px
   const BLD_SCALE = 0.7;                    // 1.4x the old 0.5 — buildings dwarf GROM
+  const SMALL_BLD_SCALE = 0.62;             // low-rise corner shops (256-cell art)
   const CLIMB_TIME = 0.8;                   // seconds to climb a facade
   const DIRS = [ // screen-space facing vectors, index = sprite row (S,SW,W,NW,N,NE,E,SE)
     [0, 1], [-0.707, 0.707], [-1, 0], [-0.707, -0.707], [0, -1], [0.707, -0.707], [1, 0], [0.707, 0.707]
@@ -130,14 +131,32 @@
         }
         const b = placeBuilding(bx, by, 2, 2);
         if (b) buildings.push(b);
-        // some blocks get a second small building
-        if (Math.random() < 0.35) {
-          const b2 = placeBuilding(bx + 2, by + 2, 1, 2, [b]);
+        // corner shop on the lot's free tile (1x1, low-rise shop art)
+        if (Math.random() < 0.45) {
+          const b2 = placeBuilding(bx + 2, by + 2, 1, 1, [b], true);
           if (b2) buildings.push(b2);
         }
       }
     }
     state.buildingsTotal = buildings.length;
+
+    // ground under buildings: consistent courtyard pad per footprint + a tan
+    // walkway leading to the south face (the entrance), never over roads
+    for (const b of buildings) {
+      const pad = AssetLib.images['tile_pave_' + ((b.bx * 3 + b.by * 7) % 8)];
+      if (pad) for (let i = b.bx; i < b.bx + b.fw; i++) for (let j = b.by; j < b.by + b.fh; j++) {
+        const t = tiles[j * GRID_W + i];
+        if (t && !isRoad(i, j)) t.img = pad;
+      }
+      // walkway tiles flanking the footprint's south vertex
+      for (const [wi, wj] of [[b.bx + b.fw - 1, b.by + b.fh], [b.bx + b.fw, b.by + b.fh - 1]]) {
+        if (wi < 0 || wj < 0 || wi >= GRID_W || wj >= GRID_H || isRoad(wi, wj)) continue;
+        if (insideBuilding(wi, wj)) continue;
+        const t = tiles[wj * GRID_W + wi];
+        const walk = AssetLib.images['tile_lot_0'];
+        if (t && walk) t.img = walk;
+      }
+    }
 
     // props sprinkled on block edges (never on building footprints)
     props = [];
@@ -194,19 +213,27 @@
   }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
-  function placeBuilding(bx, by, fw, fh, avoid) {
-    const idx = (Math.random() * M.buildings.length) | 0;
-    for (let t = 0; t < 4; t++) {
-      const cand = (idx + t) % M.buildings.length;
+  function placeBuilding(bx, by, fw, fh, avoid, small) {
+    // footprints must stay inside the grid and never touch a road strip
+    for (let i = bx; i < bx + fw; i++) for (let j = by; j < by + fh; j++) {
+      if (i < 0 || j < 0 || i >= GRID_W || j >= GRID_H || isRoad(i, j)) return null;
+    }
+    const list = small ? (M.smallBuildings || []) : M.buildings;
+    if (!list.length) return null;
+    const key = small ? 'sbld_' : 'bld_';
+    const idx = (Math.random() * list.length) | 0;
+    for (let t = 0; t < 6; t++) {
+      const cand = (idx + t) % list.length;
       const ok = true;
       if (avoid) for (const o of avoid) if (o && rectOverlap(bx, by, fw, fh, o)) ok = false;
       if (!ok) continue;
-      const info = M.buildings[cand];
+      const info = list[cand];
       const hp = Math.round(60 + info.h * 1.2);
-      const img = AssetLib.images['bld_' + cand];
+      const img = AssetLib.images[key + cand];
       // rooftop height in screen px above the footprint bottom vertex (matches draw scale)
-      const roofH = img ? Math.max(120, img.height * BLD_SCALE * 0.82) : 200;
-      return { imgIndex: cand, bx, by, fw, fh, hp, maxHp: hp, dead: false,
+      const s = small ? SMALL_BLD_SCALE : BLD_SCALE;
+      const roofH = img ? Math.max(70, img.height * s * 0.82) : 120;
+      return { imgIndex: cand, small: !!small, bx, by, fw, fh, hp, maxHp: hp, dead: false,
         fallT: 0, roofH,
         cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
     }
@@ -863,10 +890,9 @@
     const img = AssetLib.images['bld_' + b.imgIndex];
     if (!img) return;
     const sx = b.cx - cam.x, sy = b.cy - cam.y;
-    const cullX = img.width * BLD_SCALE + 200, cullY = img.height * BLD_SCALE + 200;
+    const s = b.small ? SMALL_BLD_SCALE : BLD_SCALE;
+    const cullX = img.width * s + 200, cullY = img.height * s + 200;
     if (sx < -cullX || sx > canvas.width + cullX || sy < -cullY || sy > canvas.height + cullY) return;
-    // footprint diamond = source base diamond drawn at BLD_SCALE (1.4x the old 0.5)
-    const s = BLD_SCALE;
     ctx.save();
     if (b.dead) {
       ctx.globalAlpha = Math.max(0, 1 - b.fallT / 1.2);
@@ -1109,7 +1135,8 @@
       if (!img) continue;
       const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
       const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
-      const bw = img.width * BLD_SCALE, bh = img.height * BLD_SCALE;
+      const bs = b.small ? SMALL_BLD_SCALE : BLD_SCALE;
+      const bw = img.width * bs, bh = img.height * bs;
       if (mx + mw / 2 > bx - bw / 2 && mx - mw / 2 < bx + bw / 2 &&
           my - mhTop < by && my > by - bh) return true;
     }

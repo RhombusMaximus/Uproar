@@ -23,6 +23,7 @@ window.AssetLib = (function () {
     m.buildings.forEach((b, i) => { list['bld_' + i] = b.file; });
     m.props.forEach((p, i) => { list['prop_' + p.name] = p.file; });
     for (const c in m.cars) list['car_' + c] = m.cars[c].file;
+    (m.smallBuildings || []).forEach((b, i) => { list['sbld_' + i] = b.file; });
     // character frames from manifest frames-per-dir counts (Die rows vary: 5-6)
     for (const anim in m.chars) {
       const fpd = m.chars[anim].frames_per_dir;

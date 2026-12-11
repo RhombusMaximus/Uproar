@@ -587,5 +587,82 @@ window.ASSET_MANIFEST = {
    "w": 128,
    "h": 68
   }
- }
+ },
+ "smallBuildings": [
+  {
+   "file": "assets/city/beige_shop_1.png",
+   "w": 193,
+   "h": 146
+  },
+  {
+   "file": "assets/city/beige_shop_2.png",
+   "w": 193,
+   "h": 137
+  },
+  {
+   "file": "assets/city/beige_shop_3.png",
+   "w": 218,
+   "h": 165
+  },
+  {
+   "file": "assets/city/beige_shop_5.png",
+   "w": 218,
+   "h": 165
+  },
+  {
+   "file": "assets/city/green_shop_1.png",
+   "w": 200,
+   "h": 165
+  },
+  {
+   "file": "assets/city/green_shop_2.png",
+   "w": 236,
+   "h": 173
+  },
+  {
+   "file": "assets/city/green_shop_3.png",
+   "w": 215,
+   "h": 173
+  },
+  {
+   "file": "assets/city/brownold_shop_1.png",
+   "w": 196,
+   "h": 179
+  },
+  {
+   "file": "assets/city/brownlight_shop_1.png",
+   "w": 159,
+   "h": 143
+  },
+  {
+   "file": "assets/city/office_building_1_shop_1.png",
+   "w": 174,
+   "h": 138
+  },
+  {
+   "file": "assets/city/office_building_2_shop_1.png",
+   "w": 194,
+   "h": 161
+  },
+  {
+   "file": "assets/city/grandhotel_shop_1.png",
+   "w": 247,
+   "h": 192
+  },
+  {
+   "file": "assets/city/oldpinkhotel_shop_1.png",
+   "w": 292,
+   "h": 202
+  },
+  {
+   "file": "assets/city/pink_hotel_shop_1.png",
+   "w": 321,
+   "h": 325
+  },
+  {
+   "file": "assets/city/motel_oasis_shop_2.png",
+   "w": 151,
+   "h": 183
+  }
+ ]
 };

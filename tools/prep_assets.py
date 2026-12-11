@@ -73,6 +73,25 @@ for name in BUILDINGS:
     im.save(f"{OUT}/city/{out}.png")
     manifest["buildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height})
 
+
+# ---- 2b. Low-rise shop buildings ("Base" series are whole small buildings) ----
+SMALLS = [
+    "Beige_Building_Base_1", "Beige_Building_Base_2", "Beige_Building_Base_3", "Beige_Building_Base_5",
+    "Green_Building_Base_1", "Green_Building_Base_2", "Green_Building_Base_3",
+    "BrownOld_Building_Base_1", "BrownLight_Building_Base_1",
+    "Office_Building_1_Base_1", "Office_Building_2_Base_1", "GrandHotel_Base_1",
+    "OldPinkHotel_Base_1", "Pink_Hotel_Base_1", "PHC_Motel_Oasis_Base_2",
+]
+manifest["smallBuildings"] = []
+for name in SMALLS:
+    p = f"{SRC}/city/{name}.png"
+    if not os.path.exists(p):
+        print("skip missing small", name); continue
+    im = trim(Image.open(p).convert("RGBA"))
+    out = name.replace("PHC_", "").replace("_Building_Base", "_Shop").replace("_Base", "_Shop").lower()
+    im.save(f"{OUT}/city/{out}.png")
+    manifest["smallBuildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height})
+
 # ---- 3. Props: small standalone sprites (trim only) ----
 PROPS = ["Tree_1", "Street_Light_1", "Street_Light_2", "Hydrant_1", "Bench_Wooden",
          "Bench_Concrete", "Wheelie_Bin_1A", "Public_Bin_1", "Dumpster_1", "Billboard_1",
