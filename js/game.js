@@ -77,11 +77,19 @@
       for (let i = 0; i < GRID_W; i++) {
         let img, mirror = false;
         if (isRoad(i, j)) {
-          img = ((i % 8 === 3) !== (j % 8 === 3)) ? rand('street_') : rand('asphalt_');
-          // Source road tiles bake a NW-SE lane axis. Strips of constant j vary
-          // along i (screen NW-SE) -> use as-is. Strips of constant i vary along
-          // j (screen NE-SW) -> mirror horizontally. Intersections: either works.
-          mirror = (j % 4 !== 3);
+          const intersection = (i % 4 === 3) && (j % 4 === 3);
+          if (intersection) {
+            // proper junctions: plain unmarked road (markings would contradict
+            // the crossing road), occasionally the painted crosswalk box
+            img = Math.random() < 0.18 ? rand('xwalk_') : rand('junction_');
+            mirror = false;
+          } else {
+            img = ((i % 8 === 3) !== (j % 8 === 3)) ? rand('street_') : rand('asphalt_');
+            // Source road tiles bake a NW-SE lane axis. Strips of constant j vary
+            // along i (screen NW-SE) -> use as-is. Strips of constant i vary along
+            // j (screen NE-SW) -> mirror horizontally.
+            mirror = (j % 4 !== 3);
+          }
         } else {
           img = Math.random() < 0.5 ? rand('lot_') : rand('pave_');
         }
@@ -1062,7 +1070,7 @@
 
   // debug/test hook (harmless in production)
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles,
-    get: () => ({ buildings, cars, peds, monster, police, particles }) };
+    get: () => ({ buildings, cars, peds, monster, police, particles, tiles, buildingsLive: buildings }) };
 
   // ---------- boot ----------
   overlayText.dataset.help = overlayText.textContent;

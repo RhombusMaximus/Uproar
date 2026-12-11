@@ -551,6 +551,31 @@ window.ASSET_MANIFEST = {
    "file": "assets/city/asphalt_7.png",
    "w": 128,
    "h": 68
+  },
+  "junction_0": {
+   "file": "assets/city/junction_0.png",
+   "w": 128,
+   "h": 68
+  },
+  "junction_1": {
+   "file": "assets/city/junction_1.png",
+   "w": 128,
+   "h": 68
+  },
+  "junction_2": {
+   "file": "assets/city/junction_2.png",
+   "w": 128,
+   "h": 68
+  },
+  "junction_3": {
+   "file": "assets/city/junction_3.png",
+   "w": 128,
+   "h": 68
+  },
+  "xwalk_0": {
+   "file": "assets/city/xwalk_0.png",
+   "w": 128,
+   "h": 68
   }
  }
 };

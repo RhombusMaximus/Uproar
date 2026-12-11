@@ -37,6 +37,16 @@ save_tile(1, 0, "pave_")    # gray brick pavement
 save_tile(2, 0, "street_")  # asphalt road w/ markings
 save_tile(3, 0, "asphalt_") # plain asphalt w/ curbs
 
+# Plain unmarked road variants + crosswalk box from cols 8-15 (rows 2-3), for
+# intersections where directional markings would contradict the crossing road.
+for k, (r, c) in enumerate([(2, 11), (3, 13), (3, 14), (3, 15)]):
+    cell = floors.crop((c * 256, r * 256 + 64, (c + 1) * 256, r * 256 + 200)).resize((TW, TH), Image.Resampling.NEAREST)
+    cell.save(f"{OUT}/city/junction_{k}.png")
+    manifest["roads"][f"junction_{k}"] = {"file": f"assets/city/junction_{k}.png", "w": TW, "h": TH}
+xc = floors.crop((11 * 256, 3 * 256 + 64, 12 * 256, 3 * 256 + 200)).resize((TW, TH), Image.Resampling.NEAREST)
+xc.save(f"{OUT}/city/xwalk_0.png")
+manifest["roads"]["xwalk_0"] = {"file": "assets/city/xwalk_0.png", "w": TW, "h": TH}
+
 # ---- 2. Buildings: master sheets are complete buildings -> trim & save ----
 BUILDINGS = [
     "PHC_Beige_Master", "PHC_Green_Master", "PHC_Green_Master_2",
