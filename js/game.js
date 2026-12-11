@@ -75,31 +75,35 @@
     tiles = [];
     for (let j = 0; j < GRID_H; j++) {
       for (let i = 0; i < GRID_W; i++) {
-        let img, mirror = false;
+        let img;
         if (isRoad(i, j)) {
+          // The pack bakes BOTH road axes as two families (measured slopes):
+          //   asphalt_* lines slope +0.5 -> SE-NW strips (fixed j, varying i)
+          //   street_*  lines slope -0.5 -> SW-NE strips (fixed i, varying j)
+          //   idx 0-2 plain / 3-4 zebra / 5-6 arrows / 7 patchy manhole
           const intersection = (i % 4 === 3) && (j % 4 === 3);
+          const fam = (j % 4 === 3) ? 'asphalt_' : 'street_';
+          const nearIsect = intersection || (i % 4 === 2) || (i % 4 === 0) || (j % 4 === 2) || (j % 4 === 0);
           if (intersection) {
-            // proper junctions: plain unmarked road (markings would contradict
-            // the crossing road), occasionally the painted crosswalk box
-            img = Math.random() < 0.18 ? rand('xwalk_') : rand('junction_');
-            mirror = false;
+            img = AssetLib.images['tile_xwalk_0']; // the cross-hash box IS the intersection
           } else {
-            img = ((i % 8 === 3) !== (j % 8 === 3)) ? rand('street_') : rand('asphalt_');
-            // Source road tiles bake a NW-SE lane axis. Strips of constant j vary
-            // along i (screen NW-SE) -> use as-is. Strips of constant i vary along
-            // j (screen NE-SW) -> mirror horizontally.
-            mirror = (j % 4 !== 3);
+            const r = Math.random();
+            const idx = nearIsect ? (Math.random() < 0.5 ? 3 : 4)
+              : r < 0.62 ? ((Math.random() * 3) | 0)
+              : r < 0.92 ? 5 + ((Math.random() * 2) | 0)
+              : 7;
+            img = AssetLib.images['tile_' + fam + idx];
           }
         } else {
           // weighted ground: wooden boardwalk + dirt/grass are terrain, keep rare
           const r = Math.random();
-          if (r < 0.03) img = AssetLib.images['tile_lot_5'];        // boardwalk
-          else if (r < 0.08) img = AssetLib.images['tile_lot_6'];   // dirt
-          else if (r < 0.16) img = AssetLib.images['tile_lot_7'];   // grass
-          else if (r < 0.58) img = AssetLib.images['tile_lot_' + ((Math.random() * 5) | 0)];
+          if (r < 0.01) img = AssetLib.images['tile_lot_5'];        // boardwalk — rare
+          else if (r < 0.05) img = AssetLib.images['tile_lot_6'];   // dirt
+          else if (r < 0.13) img = AssetLib.images['tile_lot_7'];   // grass
+          else if (r < 0.57) img = AssetLib.images['tile_lot_' + ((Math.random() * 5) | 0)];
           else img = AssetLib.images['tile_pave_' + ((Math.random() * 8) | 0)];
         }
-        tiles.push({ kind: isRoad(i, j) ? 'road' : 'block', img, mirror, i, j });
+        tiles.push({ kind: isRoad(i, j) ? 'road' : 'block', img, i, j });
       }
     }
 
@@ -774,15 +778,7 @@
   function drawTile(t) {
     const sx = isoX(t.i, t.j) - cam.x, sy = isoY(t.i, t.j) - cam.y;
     if (sx < -TILE_W * 2 || sx > canvas.width + TILE_W * 2 || sy < -TILE_H * 2 || sy > canvas.height + TILE_H * 2) return;
-    if (t.mirror) {
-      ctx.save();
-      ctx.translate(sx, sy);
-      ctx.scale(-1, 1);
-      ctx.drawImage(t.img, -HALF_W, -32);
-      ctx.restore();
-    } else {
-      ctx.drawImage(t.img, sx - HALF_W, sy - 32);
-    }
+    ctx.drawImage(t.img, sx - HALF_W, sy - 32);
   }
 
   function drawMonster() {
@@ -1090,13 +1086,39 @@
     ents.sort((a, b) => a.d - b.d);
     for (const e of ents) e.f();
     drawParticles();
+    // ghost redraw: if a tall building hides the monster, show a translucent
+    // silhouette so the player never loses him (standard iso remedy)
+    if (monsterOccluded()) {
+      ctx.globalAlpha = 0.4;
+      drawMonster();
+      ctx.globalAlpha = 1;
+    }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (state.mode !== 'title') drawHUD();
   }
 
+  function monsterOccluded() {
+    const m = monster;
+    if (m.on === 'climb' || m.on === 'roof') return false;
+    const md = isoY(m.i, m.j) + 1;
+    const mx = isoX(m.i, m.j) - cam.x, my = isoY(m.i, m.j) - cam.y;
+    const mw = 130, mhTop = 210;
+    for (const b of buildings) {
+      if (b.dead || (b.bx + b.fw + b.by + b.fh) * 32 <= md) continue;
+      const img = AssetLib.images['bld_' + b.imgIndex];
+      if (!img) continue;
+      const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
+      const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
+      const bw = img.width * BLD_SCALE, bh = img.height * BLD_SCALE;
+      if (mx + mw / 2 > bx - bw / 2 && mx - mw / 2 < bx + bw / 2 &&
+          my - mhTop < by && my > by - bh) return true;
+    }
+    return false;
+  }
+
   // debug/test hook (harmless in production)
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles,
-    get: () => ({ buildings, cars, peds, monster, police, particles, tiles, buildingsLive: buildings }) };
+    get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }) };
 
   // ---------- boot ----------
   overlayText.dataset.help = overlayText.textContent;
