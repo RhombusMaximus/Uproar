@@ -27,12 +27,18 @@
 
   // ---------- state ----------
   const state = {
-    mode: 'title',            // title | play | paused | over | won
+    mode: 'title',            // title | play | paused | cleared | over | won
     score: 0,
     health: 100,
     buildingsTotal: 0,
     shake: 0,
-    time: 0
+    time: 0,
+    blockT: 90,
+    block: 1,
+    quota: 8,           // buildings to level this block
+    pressure: 0,
+    banked: 0,
+    best: Number(localStorage.getItem('urBest') || 0)
   };
   const keys = {};
   let tiles = [];             // {kind:'road'|'block', img}
@@ -331,6 +337,11 @@
     keys[e.code] = true;
     if (e.code === 'Enter' && state.mode === 'title') startGame();
     if (e.code === 'KeyR') startGame();
+    if (state.mode === 'cleared') {
+      if (e.code === 'Enter') nextBlock(false);
+      if (e.code === 'Space') nextBlock(true);
+      return;
+    }
     if (e.code === 'KeyH' && state.mode !== 'title') toggleHelp();
     if (e.code === 'KeyG' && state.mode !== 'title') { rigVisible = !rigVisible; addFloater(isoX(monster.i, monster.j), isoY(monster.i, monster.j) - 200, rigVisible ? 'SKELETON ON' : 'SKELETON OFF', '#9ecbff'); }
     if (e.code === 'KeyM' && state.mode !== 'title') { const unmuted = SFX.toggle(); addFloater(isoX(monster.i, monster.j), isoY(monster.i, monster.j) - 200, unmuted ? 'SOUND ON' : 'SOUND OFF', '#9aa0a6'); }
@@ -356,6 +367,14 @@
     state.score = 0;
     state.health = 100;
     state.time = 0;
+    state.blockT = 90;
+    state.blockDur = 90;
+    state.block = 1;
+    state.quota = 8;
+    state.pressure = 0;
+    state.bonus = 1;
+    state.banked = 0;
+    state.killedBlock = 0;
     genWorld();
   }
 
@@ -698,7 +717,8 @@
 
   function damageBuilding(b, dmg, px, py) {
     b.hp -= dmg;
-    state.score += dmg;
+    state.score += dmg * (state.bonus || 1);
+    state.killedBlock = (state.killedBlock || 0);
     SFX.play('hit'); if (Math.random() < 0.6) SFX.play('crack');
     for (let n = 0; n < 10; n++) debris(px + rnd(-20, 20), py - rnd(10, 60), '#c9a17b');
     if (b.hp <= 0 && !b.dead) collapseBuilding(b);
@@ -707,7 +727,8 @@
   function collapseBuilding(b) {
     b.dead = true;
     b.fallT = 0;
-    state.score += 500;
+    state.score += 500 * (state.bonus || 1);
+    state.killedBlock = (state.killedBlock || 0) + 1;
     state.shake = 12;
     SFX.play('collapse'); SFX.play('roar');
     for (let n = 0; n < 40; n++) {
@@ -847,7 +868,7 @@
     if (distMon < 1.6 && monster.z < 40) {
       police.sfxT = (police.sfxT || 0) + dt;
       if (police.sfxT > 1.8) { police.sfxT = 0; SFX.play('siren'); }
-      state.health -= 10 * dt;
+      state.health -= (10 + 25 * (state.pressure || 0)) * dt;
       if (state.health <= 0 && state.mode === 'play') gameOver();
     }
   }
@@ -891,6 +912,41 @@
     overlayText.textContent = 'THE S.W.A.T. DRAGGED YOU DOWN.\n\nFINAL SCORE: ' + state.score + '\nDESTRUCTION: ' + destructionPct() + '%';
     goText.textContent = '— PRESS R TO RAMPAGE AGAIN —';
     overlay.classList.remove('hidden');
+  }
+  function blockCleared(timeUp) {
+    state.block++;
+    state.killedBlock = 0;
+    state.banked = state.score;
+    SFX.play('win');
+    state.mode = 'cleared';
+    const best = Math.max(state.best, state.score);
+    localStorage.setItem('urBest', String(best));
+    state.best = best;
+    overlayText.dataset.help = overlayText.textContent;
+    overlayText.textContent = 'BLOCK ' + (state.block - 1) + (timeUp ? ' — TIME UP' : ' — QUOTA CRUSHED') +
+      '\n\nSCORE: ' + state.score + '   BEST: ' + best +
+      '\n\nENTER — NEXT BLOCK (' + state.quota + ' more, pressure keeps rising)' +
+      '\nSPACE — STAY 60s FOR A 2x DESTRUCTION BONUS';
+    goText.textContent = '— ENTER OR SPACE —';
+    overlay.classList.remove('hidden');
+    SFX.music(false);
+  }
+  function nextBlock(stay) {
+    if (stay) {
+      state.blockT = 60;
+      state.blockDur = 60;
+      state.quota = Math.ceil(state.quota * 1.4);
+      state.bonus = 2;
+      addFloater(isoX(monster.i, monster.j), isoY(monster.i, monster.j) - 120, '2x BONUS MODE — GOOD LUCK', '#ff9e00');
+    } else {
+      state.blockT = 90;
+      state.blockDur = 90;
+      state.quota = Math.max(4, Math.round(state.quota * 1.25));
+      state.bonus = 1;
+    }
+    SFX.music(true);
+    state.mode = 'play';
+    overlay.classList.add('hidden');
   }
   function checkWin() {
     if (destructionPct() >= 60 && state.mode === 'play') {
@@ -1196,6 +1252,11 @@
     lastT = now;
     if (state.mode === 'play' || state.mode === 'over' || state.mode === 'won') {
       state.time += dt;
+      // arcade block contract: 90s per block, quota, rising police pressure
+      state.blockT -= dt;
+      state.pressure = Math.max(0, Math.min(1, 1 - state.blockT / (state.blockDur || 90)));
+      if (state.blockT <= 0) blockCleared(true);
+      else if (state.killedBlock >= state.quota) blockCleared(false);
       if (state.mode === 'play') {
         updateMonster(dt);
         updatePeds(dt);
@@ -1309,7 +1370,8 @@ const bw = img.width * b.s, bh = img.height * b.s;
 
   // debug/test hook (harmless in production)
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles,
-    get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }) };
+    get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }),
+    debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding } };
 
   // bone rig (Skeletor export) — G toggles skeleton overlay over GROM
   fetch('assets/monsters/gator-rig.json').then((r) => r.text()).then((t) => {
