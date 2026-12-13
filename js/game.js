@@ -272,22 +272,13 @@
       // otherwise tall/wide art spills over the block edge into the road
       const fitW = (fw + fh) * 64 * 0.92 / img.width;
       const s = Math.min(base, fitW);
-      const roofH = img ? Math.max(70, img.height * s * 0.82) : 120;
-      // facade windows w/ occupants (Rampage-style eat-through-the-window):
-      // screen-space offsets from the drawn bottom vertex, plus occupied flag
-      const windows = [];
+      const roofH = img ? img.height * s * 0.97 : 120;
+      // facade windows from prep-time detected slots (line up with the art)
       const W = img.width * s, H = img.height * s;
-      if (img && !small) {
-        const floors = Math.max(1, Math.floor((H * 0.52) / 40));
-        const spanX = W * 0.3;
-        for (let f = 0; f < floors; f++) {
-          for (let u = 0; u < 2; u++) {
-            const dx = (u === 0 ? -spanX : spanX * 0.55) + rnd(-6, 6);
-            const dy = -H * 0.16 - f * 40 + rnd(-4, 4);
-            windows.push({ dx, dy, v: -dy, occ: Math.random() < 0.4, eaten: false });
-          }
-        }
-      }
+      const windows = (info.windows || []).map((sl) => {
+        const dx = (sl.nx - 0.5) * W, dy = -(1 - sl.ny) * H;
+        return { dx, dy, v: -dy, occ: Math.random() < 0.5, eaten: false };
+      });
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
         fallT: 0, roofH, windows,
         cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
@@ -377,20 +368,27 @@
     return false;
   }
 
-  // ---------- climbing / rooftop ----------
+  // ---------- climbing / rooftop (manual, Rampage-style) ----------
   function startClimb(b, fromI, fromJ) {
     const m = monster;
     m.on = 'climb';
     m.b = b;
-    m.climbT = 0;
-    m.clStart = { i: fromI, j: fromJ, z: 0 };
-    // snap to the nearest facade edge: closest point on the footprint border
-    const cx = Math.max(b.bx, Math.min(fromI, b.bx + b.fw - 1));
-    const cy = Math.max(b.by, Math.min(fromJ, b.by + b.fh - 1));
-    const ex = Math.max(b.bx + 0.25, Math.min(cx + 0.5, b.bx + b.fw - 0.25));
-    const ey = Math.max(b.by + 0.25, Math.min(cy + 0.5, b.by + b.fh - 0.25));
-    m.clEnd = { i: ex, j: ey };
-    m.i = fromI; m.j = fromJ;
+    m.z = 0;
+    m.state = 'climb';
+    // which face did we approach? snap to the nearest facade edge line
+    let e1, e2;
+    if (fromI < b.bx) e1 = { i: b.bx, j: b.by + 0.15 }, e2 = { i: b.bx, j: b.by + b.fh - 0.15 };
+    else if (fromI > b.bx + b.fw - 1) e1 = { i: b.bx + b.fw - 1, j: b.by + 0.15 }, e2 = { i: b.bx + b.fw - 1, j: b.by + b.fh - 0.15 };
+    else if (fromJ < b.by) e1 = { i: b.bx + 0.15, j: b.by }, e2 = { i: b.bx + b.fw - 0.15, j: b.by };
+    else e1 = { i: b.bx + 0.15, j: b.by + b.fh - 1 }, e2 = { i: b.bx + b.fw - 0.15, j: b.by + b.fh - 1 };
+    m.e1 = e1; m.e2 = e2;
+    // start at the u along the face nearest our ground position
+    const proj = fromI < b.bx || fromI > b.bx + b.fw - 1
+      ? (fromJ - e1.j) / Math.max(0.001, (e2.j - e1.j))
+      : (fromI - e1.i) / Math.max(0.001, (e2.i - e1.i));
+    m.clU = Math.max(0, Math.min(1, proj));
+    m.i = e1.i + (e2.i - e1.i) * m.clU;
+    m.j = e1.j + (e2.j - e1.j) * m.clU;
     keys.Space = false;
   }
 
@@ -425,23 +423,33 @@
     const m = monster;
 
     if (m.on === 'climb') {
-      m.climbT += dt / CLIMB_TIME;
-      const t = Math.min(1, m.climbT);
-      const e = t * t * (3 - 2 * t); // smoothstep
-      m.i = m.clStart.i + (m.clEnd.i - m.clStart.i) * e;
-      m.j = m.clStart.j + (m.clEnd.j - m.clStart.j) * e;
-      m.z = m.b.roofH * e;
-      m.animT += dt * 8;
+      // manual facade climbing: W/S climb, A/D shuffle, SPACE jumps off
       m.state = 'climb';
-      // Rampage play: eat people through the windows as they pass
-      if (m.b.windows) {
+      const chewPause = m.eatT > 0 ? 0.7 : 1; // stall briefly while chewing
+      let dz = 0;
+      if (keys.KeyW) dz = 95 * dt * chewPause;
+      if (keys.KeyS) dz = -110 * dt * chewPause;
+      m.eatT = Math.max(0, (m.eatT || 0) - dt);
+      if (dz !== 0) m.animT += dt * 7;
+      m.z = Math.max(0, Math.min(m.b.roofH, m.z + dz));
+      // A/D slide along the facade edge
+      const slide = (keys.KeyA ? -1 : 0) + (keys.KeyD ? 1 : 0);
+      if (slide !== 0) {
+        const len = Math.hypot(m.e2.i - m.e1.i, m.e2.j - m.e1.j) || 1;
+        m.clU = Math.max(0, Math.min(1, m.clU + slide * dt * 1.4 / len));
+        m.i = m.e1.i + (m.e2.i - m.e1.i) * m.clU;
+        m.j = m.e1.j + (m.e2.j - m.e1.j) * m.clU;
+      }
+      // jumping off
+      if (keys.Space) { keys.Space = false; startFall(120, 0, 0); return; }
+      // eat people through the windows as we pass them
+      if (m.b.windows && m.eatT <= 0) {
         for (const w of m.b.windows) {
           if (!w.occ || w.eaten) continue;
-          if (Math.abs(m.z - w.v) < 22) {
+          if (Math.abs(m.z - w.v) < 24) {
             w.eaten = true;
             state.score += 300;
-            m.eatT = 0.45;
-            m.climbT = Math.max(0, m.climbT - 0.18 / CLIMB_TIME); // pause to chew
+            m.eatT = 0.45; // pause to chew
             SFX.play('chomp'); SFX.play('roar');
             state.shake = 4;
             puff(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 20, 6, '#ffd166');
@@ -450,7 +458,8 @@
           }
         }
       }
-      if (t >= 1) { m.on = 'roof'; clampToRoof(m); addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 60, 'ON THE ROOF!', '#7dff5a'); }
+      if (m.z >= m.b.roofH - 0.01) { m.on = 'roof'; clampToRoof(m); addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 60, 'ON THE ROOF!', '#7dff5a'); }
+      if (m.z <= 0 && !keys.KeyW) { m.on = 'ground'; m.b = null; }
       return;
     }
 
@@ -539,10 +548,17 @@
       const okJ = !collideWorld(m.i, m.j + w.wj);
       if (okI) m.i += w.wi;
       if (okJ) m.j += w.wj;
-      // SPACE into a building facade -> climb it
+      // SPACE into a building facade -> climb it. Probe the blocked tile and
+      // nearby points (big steps can overshoot a single probe far past the wall)
       if ((!okI || !okJ) && keys.Space) {
-        const target = buildingAt(Math.floor(m.i + w.wi * 8), Math.floor(m.j + w.wj * 8));
-        if (target && !target.dead) { startClimb(target, m.i, m.j); return; }
+        const len = Math.hypot(w.wi, w.wj) || 1;
+        const ndi = w.wi / len, ndj = w.wj / len;
+        let target = null;
+        for (const dist of [0.35, 0.6, 0.9, 1.3, 1.8, 2.4, 3.0]) {
+          target = buildingAt(Math.floor(m.i + ndi * dist), Math.floor(m.j + ndj * dist));
+          if (target && !target.dead) break;
+        }
+        if (target) { startClimb(target, m.i, m.j); return; }
         keys.Space = false;
       }
       m.animT += dt * 9;
@@ -598,7 +614,33 @@
       }
       return;
     }
-    if (m.on !== 'ground') return; // no attacks mid-climb/fall
+    // climbing: punch/kick the facade right where the monster hangs
+    if (m.on === 'climb') {
+      const b = m.b;
+      if (b && !b.dead) {
+        SFX.play('hit');
+        damageBuilding(b, Math.round(dmg * 0.9), isoX(m.i, m.j), isoY(m.i, m.j) - m.z + 20);
+        // smash an occupied window at his hands if one is in reach
+        if (b.windows) {
+          const hxs = isoX(m.i, m.j) - cam.x, hys = isoY(m.i, m.j) - cam.y - m.z;
+          for (const w of b.windows) {
+            if (!w.occ || w.eaten) continue;
+            const wx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x + w.dx, wy = isoY(b.bx + b.fw, b.by + b.fh) - cam.y + w.dy;
+            if (Math.hypot(wx - hxs, wy - hys) < 55) {
+              w.eaten = true;
+              state.score += 300;
+              SFX.play('splat');
+              puff(wx + cam.x, wy + cam.y, 8, '#ffd166');
+              addFloater(wx, wy - 30, 'SMASHED +300', '#ff9e00');
+              m.eatT = 0.35;
+              break;
+            }
+          }
+        }
+      }
+      return;
+    }
+    if (m.on !== 'ground') return; // no attacks mid-fall
 
     const reach = kind === 'kick' ? 1.15 : 0.9;
     const fw = facingWorld();

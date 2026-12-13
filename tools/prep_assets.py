@@ -53,6 +53,48 @@ gr = floors.crop((8 * 256, 0 * 256 + 64, 9 * 256, 0 * 256 + 200)).resize((TW, TH
 gr.save(f"{OUT}/city/grass_0.png")
 manifest["roads"]["grass_0"] = {"file": "assets/city/grass_0.png", "w": TW, "h": TH}
 
+
+import statistics
+def detect_windows(im):
+    """Return [(nx, ny)] normalized (0..1 of trimmed sprite, from top) window-slot hints."""
+    im2 = im.copy(); im2.thumbnail((220, 320))
+    a = np.array(im2.convert("RGB")).astype(int)
+    h, w = a.shape[:2]
+    gray = a.mean(axis=2)
+    x0, x1 = int(w*0.08), int(w*0.92)
+    y0 = int(h*0.3)
+    darkish = (gray[:, x0:x1] < 110) & (gray[:, x0:x1] > 25)
+    med = statistics.median(darkish.sum(axis=1)) + 1
+    bands = []
+    last = -10
+    for y in range(y0, int(h*0.97)):
+        if darkish[y].sum() > max(6, med*1.3):
+            if bands and y - last <= 5:
+                bands[-1].append(y)
+            else:
+                bands.append([y])
+            last = y
+    bands = [b for b in bands if len(b) >= 3][:4]
+    slots = []
+    for b in bands:
+        band = darkish[b[0]:b[-1]+1]
+        colmean = band.mean(axis=0)
+        th = colmean.mean() + colmean.std() * 0.4
+        runs = []
+        run = []
+        for x, v in enumerate(colmean):
+            if v > th: run.append(x)
+            else:
+                if len(run) >= 4: runs.append(run)
+                run = []
+        if len(run) >= 4: runs.append(run)
+        runs.sort(key=len, reverse=True)
+        for r in runs[:2]:
+            cx = int(np.mean(r)) + x0
+            cy = int((b[0] + b[-1]) / 2)
+            slots.append((round(cx / w, 3), round(cy / h, 3)))
+    return slots
+
 # ---- 2. Buildings: master sheets are complete buildings -> trim & save ----
 BUILDINGS = [
     "PHC_Beige_Master", "PHC_Green_Master", "PHC_Green_Master_2",
@@ -71,7 +113,8 @@ for name in BUILDINGS:
     im = trim(Image.open(p).convert("RGBA"))
     out = name.replace("PHC_", "").lower()
     im.save(f"{OUT}/city/{out}.png")
-    manifest["buildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height})
+    manifest["buildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height,
+                                  "windows": [{"nx": round(x, 3), "ny": round(y, 3)} for x, y in detect_windows(im)]})
 
 
 # ---- 2b. Low-rise shop buildings ("Base" series are whole small buildings) ----
@@ -90,7 +133,8 @@ for name in SMALLS:
     im = trim(Image.open(p).convert("RGBA"))
     out = name.replace("PHC_", "").replace("_Building_Base", "_Shop").replace("_Base", "_Shop").lower()
     im.save(f"{OUT}/city/{out}.png")
-    manifest["smallBuildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height})
+    manifest["smallBuildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height,
+                                  "windows": [{"nx": round(x, 3), "ny": round(y, 3)} for x, y in detect_windows(im)[:2]]})
 
 # ---- 3. Props: small standalone sprites (trim only) ----
 PROPS = ["Tree_1", "Street_Light_1", "Street_Light_2", "Hydrant_1", "Bench_Wooden",
