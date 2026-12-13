@@ -273,8 +273,23 @@
       const fitW = (fw + fh) * 64 * 0.92 / img.width;
       const s = Math.min(base, fitW);
       const roofH = img ? Math.max(70, img.height * s * 0.82) : 120;
+      // facade windows w/ occupants (Rampage-style eat-through-the-window):
+      // screen-space offsets from the drawn bottom vertex, plus occupied flag
+      const windows = [];
+      const W = img.width * s, H = img.height * s;
+      if (img && !small) {
+        const floors = Math.max(1, Math.floor((H * 0.52) / 40));
+        const spanX = W * 0.3;
+        for (let f = 0; f < floors; f++) {
+          for (let u = 0; u < 2; u++) {
+            const dx = (u === 0 ? -spanX : spanX * 0.55) + rnd(-6, 6);
+            const dy = -H * 0.16 - f * 40 + rnd(-4, 4);
+            windows.push({ dx, dy, v: -dy, occ: Math.random() < 0.4, eaten: false });
+          }
+        }
+      }
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
-        fallT: 0, roofH,
+        fallT: 0, roofH, windows,
         cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
     }
     return null;
@@ -418,6 +433,23 @@
       m.z = m.b.roofH * e;
       m.animT += dt * 8;
       m.state = 'climb';
+      // Rampage play: eat people through the windows as they pass
+      if (m.b.windows) {
+        for (const w of m.b.windows) {
+          if (!w.occ || w.eaten) continue;
+          if (Math.abs(m.z - w.v) < 22) {
+            w.eaten = true;
+            state.score += 300;
+            m.eatT = 0.45;
+            m.climbT = Math.max(0, m.climbT - 0.18 / CLIMB_TIME); // pause to chew
+            SFX.play('chomp'); SFX.play('roar');
+            state.shake = 4;
+            puff(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 20, 6, '#ffd166');
+            addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 40, 'WINDOW SNACK +300', '#ffd166');
+            break;
+          }
+        }
+      }
       if (t >= 1) { m.on = 'roof'; clampToRoof(m); addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 60, 'ON THE ROOF!', '#7dff5a'); }
       return;
     }
@@ -583,6 +615,23 @@
       const d = Math.hypot(dx / (TILE_W / 2), dy / (TILE_H / 2));
       const tol = kind === 'kick' ? 1.9 : 1.55;
       if (d < tol && d < bd) { bd = d; bestB = b; }
+    }
+    // punching the facade can smash people through their windows
+    if (bestB && bestB.windows) {
+      const hx2 = isoX(hx, hy) - cam.x, hy2 = isoY(hx, hy) - cam.y;
+      for (const w of bestB.windows) {
+        if (!w.occ || w.eaten) continue;
+        const wx = isoX(bestB.bx + bestB.fw, bestB.by + bestB.fh) - cam.x + w.dx, wy = isoY(bestB.bx + bestB.fw, bestB.by + bestB.fh) - cam.y + w.dy;
+        if (Math.hypot(wx - hx2, wy - hy2) < 48) {
+          w.eaten = true;
+          state.score += 300;
+          hit = true;
+          SFX.play('splat');
+          addFloater(wx, wy - 30, 'SMASHED +300', '#ff9e00');
+          puff(wx + cam.x, wy + cam.y, 8, '#ffd166');
+          break;
+        }
+      }
     }
     if (bestB) {
       damageBuilding(bestB, dmg, isoX(hx, hy), isoY(hx, hy) + 20);
@@ -944,6 +993,21 @@
     const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
     ctx.drawImage(img, bx - img.width * s / 2, by - img.height * s, img.width * s, img.height * s);
     ctx.restore();
+    // facade windows + occupants (drawn over the art)
+    if (b.windows && !b.dead) {
+      const ped = AssetLib.images['ch_Idle_0_0'];
+      for (const w of b.windows) {
+        const wx = bx + w.dx, wy = by + w.dy;
+        ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.55)' : 'rgba(22,20,26,0.8)';
+        ctx.fillRect(wx - 7, wy - 15, 14, 16);
+        ctx.strokeStyle = 'rgba(15,13,18,0.9)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(wx - 7, wy - 15, 14, 16);
+        if (w.occ && !w.eaten && ped) {
+          ctx.drawImage(ped, wx - 5, wy - 22, ped.width * 0.38, ped.height * 0.38);
+        }
+      }
+    }
     // crackage overlay
     if (!b.dead && b.hp < b.maxHp * 0.7) {
       const dmg = 1 - b.hp / b.maxHp;
