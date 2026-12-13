@@ -8,6 +8,7 @@
   const overlay = document.getElementById('overlay');
   const overlayText = document.getElementById('overlayText');
   const goText = document.getElementById('goText');
+  let rigVisible = false;
 
   // ---------- constants (asset-derived, see tools/prep_assets.py) ----------
   const TILE_W = 128, TILE_H = 64;          // half-scale 2:1 iso diamond (true tile pitch)
@@ -331,6 +332,7 @@
     if (e.code === 'Enter' && state.mode === 'title') startGame();
     if (e.code === 'KeyR') startGame();
     if (e.code === 'KeyH' && state.mode !== 'title') toggleHelp();
+    if (e.code === 'KeyG' && state.mode !== 'title') { rigVisible = !rigVisible; addFloater(isoX(monster.i, monster.j), isoY(monster.i, monster.j) - 200, rigVisible ? 'SKELETON ON' : 'SKELETON OFF', '#9ecbff'); }
     if (e.code === 'KeyM' && state.mode !== 'title') { const unmuted = SFX.toggle(); addFloater(isoX(monster.i, monster.j), isoY(monster.i, monster.j) - 200, unmuted ? 'SOUND ON' : 'SOUND OFF', '#9aa0a6'); }
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   });
@@ -1271,6 +1273,10 @@
     ents.sort((a, b) => a.d - b.d);
     for (const e of ents) e.f();
     drawParticles();
+    if (rigVisible) {
+      const bones = BoneRig.sample('idle', (state.time * 24) % 60);
+      BoneRig.draw(ctx, bones, isoX(monster.i, monster.j) - cam.x, isoY(monster.i, monster.j) - cam.y - (monster.z || 0), 1.2, false);
+    }
     // ghost redraw: if a tall building hides the monster, show a translucent
     // silhouette so the player never loses him (standard iso remedy)
     if (monsterOccluded()) {
@@ -1304,6 +1310,11 @@ const bw = img.width * b.s, bh = img.height * b.s;
   // debug/test hook (harmless in production)
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles,
     get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }) };
+
+  // bone rig (Skeletor export) — G toggles skeleton overlay over GROM
+  fetch('assets/monsters/gator-rig.json').then((r) => r.text()).then((t) => {
+    if (BoneRig.load(t)) console.log('[uproar] gator rig loaded:', BoneRig.boneNames().length, 'bones');
+  }).catch(() => {});
 
   // ---------- boot ----------
   overlayText.dataset.help = overlayText.textContent;

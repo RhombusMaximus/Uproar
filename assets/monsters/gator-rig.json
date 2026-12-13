@@ -1,0 +1,30 @@
+{
+  "format": "animation_tool",
+  "version": 1,
+  "units": {
+    "angle": "radians",
+    "position": "pixels",
+    "time": "frames"
+  },
+  "bones": [
+    { "name": "Bone 1", "parent": null, "length": 100, "x": 0, "y": 0, "rotation": 0, "connected": false },
+    { "name": "Tail 1", "parent": null, "length": 27.7, "x": 100, "y": 0, "rotation": 1.123, "connected": false },
+    { "name": "Tail 2", "parent": null, "length": 30.8, "x": 112, "y": 25, "rotation": 1.34, "connected": false },
+    { "name": "Tail 3", "parent": null, "length": 17.7, "x": 119, "y": 55, "rotation": 1.85, "connected": false },
+    { "name": "Neck", "parent": null, "length": 89.5, "x": 0, "y": 0, "rotation": 2.82, "connected": false },
+    { "name": "Skull", "parent": null, "length": 37.9, "x": -85, "y": 28, "rotation": -3.02, "connected": false },
+    { "name": "Jaw", "parent": null, "length": 18, "x": -122, "y": 20, "rotation": -2.23, "connected": false },
+    { "name": "Leg L1", "parent": null, "length": 51, "x": -25, "y": -30, "rotation": -1.77, "connected": false },
+    { "name": "Leg L2", "parent": null, "length": 38.3, "x": -35, "y": -80, "rotation": -1.7, "connected": false },
+    { "name": "Leg R1", "parent": null, "length": 52.2, "x": 60, "y": -30, "rotation": -1.28, "connected": false },
+    { "name": "Leg R2", "parent": null, "length": 38.6, "x": 75, "y": -80, "rotation": -1.39, "connected": false },
+    { "name": "Arm L", "parent": null, "length": 51, "x": -30, "y": 10, "rotation": 2.95, "connected": false },
+    { "name": "Arm R", "parent": null, "length": 35.9, "x": 60, "y": 5, "rotation": -1.8, "connected": false }
+  ],
+  "parts": [
+    { "name": "gator", "type": "sprite", "bone": null, "x": 0, "y": 0, "rotation": 0, "width": 300, "height": 300, "color": "#ffffff", "visible": true, "image": "gator.png" }
+  ],
+  "animations": {
+    "idle": { "fps": 24, "end": 60, "duration": 2.5, "loop": true, "baked": false, "bones": {} }
+  }
+}
