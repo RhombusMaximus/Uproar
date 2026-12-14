@@ -1,0 +1,30 @@
+name: summer_civ
+profile: humanoid-5
+y_down: true
+angle_units: radians
+bones:
+  - name: Hips
+    parent: null
+    base: [0, 63]
+    rest: 1.5708
+    length: 20
+  - name: Torso
+    parent: Hips
+    offset: [0, 0]
+    rest: -1.5708
+    length: 74
+  - name: Head
+    parent: Torso
+    offset: [0, 0]
+    rest: -1.5708
+    length: 80
+  - name: Skirt L
+    parent: Hips
+    offset: [0, 0]
+    rest: 1.52
+    length: 150
+  - name: Skirt R
+    parent: Hips
+    offset: [0, 0]
+    rest: 1.45
+    length: 150

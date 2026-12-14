@@ -96,25 +96,45 @@ window.BoneRig = (function () {
   }
 
   // skeleton debug overlay: draw around the monster's screen anchor, scaled
-  function draw(ctx, bones, sx, sy, scale, flip) {
+  function draw(g2, bones, sx, sy, scale, flip) {
     if (!bones || !bones.length) return;
-    ctx.save();
-    ctx.translate(sx, sy);
-    ctx.scale((flip ? -scale : scale), -scale); // Skeletor y-down → screen y-up
-    ctx.lineWidth = 1.5 / scale;
+    g2.save();
+    g2.translate(sx, sy);
+    g2.scale((flip ? -scale : scale), -scale); // Skeletor y-down → screen y-up
+    g2.lineWidth = 1.5 / scale;
     for (const b of bones) {
-      ctx.strokeStyle = b.connected ? '#ffe066' : '#9ecbff';
-      ctx.beginPath();
-      ctx.moveTo(b.x, b.y);
-      ctx.lineTo(b.tx, b.ty);
-      ctx.stroke();
-      ctx.fillStyle = '#ff5f5f';
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, 2.5 / scale, 0, Math.PI * 2);
-      ctx.fill();
+      g2.strokeStyle = b.connected ? '#ffe066' : '#9ecbff';
+      g2.beginPath();
+      g2.moveTo(b.x, b.y);
+      g2.lineTo(b.tx, b.ty);
+      g2.stroke();
+      g2.fillStyle = '#ff5f5f';
+      g2.beginPath();
+      g2.arc(b.x, b.y, 2.5 / scale, 0, Math.PI * 2);
+      g2.fill();
     }
-    ctx.restore();
+    g2.restore();
   }
 
-  return { load, resolve, sample, draw, isLoaded: () => !!rig, boneNames: () => rig ? rig.bones.map(b => b.name) : [] };
+  // draw a texture bound to a sampled bone: sways/rotates with the bone's delta
+  function drawSpriteAt(bones, boneName, img, sx, sy, scale, flip, opts) {
+    opts = opts || {};
+    const b = bones.find(x => x.name === boneName);
+    if (!b || !img) return;
+    const g = window.__uproar && window.__uproar.__ctx;
+    if (!g) return;
+    g.save();
+    g.translate(sx + (opts.dx || 0) * scale, sy + (opts.dy || 0) * scale);
+    if (flip) g.scale(-1, 1);
+    g.scale(scale, scale);
+    g.rotate(b.a - (opts.restAngle || 0) + (opts.restAngle === undefined ? b.a * 0 : 0));
+    const w = opts.w || img.width, h = opts.h || img.height;
+    g.drawImage(img, -w / 2, -h / 2, w, h);
+    g.restore();
+  }
+
+  return { load, resolve, sample, draw, drawSpriteAt,
+           isLoaded: () => !!rig, boneNames: () => rig ? rig.bones.map(b => b.name) : [],
+           sampleClip: (name) => (rig.animations && rig.animations[name]) || null,
+           clipFrame: (anim, f) => anim && anim.bones ? null : null };
 })();

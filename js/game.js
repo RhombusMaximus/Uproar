@@ -53,6 +53,7 @@
   let cam = { x: 0, y: 0 };
   let helpVisible = true;
   let PED_VARIANTS = [];
+  let rigLoadedCiv = false, walkClipRaw = null, riggedPed = null;
 
   // ---------- iso helpers ----------
   function isoX(i, j) { return (i - j) * HALF_W; }
@@ -221,6 +222,8 @@
 
     // pedestrians on roads/sidewalks
     peds = [];
+    // rigged civilian: walks its circuit swaying on the bone-walk clip
+    riggedPed = null;
     for (let n = 0; n < 18; n++) spawnPed(true);
 
     particles = [];
@@ -1354,6 +1357,15 @@
       if (state.mode === 'play') {
         updateMonster(dt);
         updatePeds(dt);
+        if (!riggedPed && rigLoadedCiv) riggedPed = { i: 9.0, j: 5.0, dir: 0, animT: 0, state: 'walk', speed: 0.4 };
+        if (riggedPed) {
+          const rp = riggedPed;
+          rp.animT += dt * 4;
+          const w = worldStep(rp.dir === 0 ? 0 : 1, rp.dir === 0 ? -1 : 1, rp.speed * 60, dt);
+          rp.i += w.wi || 0; rp.j += w.wj || 0;
+          if (rp.j < 4.0) { rp.dir = 1; } if (rp.j > 6.5) { rp.dir = 0; }
+          rp.dir = rp.j <= 4.2 ? 1 : (rp.j >= 6.4 ? 0 : rp.dir);
+        }
         updateCars(dt);
         updatePolice(dt);
         for (const b of buildings) if (b.dead && b.fallT < 1.2) b.fallT += dt * 1.4;
@@ -1371,6 +1383,22 @@
     requestAnimationFrame(frame);
   }
 
+
+  function drawRiggedPed() {
+    const rp = riggedPed;
+    const frame = Math.floor((state.time * 24) % walkClipRaw.end);
+    const bones = BoneRig.sample('walk', frame);
+    const front = AssetLib.images['summer_front'];
+    if (!front) return;
+    const face = (rp.dir >= 1 && rp.dir <= 3) ? -1 : 1; // west-ish flips
+    const sx = isoX(rp.i, rp.j) - cam.x, sy = isoY(rp.i, rp.j) - cam.y;
+    // ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 11, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    BoneRig.drawSpriteAt(bones, 'Torso', front, sx, sy, 48 / front.height, face === -1, {dy: 40});
+  }
   function render() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#12141c';
@@ -1407,6 +1435,8 @@
       ents.push({ d: isoY(c.i, c.j), f: () => drawCarSprite(c, isoX(c.i, c.j) - cam.x, isoY(c.i, c.j) - cam.y, c.z) });
     }
     for (const p of peds) if (p.state !== 'dead' && p.state !== 'eaten') ents.push({ d: isoY(p.i, p.j), f: () => drawPed(p) });
+    // rigged civilian (forge pipeline)
+    if (riggedPed && rigLoadedCiv && walkClipRaw) ents.push({ d: isoY(riggedPed.i, riggedPed.j) + 1, f: drawRiggedPed });
     if (police && !police.dead) ents.push({ d: isoY(police.i, police.j), f: () => drawCarSprite(police, isoX(police.i, police.j) - cam.x, isoY(police.i, police.j) - cam.y, 0) });
     let md = (monster.on === 'roof' || monster.on === 'climb') && monster.b
       ? Math.max(isoY(monster.i, monster.j) + 1, bFront(monster.b) + 2)
@@ -1463,7 +1493,9 @@ const bw = img.width * b.s, bh = img.height * b.s;
   }
 
   // debug/test hook (harmless in production)
-  window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles,
+
+
+  window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles, __ctx: ctx,
     get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }),
     debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding }, keys, mode: () => state.mode };
 
@@ -1471,6 +1503,14 @@ const bw = img.width * b.s, bh = img.height * b.s;
   fetch('assets/monsters/gator-rig.json').then((r) => r.text()).then((t) => {
     if (BoneRig.load(t)) console.log('[uproar] gator rig loaded:', BoneRig.boneNames().length, 'bones');
   }).catch(() => {});
+  // rigged civilian: walk-clip-driven pedestrian (forge pipeline)
+  fetch("assets/civilians/civ-rig.json").then((r) => r.text()).then((t) => {
+    if (BoneRig.load(t)) { rigLoadedCiv = true; console.log('[uproar] civ rig loaded:', BoneRig.boneNames().length, 'bones'); }
+  }).catch(() => {});
+  fetch('tools/rigforge/character/summer_civ/build/rig.json').then((r) => r.text()).then((t) => {
+    try { walkClipRaw = JSON.parse(t).animations.walk; rigLoadedCiv = true; console.log('[uproar] walk clip loaded'); } catch (e) {}
+  }).catch(() => {});
+  AssetLib.load({ summer_front: 'assets/civilians/summer_front.png' }, () => {});
   // population variants: cut cut-sprites + their palette recolors
   fetch('assets/civilians/cut/manifest.json').then((r) => r.json()).then((m) => {
     const list = {};

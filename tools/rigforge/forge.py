@@ -63,7 +63,7 @@ def bake(rig, motion, out_path):
             track.append({"frame": f, "rot": round(drot, 6), "x": round(dx, 6),
                           "y": round(dy, 6), "interp": "linear"})
         tracks[b["name"]] = track
-    anim_name = motion.get("clip", "clip")
+    anim_name = motion.get("clip", motion.get("name", "clip"))
     export = {
         "format": "animation_tool", "version": 1,
         "units": {"angle": "radians", "position": "pixels", "time": "frames"},
@@ -88,7 +88,7 @@ if __name__ == "__main__":
         outp = os.path.join(char, "build", "rig.json")
         export = bake(rig, motion, outp)
         print("baked:", outp, "| bones:", len(export["bones"]),
-              "| frames/track:", {n: len(t) for n, t in export["animations"]["bend"]["bones"].items()})
+              "| clips:", list(export["animations"].keys()), "| frames/track:", {n: len(t) for c in export["animations"].values() for n, t in c["bones"].items()})
     elif cmd == "expected":
         rig, motion = load_character(char)
         out = {}

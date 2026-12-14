@@ -1,0 +1,20 @@
+# walk recipe — summer civilian humanoid rig (5 bones)
+# rotation-only deltas (radians); the game moves the pedestrian, the rig acts
+clip: walk
+fps: 24
+end: 48
+loop: true
+channels:
+  Torso:
+    harmonics:            # gentle roll from side to side above the stride
+      - {amp: 0.055, k: 1, phase: 0.0}
+      - {amp: 0.018, k: 2, phase: 0.6}
+  Head:
+    harmonics:            # counter-rotation, slightly lagged
+      - {amp: -0.038, k: 1, phase: 0.55}
+  Skirt L:
+    harmonics:            # lead leg sweeps forward on the step
+      - {amp: 0.06, k: 1, phase: 3.14}
+  Skirt R:
+    harmonics:
+      - {amp: 0.06, k: 1, phase: 0.0}
