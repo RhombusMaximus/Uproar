@@ -739,6 +739,8 @@
     b.hp -= dmg;
     state.score += dmg * (state.bonus || 1);
     state.killedBlock = (state.killedBlock || 0);
+    state.hitStop = 0.06;                       // micro freeze on every hit
+    puff(px, py, 8, '#ffffff');                 // contact flash
     SFX.play('hit'); if (Math.random() < 0.6) SFX.play('crack');
     for (let n = 0; n < 10; n++) debris(px + rnd(-20, 20), py - rnd(10, 60), '#c9a17b');
     if (b.hp <= 0 && !b.dead) collapseBuilding(b);
@@ -1086,12 +1088,12 @@
       ctx.ellipse(0, 0, 12, 4.5, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.translate(sx, sy);
-      if (p.state === 'dead') { ctx.rotate(1.5); ctx.globalAlpha = 0.85; }
+      if (p.state === 'dead') { ctx.rotate(1.5); ctx.translate(-h * 0.35, 0); ctx.globalAlpha = 0.85; }
       const face = p.dir >= 1 && p.dir <= 3 ? -1 : 1; // west-ish flips
       ctx.scale(face, 1);
       const walking = p.state === 'walk' || p.state === 'flee';
       const bob = walking ? Math.abs(Math.sin(p.animT * 3)) * 3 : 0;
-      const h = 62, s2 = h / img.height;
+      const h = 48, s2 = h / img.height;
       ctx.drawImage(img, -img.width * s2 / 2, -h - bob, img.width * s2, h);
       ctx.restore();
       return;
@@ -1143,6 +1145,9 @@
     const s = b.s;
     const cullX = img.width * s + 200, cullY = img.height * s + 200;
     if (sx < -cullX || sx > canvas.width + cullX || sy < -cullY || sy > canvas.height + cullY) return;
+    // anchor: bottom-center of sprite at the footprint diamond's bottom vertex
+    const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
+    const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
     ctx.save();
     if (b.dead) {
       ctx.globalAlpha = Math.max(0, 1 - b.fallT / 1.2);
@@ -1150,9 +1155,6 @@
       ctx.scale(1 + b.fallT * 0.25, 1 - Math.min(1, b.fallT) * 0.75);
       ctx.translate(0, Math.min(1, b.fallT) * 90 / (1 + b.fallT * 0.25));
     }
-    // anchor: bottom-center of sprite at the footprint diamond's bottom vertex
-    const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
-    const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
     ctx.drawImage(img, bx - img.width * s / 2, by - img.height * s, img.width * s, img.height * s);
     ctx.restore();
     // facade windows + occupants, sheared onto the two iso faces (S/E)
@@ -1278,7 +1280,7 @@
   function drawHUD() {
     ctx.save();
     ctx.fillStyle = 'rgba(10,10,18,0.75)';
-    ctx.fillRect(8, 8, 380, 86);
+    ctx.fillRect(8, 8, 470, 104);
     ctx.fillStyle = '#ffe066';
     ctx.font = 'bold 22px monospace';
     ctx.fillText('SCORE ' + state.score, 18, 34);
@@ -1286,12 +1288,14 @@
     ctx.fillStyle = '#cfd2d6';
     const pct = destructionPct();
     ctx.fillText('CITY DESTROYED: ' + pct + '%   BLOCK ' + state.block + ' — ' + Math.max(0, Math.ceil(state.blockT)) + 's — QUOTA ' + (state.killedBlock || 0) + '/' + state.quota, 18, 54);
-    // police pressure bar
+    // police pressure bar — its own row, labeled
     const pres = state.pressure || 0;
     ctx.fillStyle = '#22262e';
-    ctx.fillRect(230, 50, 88, 6);
+    ctx.fillRect(18, 78, 300, 10);
     ctx.fillStyle = pres > 0.6 ? '#ff5f5f' : '#ffb703';
-    ctx.fillRect(230, 50, 88 * pres, 6);
+    ctx.fillRect(18, 78, 300 * pres, 10);
+    ctx.fillStyle = '#cfd2d6';
+    ctx.fillText('POLICE PRESSURE', 326, 88);
     // health bar
     ctx.fillStyle = '#33383f';
     ctx.fillRect(18, 62, 300, 14);
@@ -1339,6 +1343,7 @@
   function frame(now) {
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
+    if (state.hitStop > 0) { state.hitStop -= dt; dt = 0; }  // micro freeze
     if (state.mode === 'play' || state.mode === 'over' || state.mode === 'won') {
       state.time += dt;
       // arcade block contract: 90s per block, quota, rising police pressure
@@ -1460,7 +1465,7 @@ const bw = img.width * b.s, bh = img.height * b.s;
   // debug/test hook (harmless in production)
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles,
     get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }),
-    debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding } };
+    debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding }, keys, mode: () => state.mode };
 
   // bone rig (Skeletor export) — G toggles skeleton overlay over GROM
   fetch('assets/monsters/gator-rig.json').then((r) => r.text()).then((t) => {
