@@ -1,0 +1,593 @@
+{
+ "kept": {
+  "beach_dad_f001.png": {
+   "opaque": 0.604
+  },
+  "beach_dad_f001_r0.png": {
+   "opaque": 0.584
+  },
+  "beach_dad_f001_r1.png": {
+   "opaque": 0.584
+  },
+  "beanie_hip_f004_r0.png": {
+   "opaque": 0.52
+  },
+  "beanie_hip_f004_r1.png": {
+   "opaque": 0.52
+  },
+  "construction_0_110.png": {
+   "opaque": 0.716
+  },
+  "construction_0_15.png": {
+   "opaque": 0.717
+  },
+  "construction_0_158.png": {
+   "opaque": 0.708
+  },
+  "construction_0_61.png": {
+   "opaque": 0.687
+  },
+  "construction_86_153.png": {
+   "opaque": 0.651
+  },
+  "construction_86_18.png": {
+   "opaque": 0.685
+  },
+  "construction_f006.png": {
+   "opaque": 0.703
+  },
+  "construction_f006_r0.png": {
+   "opaque": 0.705
+  },
+  "construction_f006_r1.png": {
+   "opaque": 0.705
+  },
+  "construction_f007.png": {
+   "opaque": 0.698
+  },
+  "construction_f007_r0.png": {
+   "opaque": 0.699
+  },
+  "construction_f007_r1.png": {
+   "opaque": 0.699
+  },
+  "construction_f008.png": {
+   "opaque": 0.675
+  },
+  "construction_f008_r0.png": {
+   "opaque": 0.676
+  },
+  "construction_f008_r1.png": {
+   "opaque": 0.676
+  },
+  "construction_f009.png": {
+   "opaque": 0.706
+  },
+  "construction_f009_r0.png": {
+   "opaque": 0.706
+  },
+  "construction_f009_r1.png": {
+   "opaque": 0.706
+  },
+  "construction_f010.png": {
+   "opaque": 0.668
+  },
+  "construction_f010_r0.png": {
+   "opaque": 0.668
+  },
+  "construction_f010_r1.png": {
+   "opaque": 0.668
+  },
+  "construction_f011.png": {
+   "opaque": 0.649
+  },
+  "construction_f011_r0.png": {
+   "opaque": 0.651
+  },
+  "construction_f011_r1.png": {
+   "opaque": 0.651
+  },
+  "cool_v2_f012.png": {
+   "opaque": 0.66
+  },
+  "cool_v2_f012_r0.png": {
+   "opaque": 0.661
+  },
+  "cool_v2_f012_r1.png": {
+   "opaque": 0.661
+  },
+  "cool_v2_f013.png": {
+   "opaque": 0.635
+  },
+  "cool_v2_f013_r0.png": {
+   "opaque": 0.633
+  },
+  "cool_v2_f013_r1.png": {
+   "opaque": 0.633
+  },
+  "cool_v2_f014.png": {
+   "opaque": 0.692
+  },
+  "cool_v2_f014_r0.png": {
+   "opaque": 0.69
+  },
+  "cool_v2_f014_r1.png": {
+   "opaque": 0.69
+  },
+  "delivery_guy_12_142.png": {
+   "opaque": 0.659
+  },
+  "delivery_guy_12_18.png": {
+   "opaque": 0.731
+  },
+  "delivery_guy_12_79.png": {
+   "opaque": 0.689
+  },
+  "delivery_guy_f015.png": {
+   "opaque": 0.717
+  },
+  "delivery_guy_f015_r0.png": {
+   "opaque": 0.702
+  },
+  "delivery_guy_f015_r1.png": {
+   "opaque": 0.702
+  },
+  "delivery_guy_f016.png": {
+   "opaque": 0.68
+  },
+  "delivery_guy_f016_r0.png": {
+   "opaque": 0.669
+  },
+  "delivery_guy_f016_r1.png": {
+   "opaque": 0.669
+  },
+  "delivery_guy_f017.png": {
+   "opaque": 0.647
+  },
+  "delivery_guy_f017_r0.png": {
+   "opaque": 0.647
+  },
+  "delivery_guy_f017_r1.png": {
+   "opaque": 0.647
+  },
+  "guard_96_23.png": {
+   "opaque": 0.65
+  },
+  "guard_96_66.png": {
+   "opaque": 0.622
+  },
+  "guard_f019.png": {
+   "opaque": 0.755
+  },
+  "guard_f019_r0.png": {
+   "opaque": 0.756
+  },
+  "guard_f019_r1.png": {
+   "opaque": 0.756
+  },
+  "guard_f020.png": {
+   "opaque": 0.744
+  },
+  "guard_f020_r0.png": {
+   "opaque": 0.764
+  },
+  "guard_f020_r1.png": {
+   "opaque": 0.764
+  },
+  "guard_f021.png": {
+   "opaque": 0.894
+  },
+  "guard_f021_r0.png": {
+   "opaque": 0.684
+  },
+  "guard_f021_r1.png": {
+   "opaque": 0.684
+  },
+  "guard_f022.png": {
+   "opaque": 0.628
+  },
+  "guard_f022_r0.png": {
+   "opaque": 0.625
+  },
+  "guard_f022_r1.png": {
+   "opaque": 0.625
+  },
+  "guard_f023.png": {
+   "opaque": 0.602
+  },
+  "guard_f023_r0.png": {
+   "opaque": 0.596
+  },
+  "guard_f023_r1.png": {
+   "opaque": 0.596
+  },
+  "guard_f024.png": {
+   "opaque": 0.622
+  },
+  "guard_f024_r0.png": {
+   "opaque": 0.624
+  },
+  "guard_f024_r1.png": {
+   "opaque": 0.624
+  },
+  "guard_f025.png": {
+   "opaque": 0.615
+  },
+  "guard_f025_r0.png": {
+   "opaque": 0.61
+  },
+  "guard_f025_r1.png": {
+   "opaque": 0.61
+  },
+  "hoodie_kid_f026.png": {
+   "opaque": 0.826
+  },
+  "hoodie_kid_f026_r0.png": {
+   "opaque": 0.826
+  },
+  "hoodie_kid_f026_r1.png": {
+   "opaque": 0.826
+  },
+  "hoodie_kid_f027.png": {
+   "opaque": 0.696
+  },
+  "hoodie_kid_f027_r0.png": {
+   "opaque": 0.678
+  },
+  "hoodie_kid_f027_r1.png": {
+   "opaque": 0.678
+  },
+  "hoodie_kid_f028.png": {
+   "opaque": 0.652
+  },
+  "hoodie_kid_f028_r0.png": {
+   "opaque": 0.648
+  },
+  "hoodie_kid_f028_r1.png": {
+   "opaque": 0.648
+  },
+  "hoodie_kid_f029.png": {
+   "opaque": 0.658
+  },
+  "hoodie_kid_f029_r0.png": {
+   "opaque": 0.661
+  },
+  "hoodie_kid_f029_r1.png": {
+   "opaque": 0.661
+  },
+  "hoodie_kid_f030.png": {
+   "opaque": 0.67
+  },
+  "hoodie_kid_f030_r0.png": {
+   "opaque": 0.682
+  },
+  "hoodie_kid_f030_r1.png": {
+   "opaque": 0.682
+  },
+  "hoodie_v2_f032.png": {
+   "opaque": 0.627
+  },
+  "hoodie_v2_f032_r0.png": {
+   "opaque": 0.741
+  },
+  "hoodie_v2_f032_r1.png": {
+   "opaque": 0.741
+  },
+  "jogger_f034.png": {
+   "opaque": 0.461
+  },
+  "jogger_f034_r0.png": {
+   "opaque": 0.492
+  },
+  "jogger_f034_r1.png": {
+   "opaque": 0.492
+  },
+  "jogger_f035_r0.png": {
+   "opaque": 0.52
+  },
+  "jogger_f035_r1.png": {
+   "opaque": 0.52
+  },
+  "jogger_f036_r0.png": {
+   "opaque": 0.523
+  },
+  "jogger_f036_r1.png": {
+   "opaque": 0.523
+  },
+  "jogger_f037.png": {
+   "opaque": 0.471
+  },
+  "jogger_f037_r0.png": {
+   "opaque": 0.523
+  },
+  "jogger_f037_r1.png": {
+   "opaque": 0.523
+  },
+  "jogger_f038_r0.png": {
+   "opaque": 0.533
+  },
+  "jogger_f038_r1.png": {
+   "opaque": 0.533
+  },
+  "nurse_12_12.png": {
+   "opaque": 0.401
+  },
+  "nurse_f039.png": {
+   "opaque": 0.323
+  },
+  "nurse_f039_r0.png": {
+   "opaque": 0.867
+  },
+  "nurse_f039_r1.png": {
+   "opaque": 0.867
+  },
+  "nurse_f040.png": {
+   "opaque": 0.323
+  },
+  "office_worker_f041_r0.png": {
+   "opaque": 0.871
+  },
+  "office_worker_f041_r1.png": {
+   "opaque": 0.871
+  },
+  "punk_stud_128_113.png": {
+   "opaque": 0.815
+  },
+  "summer_v2_0_0.png": {
+   "opaque": 0.676
+  },
+  "summer_v2_0_241.png": {
+   "opaque": 0.687
+  },
+  "summer_v2_f043.png": {
+   "opaque": 0.678
+  },
+  "summer_v2_f043_r0.png": {
+   "opaque": 0.668
+  },
+  "summer_v2_f043_r1.png": {
+   "opaque": 0.668
+  },
+  "summer_v2_f044.png": {
+   "opaque": 0.696
+  },
+  "summer_v2_f044_r0.png": {
+   "opaque": 0.684
+  },
+  "summer_v2_f044_r1.png": {
+   "opaque": 0.684
+  }
+ },
+ "dropped": {
+  "beach_dad_12_12.png": {
+   "opaque": 0.44,
+   "comps": 5,
+   "single": false
+  },
+  "beach_dad_12_95.png": {
+   "opaque": 0.384,
+   "comps": 11,
+   "single": false
+  },
+  "beanie_hip_12_12.png": {
+   "opaque": 0.5,
+   "comps": 26,
+   "single": false
+  },
+  "beanie_hip_12_83.png": {
+   "opaque": 0.251,
+   "comps": 23,
+   "single": false
+  },
+  "beanie_hip_f002.png": {
+   "opaque": 0.543,
+   "comps": 25,
+   "single": false
+  },
+  "beanie_hip_f002_r0.png": {
+   "opaque": 0.553,
+   "comps": 9,
+   "single": false
+  },
+  "beanie_hip_f002_r1.png": {
+   "opaque": 0.553,
+   "comps": 9,
+   "single": false
+  },
+  "beanie_hip_f003.png": {
+   "opaque": 0.529,
+   "comps": 10,
+   "single": false
+  },
+  "beanie_hip_f003_r0.png": {
+   "opaque": 0.537,
+   "comps": 5,
+   "single": false
+  },
+  "beanie_hip_f003_r1.png": {
+   "opaque": 0.537,
+   "comps": 5,
+   "single": false
+  },
+  "beanie_hip_f004.png": {
+   "opaque": 0.489,
+   "comps": 7,
+   "single": false
+  },
+  "big_bob_0_0.png": {
+   "opaque": 0.459,
+   "comps": 95,
+   "single": false
+  },
+  "big_bob_f005.png": {
+   "opaque": 0.46,
+   "comps": 80,
+   "single": false
+  },
+  "big_bob_f005_r0.png": {
+   "opaque": 0.475,
+   "comps": 29,
+   "single": false
+  },
+  "big_bob_f005_r1.png": {
+   "opaque": 0.475,
+   "comps": 29,
+   "single": false
+  },
+  "grandma_shop_0_0.png": {
+   "opaque": 0.217,
+   "comps": 128,
+   "single": false
+  },
+  "grandma_shop_f018.png": {
+   "opaque": 0.219,
+   "comps": 115,
+   "single": false
+  },
+  "grandma_shop_f018_r0.png": {
+   "opaque": 0.25,
+   "comps": 46,
+   "single": false
+  },
+  "grandma_shop_f018_r1.png": {
+   "opaque": 0.25,
+   "comps": 46,
+   "single": false
+  },
+  "guard_96_111.png": {
+   "opaque": 0.594,
+   "comps": 2,
+   "single": false
+  },
+  "hoodie_kid_0_145.png": {
+   "opaque": 0.617,
+   "comps": 2,
+   "single": false
+  },
+  "hoodie_kid_0_9.png": {
+   "opaque": 0.513,
+   "comps": 18,
+   "single": false
+  },
+  "hoodie_v2_12_12.png": {
+   "opaque": 0.593,
+   "comps": 26,
+   "single": false
+  },
+  "hoodie_v2_f031.png": {
+   "opaque": 0.631,
+   "comps": 19,
+   "single": false
+  },
+  "hoodie_v2_f031_r0.png": {
+   "opaque": 0.664,
+   "comps": 4,
+   "single": false
+  },
+  "hoodie_v2_f031_r1.png": {
+   "opaque": 0.664,
+   "comps": 4,
+   "single": false
+  },
+  "jogger_f033.png": {
+   "opaque": 0.477,
+   "comps": 6,
+   "single": false
+  },
+  "jogger_f033_r0.png": {
+   "opaque": 0.476,
+   "comps": 10,
+   "single": false
+  },
+  "jogger_f033_r1.png": {
+   "opaque": 0.476,
+   "comps": 10,
+   "single": false
+  },
+  "jogger_f035.png": {
+   "opaque": 0.485,
+   "comps": 13,
+   "single": false
+  },
+  "jogger_f036.png": {
+   "opaque": 0.488,
+   "comps": 9,
+   "single": false
+  },
+  "jogger_f038.png": {
+   "opaque": 0.477,
+   "comps": 6,
+   "single": false
+  },
+  "nurse_f040_r0.png": {
+   "opaque": 0.859,
+   "comps": 5,
+   "single": false
+  },
+  "nurse_f040_r1.png": {
+   "opaque": 0.859,
+   "comps": 5,
+   "single": false
+  },
+  "office_worker_0_0.png": {
+   "opaque": 0.354,
+   "comps": 45,
+   "single": false
+  },
+  "office_worker_f041.png": {
+   "opaque": 0.362,
+   "comps": 43,
+   "single": false
+  },
+  "punk_stud_128_21.png": {
+   "opaque": 0.598,
+   "comps": 4,
+   "single": false
+  },
+  "street_cool_0_4.png": {
+   "opaque": 0.36,
+   "comps": 63,
+   "single": false
+  },
+  "summer_stroll_0_0.png": {
+   "opaque": 0.424,
+   "comps": 63,
+   "single": false
+  },
+  "summer_stroll_f042.png": {
+   "opaque": 0.433,
+   "comps": 52,
+   "single": false
+  },
+  "summer_stroll_f042_r0.png": {
+   "opaque": 0.463,
+   "comps": 27,
+   "single": false
+  },
+  "summer_stroll_f042_r1.png": {
+   "opaque": 0.463,
+   "comps": 27,
+   "single": false
+  },
+  "track_star_0_0.png": {
+   "opaque": 0.333,
+   "comps": 36,
+   "single": false
+  },
+  "track_star_f045.png": {
+   "opaque": 0.34,
+   "comps": 35,
+   "single": false
+  },
+  "track_star_f045_r0.png": {
+   "opaque": 0.062,
+   "comps": 320,
+   "single": false
+  },
+  "track_star_f045_r1.png": {
+   "opaque": 0.06,
+   "comps": 315,
+   "single": false
+  }
+ }
+}
