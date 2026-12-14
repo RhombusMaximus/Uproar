@@ -280,12 +280,20 @@
       const fitW = (fw + fh) * 64 * 0.92 / img.width;
       const s = Math.min(base, fitW);
       const roofH = img ? img.height * s * 0.97 : 120;
-      // facade windows from prep-time detected slots (line up with the art)
-      const W = img.width * s, H = img.height * s;
-      const windows = (info.windows || []).map((sl) => {
-        const dx = (sl.nx - 0.5) * W, dy = -(1 - sl.ny) * H;
-        return { dx, dy, v: -dy, occ: Math.random() < 0.5, eaten: false };
-      });
+      // facade windows: iso-correct occupancy grid on the two visible faces.
+      // Geometry (screen px, from the south corner vertex) is derived at draw
+      // time so windows sit sheared on the SE/SW faces like the art's own faces.
+      const floors = Math.max(1, Math.min(6, Math.round((img.height * s * 0.6) / 44)));
+      const colsPerFace = Math.max(2, Math.min(4, Math.round((img.width * s) / 150)));
+      const windows = [];
+      for (const face of ['S', 'E']) {
+        for (let row = 0; row < floors; row++) {
+          for (let col = 0; col < colsPerFace; col++) {
+            windows.push({ face, row, col, floors,
+              occ: Math.random() < 0.42, eaten: false });
+          }
+        }
+      }
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
         fallT: 0, roofH, windows,
         cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
@@ -467,7 +475,8 @@
       if (m.b.windows && m.eatT <= 0) {
         for (const w of m.b.windows) {
           if (!w.occ || w.eaten) continue;
-          if (Math.abs(m.z - w.v) < 24) {
+          const wv = windowScreenPos(m.b, w, m.b.small ? 52 : 64, 0, 0).v;
+          if (Math.abs(m.z - wv) < 26) {
             w.eaten = true;
             state.score += 300;
             m.eatT = 0.45; // pause to chew
@@ -646,13 +655,13 @@
           const hxs = isoX(m.i, m.j) - cam.x, hys = isoY(m.i, m.j) - cam.y - m.z;
           for (const w of b.windows) {
             if (!w.occ || w.eaten) continue;
-            const wx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x + w.dx, wy = isoY(b.bx + b.fw, b.by + b.fh) - cam.y + w.dy;
-            if (Math.hypot(wx - hxs, wy - hys) < 55) {
+            const wp = windowScreenPos(b, w, b.small ? 52 : 64, cam.x, cam.y);
+            if (Math.hypot(wp.x - hxs, wp.y - hys) < 60) {
               w.eaten = true;
               state.score += 300;
               SFX.play('splat');
-              puff(wx + cam.x, wy + cam.y, 8, '#ffd166');
-              addFloater(wx, wy - 30, 'SMASHED +300', '#ff9e00');
+              puff(wp.x + cam.x, wp.y + cam.y, 8, '#ffd166');
+              addFloater(wp.x, wp.y - 30, 'SMASHED +300', '#ff9e00');
               m.eatT = 0.35;
               break;
             }
@@ -1075,6 +1084,24 @@
     ctx.restore();
   }
 
+  // iso window geometry: window center, screen height v for climb-eat, per face
+  function windowScreenPos(b, w, facePx, camx, camy) {
+    // base: the drawn south corner vertex of the footprint
+    const sx = isoX(b.bx + b.fw, b.by + b.fh) - camx;
+    const sy = isoY(b.bx + b.fw, b.by + b.fh) - camy;
+    // face length = the actual footprint edge in screen px, so windows never
+    // walk past the corner into the street
+    const faceLen = (w.face === 'S' ? b.fw : b.fh) * 64 * 0.8;
+    const step = faceLen / Math.max(1, w.cols || 4);
+    const along = (w.col + 0.5) * step;
+    const dirX = w.face === 'S' ? -1 : 1;
+    const rowH = Math.max(26, (b.roofH * 0.55) / Math.max(1, w.floors));
+    const wx = sx + dirX * along;
+    const wy = sy - Math.abs(dirX * along) * 0.5 - (rowH * (w.row + 0.75));
+    return { x: wx, y: wy, v: rowH * (w.row + 0.75), rowH };
+  }
+
+
   function drawBuilding(b) {
     const img = AssetLib.images['bld_' + b.imgIndex];
     if (!img) return;
@@ -1093,19 +1120,25 @@
     const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
     ctx.drawImage(img, bx - img.width * s / 2, by - img.height * s, img.width * s, img.height * s);
     ctx.restore();
-    // facade windows + occupants (drawn over the art)
+    // facade windows + occupants, sheared onto the two iso faces (S/E)
     if (b.windows && !b.dead) {
       const ped = AssetLib.images['ch_Idle_0_0'];
       for (const w of b.windows) {
-        const wx = bx + w.dx, wy = by + w.dy;
+        const p = windowScreenPos(b, w, 64, cam.x, cam.y);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        // shear so the window lies on the face plane (slope 0.5 per iso edge)
+        ctx.transform(1, w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
+        const sc = Math.min(1.15, Math.max(0.7, b.s / 0.62 * 0.62 + 0.3)); // shrink on small shops
         ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.55)' : 'rgba(22,20,26,0.8)';
-        ctx.fillRect(wx - 7, wy - 15, 14, 16);
+        ctx.fillRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
         ctx.strokeStyle = 'rgba(15,13,18,0.9)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(wx - 7, wy - 15, 14, 16);
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
         if (w.occ && !w.eaten && ped) {
-          ctx.drawImage(ped, wx - 5, wy - 22, ped.width * 0.38, ped.height * 0.38);
+          ctx.drawImage(ped, -5 * sc, -19 * sc, ped.width * 0.32 * sc, ped.height * 0.32 * sc);
         }
+        ctx.restore();
       }
     }
     // crackage overlay
