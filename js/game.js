@@ -1341,7 +1341,7 @@
   // ---------- main loop ----------
   let lastT = performance.now();
   function frame(now) {
-    const dt = Math.min(0.05, (now - lastT) / 1000);
+    let dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     if (state.hitStop > 0) { state.hitStop -= dt; dt = 0; }  // micro freeze
     if (state.mode === 'play' || state.mode === 'over' || state.mode === 'won') {
