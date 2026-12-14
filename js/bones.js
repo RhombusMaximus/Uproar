@@ -18,16 +18,30 @@ window.BoneRig = (function () {
 
   function resolve() {
     if (!rig) return [];
-    // Skeletor's export stores bones flat with absolute x/y/rotation per bone
-    // (each bone's x/y is its base in canvas px, y down, radians CW).
-    return rig.bones.map((b) => {
-      const x = b.x,
-        y = b.y,
-        a = b.rotation,
-        tx = x + Math.cos(a) * b.length,
+    // Runtime semantics: parentless bones have ABSOLUTE x/y/rotation (the
+    // gator rig); parented bones have parent-LOCAL offsets and parent-relative
+    // rotation — world = parentWorld + R(parentWorldAngle)·offset,
+    // worldAngle = parentWorldAngle + rotation. Bones must be ordered
+    // parent-first (the forge exports them that way).
+    const world = {};
+    const out = [];
+    for (const b of rig.bones) {
+      let x, y, a;
+      if (b.parent && b.parent in world) {
+        const pw = world[b.parent];
+        const ca = Math.cos(pw.a), sa = Math.sin(pw.a);
+        x = pw.x + b.x * ca - b.y * sa;
+        y = pw.y + b.x * sa + b.y * ca;
+        a = pw.a + b.rotation;
+      } else {
+        x = b.x; y = b.y; a = b.rotation;
+      }
+      world[b.name] = { x, y, a };
+      const tx = x + Math.cos(a) * b.length,
         ty = y + Math.sin(a) * b.length;
-      return { name: b.name, x, y, a, tx, ty, len: b.length, parent: b.parent, connected: b.connected };
-    });
+      out.push({ name: b.name, x, y, a, tx, ty, len: b.length, parent: b.parent, connected: b.connected });
+    }
+    return out;
   }
 
   // sample a bone track: keys keyed "boneName|frame": {frame, rot, x, y, interp}
@@ -54,13 +68,29 @@ window.BoneRig = (function () {
 
   function sample(animKey, frame) {
     if (!rig) return [];
+    // one-and-only FK composition here (from RAW rig bones, parent-first).
+    // parentless bones: absolute base + deltas. parented: offset rotates with
+    // the parent, rotation/deltas parent-relative.
     const bones = [];
     const anim = rig.animations && rig.animations[animKey || 'idle'];
-    for (const rb of resolve()) {
-      const pose = anim ? sampleTrack(anim.bones, rb.name, frame) : null;
-      const px = rb.x + (pose ? pose.x : 0);
-      const py = rb.y + (pose ? pose.y : 0);
-      bones.push({ ...rb, x: px, y: py, tx: px + Math.cos(pose ? pose.rot : rb.a) * rb.len, ty: py + Math.sin(pose ? pose.rot : rb.a) * rb.len, aPose: pose ? pose.rot : rb.a });
+    const world = {};
+    for (const b of rig.bones) {
+      const pose = anim ? sampleTrack(anim.bones, b.name, frame) : null;
+      let x, y, a;
+      if (b.parent && world[b.parent]) {
+        const pw = world[b.parent];
+        const ca = Math.cos(pw.a), sa = Math.sin(pw.a);
+        x = pw.x + b.x * ca - b.y * sa + (pose ? pose.x : 0);
+        y = pw.y + b.x * sa + b.y * ca + (pose ? pose.y : 0);
+        a = pw.a + b.rotation + (pose ? pose.rot : 0);
+      } else {
+        x = b.x + (pose ? pose.x : 0);
+        y = b.y + (pose ? pose.y : 0);
+        a = b.rotation + (pose ? pose.rot : 0);
+      }
+      world[b.name] = { x, y, a };
+      const tx = x + Math.cos(a) * b.length, ty = y + Math.sin(a) * b.length;
+      bones.push({ name: b.name, x, y, a, tx, ty, len: b.length, parent: b.parent, connected: b.connected });
     }
     return bones;
   }

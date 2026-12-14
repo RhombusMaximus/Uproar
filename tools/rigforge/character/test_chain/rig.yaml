@@ -1,0 +1,21 @@
+name: test_chain
+profile: humanoid_chain_v0
+bones:
+  - name: root
+    parent: null
+    base: [300, 100]
+    rest: 1.5708
+    length: 90
+  - name: mid
+    parent: root
+    offset: [90, 0]
+    rest: -0.6
+    length: 80
+  - name: tip
+    parent: mid
+    offset: [80, 0]
+    rest: 0.5
+    length: 70
+pivot_convention: bone_base_is_origin
+y_down: true
+angle_units: radians

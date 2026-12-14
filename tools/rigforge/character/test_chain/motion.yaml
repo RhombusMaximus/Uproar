@@ -1,0 +1,12 @@
+clip: bend
+fps: 24
+end: 60
+loop: true
+channels:
+  mid:
+    harmonics:
+      - {amp: 0.6, k: 1, phase: 0.0}
+  tip:
+    harmonics:
+      - {amp: -0.45, k: 1, phase: 0.8}
+      - {amp: 0.12, k: 2, phase: 1.7}
