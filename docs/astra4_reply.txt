@@ -1,0 +1,227 @@
+## (a) Skill: `sprite-rig-forge`
+
+**Contract:** registered part art + landmark metadata + skeleton profile → rig + rotation-only animation clips + runtime export + verification report. No desktop application required.
+
+```text
+sprite-rig-forge/
+  SKILL.md                         # Entry point: inputs, commands, decision rules
+  pyproject.toml                   # Pinned tooling; installable CLI
+  src/sprite_rig_forge/
+    ingest.py                      # Normalize crops, masks, source-canvas coordinates
+    landmarks.py                   # Estimate joints/pivots; score confidence
+    rig.py                         # Construct hierarchy, rest transforms, bindings
+    motion.py                      # Generate seeded parametric rotation curves
+    bake.py                        # Bake curves into target-supported keyframes
+    adapters/
+      runtime.py                   # Primary export/import validation
+      project.py                   # Legacy project conversion, not authoring dependency
+    render.py                      # Diagnostic FK renderer; joint/bone overlays
+    verify.py                      # Structural, visual, motion, round-trip tests
+  references/
+    coordinate-contract.md         # Exact transform equations and units
+    runtime-contract.md            # Sampling/interpolation/rendering semantics
+    project-mapping.md             # Field mapping and known information loss
+    motion-recipes.md              # Idle/walk/flee/panic formulas and limits
+    acceptance.md
+  profiles/
+    humanoid-{5,9,13}.yaml          # Explicit topology, joints, limits, semantic roles
+  recipes/
+    {idle,walk,flee,panic}.yaml
+  fixtures/
+    asymmetric-two-bone/           # Transform/sign/pivot probe
+    known-good-character/          # Existing rig, poses, sampled reference renders
+  tests/
+```
+
+**Authoring assets outside the package:**
+
+```text
+character/
+  source.png
+  parts/                           # PNGs, not opaque dataURLs during authoring
+  parts.manifest.json               # Crop origins, normalization transforms, landmarks
+  rig.yaml                         # Topology/profile + explicit overrides
+  motion.yaml                      # Clip parameters + seed
+  build/                           # Generated exports, previews, reports
+```
+
+Keep inputs readable and version-controlled. Encode textures as dataURLs only where the export requires them.
+
+**CLI workflow**
+
+```sh
+rigforge ingest character/
+rigforge rig character/ --profile humanoid-9
+rigforge animate character/ --recipes idle,walk,flee,panic
+rigforge verify character/ --runtime-check
+rigforge export character/ --target runtime
+```
+
+`SKILL.md` must tell future sessions: **inspect contracts → run fixtures → edit declarative inputs → rebuild → verify. Never hand-patch generated exports.**
+
+### Acceptance recipe
+
+1. **Contract fixture:** asymmetric two-bone rig, off-center pivots, rotated parent; compare known poses with the actual runtime.
+2. **Setup reconstruction:** assembling parts at zero deltas reproduces the registered master assembly, including overlap and draw order.
+3. **Structural checks:** acyclic hierarchy, unique names/IDs, valid parents/textures, finite transforms, supported interpolation.
+4. **Animation checks:** joint limits, endpoint continuity, bounded angular speed, expected phase relationships.
+5. **Runtime parity:** render selected frames through the real consumer—not just your diagnostic renderer.
+6. **Reproducibility:** same inputs/config/seed produce identical normalized exports; report asset hashes and tool version.
+
+Initial geometric tolerance: **≤0.5 canvas px at joints/pivots**. Use silhouette and registration thresholds calibrated to your existing fixtures; do not invent one universal pixel-difference threshold.
+
+---
+
+## (b) Core math and motion tooling
+
+### 1. Freeze transform semantics before writing generators
+
+Use a tiny internal model: local rest transforms, local rotation deltas, and fixed part bindings.
+
+For bone \(i\):
+
+\[
+W_i(t)=W_{\mathrm{parent}(i)}(t)\,
+T(o_i)\,R(\theta_i^0+\Delta\theta_i(t))
+\]
+
+For texture coordinate \(u\):
+
+\[
+x_{\mathrm{canvas}}=W_i(t)\,B_{\mathrm{part}}\,u
+\]
+
+- \(o_i\): fixed parent-local rest offset.
+- \(\theta_i^0\): rest orientation.
+- \(\Delta\theta_i\): authored rotation delta only.
+- \(B_{\mathrm{part}}\): texture-to-bone binding transform.
+
+In y-down coordinates, the usual matrix  
+\(R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}\)  
+makes positive angles visually clockwise.
+
+**Do not assume this exactly matches `rel`, `poseRel`, `connected`, or track `rot`.** Lock their mappings using your known-good rigs and runtime tests. Angles and positions must not be inferred from field names.
+
+Tooling: **Python + NumPy + Pillow**, optional OpenCV for morphology/distance transforms, pytest for fixtures. Implement the required planar FK directly; no heavyweight animation framework.
+
+### 2. Pivot estimation: landmarks first, silhouette second
+
+A cut image does **not** uniquely reveal its anatomical pivot.
+
+Rank evidence:
+
+1. Measured master-sheet landmarks.
+2. Skeleton-profile anatomical priors.
+3. Parent/child attachment overlap or boundary proximity.
+4. Mask geometry: principal axis, cross-section width, distance transform.
+5. Manual override in `rig.yaml`.
+
+Example: for an arm, use the shoulder landmark as the pivot; use PCA to suggest its axis, **not** to place the shoulder at the centroid. For a head, search near the lower neck attachment, not the mask center.
+
+Emit:
+
+```yaml
+shoulder_l:
+  xy: [43.0, 29.0]
+  confidence: 0.92
+  source: measured_landmark
+```
+
+Low confidence should block unattended export or require an explicit accepted fallback. Never hide uncertainty behind a plausible-looking number.
+
+### 3. Derive bindings from the cut master
+
+Preserve the **full crop/normalization transform**, not merely the final PNG dimensions.
+
+Let \(C\) map part texture coordinates into registered master coordinates. At setup:
+
+\[
+B_{\mathrm{part}}=W_i(0)^{-1}C
+\]
+
+This preserves the part’s original placement when attached to its bone.
+
+For a bone anchored at its anatomical pivot, the texture-space pivot is:
+
+\[
+p_{\mathrm{texture}}=C^{-1}W_i(0)
+\begin{bmatrix}0\\0\\1\end{bmatrix}
+\]
+
+Then the adapter decomposes that binding into the target’s `x/y`, `pivot`, and any implied rest orientation.
+
+**Test that the target can represent the binding.** If not, pre-bake a rest orientation into the texture or reject the conversion; do not silently discard part rotation.
+
+Other requirements:
+
+- Restore transparent padding around joints where needed.
+- Store explicit draw order.
+- Author hidden overlap under shoulders/hips to prevent rotation gaps.
+- Allow pivots outside the opaque pixels—or outside the crop.
+
+### 4. Rotation-only motion: a small procedural motion library
+
+Use semantic controls—`torso_lean`, `head_counter`, `leg_swing`, `knee_fold`, `arm_swing`—mapped to whichever bones exist.
+
+For periodic motion:
+
+\[
+\Delta\theta_j(t)
+=b_j+\sum_{k=1}^{K}a_{jk}\sin(k\phi+\psi_{jk}),
+\qquad \phi=2\pi t/T
+\]
+
+Use **sinusoids/harmonics for rhythm**, **piecewise cubic Hermite curves for asymmetric actions**, and **seeded low-frequency noise for secondary variation**.
+
+| Clip | Primary construction |
+|---|---|
+| **Idle** | Tiny torso sway; head counter-rotation; lagged arms. Slow, low-amplitude secondary variation. |
+| **Walk** | Opposed leg swings; opposite arm swing; knee flexion concentrated in swing phase; modest torso counter-rotation. |
+| **Flee** | Faster gait, forward torso bias, stronger knee folding and arm drive. Limit angular speed, not just amplitude. |
+| **Panic** | Irregular arm gestures plus head/torso recoil; Hermite-shaped attack/recovery envelopes. Optional opposed stepping if legs exist. |
+
+**Noise rules:**
+
+- Never independent random values per frame.
+- For looping clips, use seeded harmonic noise or periodic noise sampled on a circle.
+- Treat noise as a small residual, not the source of the gait.
+
+**Rotation-only limits:**
+
+- No true root translation or vertical bob.
+- No breathing scale change.
+- Fixed-base limb FK cannot guarantee planted feet for arbitrary poses and proportions.
+- A five-bone rig without separate legs cannot produce a genuine biped walk. Use a named stylized locomotion sway, not a misleading “walk passed” result.
+
+For two-segment legs, optional planar IK can generate **rotation keys** from bounded foot targets. Flag unreachable targets rather than concealing them. World travel belongs in the game controller; record a suggested movement speed as clip metadata.
+
+Bake to the runtime’s supported interpolation. Keep angles unwrapped internally; test how the consumer interpolates across ±π. Prefer adaptive key insertion based on **rendered joint error** over needlessly dense keys.
+
+---
+
+## (c) Format decision
+
+**Go runtime-native for delivery. Keep a small, editor-independent authoring specification.**
+
+```text
+PNGs + rig.yaml + motion.yaml
+              ↓
+     internal rig/curve model
+              ↓
+        runtime exporter
+```
+
+Do not make the commercial project format your canonical source.
+
+Keep `project.py` for:
+
+1. Importing existing rigs and clips.
+2. Building regression fixtures.
+3. Optional project export **only if a real consumer still requires it**.
+
+If your runtime currently reads the project-shaped JSON, keep emitting the necessary compatible fields. **Eliminating the application does not require immediately changing the wire format.**
+
+Maintain a mapping table:
+
+```text
+field → meaning →

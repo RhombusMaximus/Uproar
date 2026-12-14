@@ -1,0 +1,78 @@
+## (d) Finish the mapping contract
+
+**Map semantics, not just field names.** Each adapter declares conversions, validation, and unsupported data.
+
+| Concept | Canonical field | Example mapping | Required check |
+|---|---|---|---|
+| Joint identity | `joint.id`, `joint.name` | Blender bone ↔ glTF joint node | Stable IDs; names alone are not identity |
+| Hierarchy | `joint.parent_id` | Bone parent ↔ node parent | No cycles or dangling references |
+| Rest/bind transforms | `rest_local`, `inverse_bind` | Bone rest matrix ↔ node transform + inverse-bind matrix | Spaces explicitly documented; bind-pose deformation is identity |
+| Skin influence | `vertex.influences[]` | Vertex groups ↔ `JOINTS_n` / `WEIGHTS_n` | Valid joint references; normalized weights; declared influence limit |
+| Coordinate convention | `basis`, `unit_scale` | Source axes/units → canonical axes/units | Conversion applied consistently to geometry, skeleton, and animation |
+| Procedural behavior | `capabilities`, `bake_policy` | Constraints/drivers → baked animation where supported | Never silently discard unsupported behavior |
+
+**Missing, unsupported, and invalid are different states.** Record each separately; never disguise them with defaults.
+
+### Traps → fixes
+
+1. **“All skeletons are basically the same.”**  
+   Names do not establish anatomy or compatibility. → Explicit mapping profiles; report ambiguous matches and require confirmation.
+
+2. **Mixing local, armature, world, and bind spaces.**  
+   Produces offsets, exploding meshes, or animation that only works at the origin. → Label transform spaces; centralize conversion math; test a translated, rotated, scaled character.
+
+3. **Confusing rest pose, bind pose, and current pose.**  
+   → Keep them separate. Validate neutral deformation before testing animation.
+
+4. **Treating bone orientation/roll as cosmetic.**  
+   → Validate joint axes and posed motion, not merely bone endpoints.
+
+5. **Trusting automatic weights because the operator succeeded.**  
+   → Check unweighted vertices, invalid references, normalization, and influence limits; inspect representative bends. Structural validity does not prove good deformation.
+
+6. **Depending on UI selection and hidden application state.**  
+   → Explicit object references and mode changes; headless tests; pinned application version.
+
+7. **Export succeeded, therefore the rig works.**  
+   → Re-import into a fresh process and compare evaluated deformation—not just bone counts.
+
+8. **Silently losing constraints, drivers, or extra influences.**  
+   → Capability preflight; explicit bake/prune policies; warn or fail before modifying data.
+
+9. **Destructive edits and duplicate rigs on rerun.**  
+   → Work on copies, track generated objects, support rollback, and make reruns replace only owned output.
+
+10. **An agent improvising low-level rig operations.**  
+    → Deterministic scripts own mutations. The skill selects validated operations and reports evidence; it does not equate “script ran” with success.
+
+## (e) Ranked weekend-sized build order
+
+### 1. **Ship a verified rig round-trip**
+**One supported application version, one export format, one tiny fixture.** No arbitrary-character auto-rigging.
+
+Build a scripted three-joint chain, weighted strip mesh, and short bend animation. Export, re-import in a fresh process, and produce a machine-readable validation report.
+
+**First shippable milestone:**
+- One documented command runs the whole pipeline without UI intervention.
+- Hierarchy and skin references remain valid; weights sum to `1 ± 1e-5`.
+- At rest and several sampled poses, corresponding evaluated vertices differ by no more than `1e-4 × fixture bounding-box diagonal`, after coordinate conversion.
+- Comparison uses known fixture correspondence, not assumed exported vertex order.
+- Broken joint references and unweighted vertices trigger explicit failures.
+- A second run creates no duplicate generated assets.
+- Deliverables: fixture, scripts, exported asset, report, and concise skill instructions.
+
+**That proves the pipeline preserves a known rig—not that it can rig arbitrary meshes.**
+
+### 2. **Add preflight and safe execution**
+Inspect user assets; report transforms, hierarchy, skin coverage, and unsupported features. Add dry-run, copy-on-write, and actionable errors.
+
+### 3. **Add one constrained rigging recipe**
+One mesh class, such as segmented props or tails; explicit joint markers; deterministic weights. Reject inputs outside the recipe’s assumptions.
+
+### 4. **Add mapping profiles**
+Explicit joint correspondence, orientation checks, and saved profiles. Expand fixtures before adding another format adapter.
+
+### 5. **Add automation only where tests support it**
+Weight suggestions, broader rig recipes, then retargeting. Keep human approval for ambiguous anatomy and deformation quality.
+
+**Defer:** universal auto-rigging, arbitrary retargeting, a format zoo, and UI polish. They multiply uncertainty before the core has earned trust.
