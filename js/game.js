@@ -52,6 +52,7 @@
   let police = null;
   let cam = { x: 0, y: 0 };
   let helpVisible = true;
+  let PED_VARIANTS = [];
 
   // ---------- iso helpers ----------
   function isoX(i, j) { return (i - j) * HALF_W; }
@@ -280,19 +281,23 @@
       const fitW = (fw + fh) * 64 * 0.92 / img.width;
       const s = Math.min(base, fitW);
       const roofH = img ? img.height * s * 0.97 : 120;
-      // facade windows: iso-correct occupancy grid on the two visible faces.
-      // Geometry (screen px, from the south corner vertex) is derived at draw
-      // time so windows sit sheared on the SE/SW faces like the art's own faces.
-      const floors = Math.max(1, Math.min(6, Math.round((img.height * s * 0.6) / 44)));
-      const colsPerFace = Math.max(2, Math.min(4, Math.round((img.width * s) / 150)));
+      // facade windows: PER-ASSET slots detected from the art (each building
+      // gets its own window locations); flat face-grid is the fallback.
+      // Odd towers with mismatched art get no overlay windows.
       const windows = [];
-      for (const face of ['S', 'E']) {
-        for (let row = 0; row < floors; row++) {
-          for (let col = 0; col < colsPerFace; col++) {
-            windows.push({ face, row, col, floors,
-              occ: Math.random() < 0.42, eaten: false });
-          }
+      if (info.windows && info.windows.length && !/office_building_1|office_grandhotel/.test(info.file)) {
+        for (const sl of info.windows) {
+          const dx = (sl.nx - 0.5) * img.width * s, dy = -(1 - sl.ny) * img.height * s;
+          windows.push({ dx, dy, v: Math.abs(dy), shear: dx < 0 ? 0.5 : -0.5,
+            occ: Math.random() < 0.45, eaten: false });
         }
+      } else if (!small) {
+        const floors = Math.max(1, Math.min(6, Math.round((img.height * s * 0.6) / 44)));
+        const colsPerFace = Math.max(2, Math.min(4, Math.round((img.width * s) / 150)));
+        for (const face of ['S', 'E'])
+          for (let row = 0; row < floors; row++)
+            for (let col = 0; col < colsPerFace; col++)
+              windows.push({ face, row, col, floors, occ: Math.random() < 0.42, eaten: false });
       }
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
         fallT: 0, roofH, windows,
@@ -330,8 +335,10 @@
     let i, j, t = 0;
     do { i = Math.random() * GRID_W; j = Math.random() * GRID_H; }
     while (insideBuilding(i, j) && ++t < 30);
+    const useVariant = PED_VARIANTS.length && Math.random() < 0.65;
     peds.push({ i, j, dir: (Math.random() * 8) | 0, animT: 0, state: 'wander',
-      speed: rnd(0.5, 0.9), deadT: 0, vx: 0, vy: 0 });
+      speed: rnd(0.5, 0.9), deadT: 0, vx: 0, vy: 0,
+      vimg: useVariant ? PED_VARIANTS[(Math.random() * PED_VARIANTS.length) | 0] : null });
   }
 
   function setupPolice() {
@@ -1065,6 +1072,20 @@
 
   function drawPed(p) {
     const sx = isoX(p.i, p.j) - cam.x, sy = isoY(p.i, p.j) - cam.y;
+    if (p.vimg) { // population variant sprite: bob walk, flip west, lie dead
+      const img = AssetLib.images[p.vimg];
+      if (!img) return;
+      ctx.save();
+      ctx.translate(sx, sy);
+      if (p.state === 'dead') { ctx.rotate(1.5); ctx.globalAlpha = 0.9; }
+      const face = p.dir >= 1 && p.dir <= 3 ? -1 : 1; // west-ish flips
+      ctx.scale(face, 1);
+      const bob = p.state !== 'idle' ? Math.abs(Math.sin(p.animT * 3)) * 3 : 0;
+      const h = 62, s2 = h / img.height;
+      ctx.drawImage(img, -img.width * s2 / 2, -h - bob, img.width * s2, h);
+      ctx.restore();
+      return;
+    }
     let anim = 'Walk', f = 0;
     if (p.state === 'dead') {
       anim = 'Die';
@@ -1089,6 +1110,9 @@
     // base: the drawn south corner vertex of the footprint
     const sx = isoX(b.bx + b.fw, b.by + b.fh) - camx;
     const sy = isoY(b.bx + b.fw, b.by + b.fh) - camy;
+    if (w.dx !== undefined) { // per-asset art slot: stored offset from vertex
+      return { x: sx + w.dx, y: sy + w.dy, v: w.v, rowH: 20 };
+    }
     // face length = the actual footprint edge in screen px, so windows never
     // walk past the corner into the street
     const faceLen = (w.face === 'S' ? b.fw : b.fh) * 64 * 0.8;
@@ -1123,22 +1147,36 @@
     // facade windows + occupants, sheared onto the two iso faces (S/E)
     if (b.windows && !b.dead) {
       const ped = AssetLib.images['ch_Idle_0_0'];
+      const artSlots = b.windows.length && b.windows[0].dx !== undefined;
       for (const w of b.windows) {
-        const p = windowScreenPos(b, w, 64, cam.x, cam.y);
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        // shear so the window lies on the face plane (slope 0.5 per iso edge)
-        ctx.transform(1, w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
-        const sc = Math.min(1.15, Math.max(0.7, b.s / 0.62 * 0.62 + 0.3)); // shrink on small shops
-        ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.55)' : 'rgba(22,20,26,0.8)';
-        ctx.fillRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
-        ctx.strokeStyle = 'rgba(15,13,18,0.9)';
-        ctx.lineWidth = 1.4;
-        ctx.strokeRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
-        if (w.occ && !w.eaten && ped) {
-          ctx.drawImage(ped, -5 * sc, -19 * sc, ped.width * 0.32 * sc, ped.height * 0.32 * sc);
+        if (artSlots) {
+          // per-asset: the window sits exactly where the art has one
+          const wx = bx + w.dx, wy = by + w.dy;
+          ctx.save();
+          ctx.translate(wx, wy);
+          ctx.transform(1, w.shear, 0, 1, 0, 0);
+          ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.5)' : 'rgba(22,20,26,0.85)';
+          ctx.fillRect(-7, -13, 14, 15);
+          if (w.occ && !w.eaten && ped) {
+            ctx.drawImage(ped, -6, -20, ped.width * 0.4, ped.height * 0.4);
+          }
+          ctx.restore();
+        } else {
+          const p = windowScreenPos(b, w, 64, cam.x, cam.y);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.transform(1, w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
+          const sc = Math.min(1.15, Math.max(0.7, b.s / 0.62 * 0.62 + 0.3));
+          ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.55)' : 'rgba(22,20,26,0.8)';
+          ctx.fillRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
+          ctx.strokeStyle = 'rgba(15,13,18,0.9)';
+          ctx.lineWidth = 1.4;
+          ctx.strokeRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
+          if (w.occ && !w.eaten && ped) {
+            ctx.drawImage(ped, -5 * sc, -19 * sc, ped.width * 0.32 * sc, ped.height * 0.32 * sc);
+          }
+          ctx.restore();
         }
-        ctx.restore();
       }
     }
     // crackage overlay
@@ -1409,6 +1447,28 @@ const bw = img.width * b.s, bh = img.height * b.s;
   // bone rig (Skeletor export) — G toggles skeleton overlay over GROM
   fetch('assets/monsters/gator-rig.json').then((r) => r.text()).then((t) => {
     if (BoneRig.load(t)) console.log('[uproar] gator rig loaded:', BoneRig.boneNames().length, 'bones');
+  }).catch(() => {});
+  // population variants: cut cut-sprites + their palette recolors
+  fetch('assets/civilians/cut/manifest.json').then((r) => r.json()).then((m) => {
+    const list = {};
+    let key = 0;
+    const GOOD = ['construction', 'guard', 'jogger', 'punk_stud', 'beach_dad', 'summer', 'delivery_guy', 'nurse', 'big_bob', 'grandma', 'cool'];
+    for (const master in m) {
+      if (!GOOD.some(g => master.includes(g))) continue;
+      for (const f of m[master]) {
+      list['cutf_' + key] = 'assets/civilians/cut/' + f;
+      PED_VARIANTS.push('cutf_' + key);
+      key++;
+      // recolor variants (r0/r1) when present
+      for (const tag of ['_r0', '_r1']) {
+        const base = f.replace('.png', tag + '.png');
+        list['cutf_' + key] = 'assets/civilians/cut/' + base;
+        PED_VARIANTS.push('cutf_' + key);
+        key++;
+      }
+      }
+    }
+    AssetLib.load(list, () => {});
   }).catch(() => {});
 
   // ---------- boot ----------
