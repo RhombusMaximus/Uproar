@@ -285,7 +285,10 @@
       // gets its own window locations); flat face-grid is the fallback.
       // Odd towers with mismatched art get no overlay windows.
       const windows = [];
-      if (info.windows && info.windows.length && !/office_building_1|office_grandhotel/.test(info.file)) {
+      const excludeWindows = /office_building_1|office_grandhotel/.test(info.file);
+      if (excludeWindows) {
+        windows.push({ none: true }); // marker: odd towers get no overlay
+      } else if (info.windows && info.windows.length) {
         for (const sl of info.windows) {
           const dx = (sl.nx - 0.5) * img.width * s, dy = -(1 - sl.ny) * img.height * s;
           windows.push({ dx, dy, v: Math.abs(dy), shear: dx < 0 ? 0.5 : -0.5,
@@ -310,6 +313,7 @@
   }
   function buildingAt(i, j) {
     for (const b of buildings) {
+      if (b.dead) continue; // rubble is walkable
       if (i >= b.bx && i < b.bx + b.fw && j >= b.by && j < b.by + b.fh) return b;
     }
     return null;
@@ -1072,15 +1076,21 @@
 
   function drawPed(p) {
     const sx = isoX(p.i, p.j) - cam.x, sy = isoY(p.i, p.j) - cam.y;
-    if (p.vimg) { // population variant sprite: bob walk, flip west, lie dead
+    if (p.vimg) { // population variant sprite (validated: single figure, foot-anchored)
       const img = AssetLib.images[p.vimg];
       if (!img) return;
       ctx.save();
+      // shared ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 12, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
       ctx.translate(sx, sy);
-      if (p.state === 'dead') { ctx.rotate(1.5); ctx.globalAlpha = 0.9; }
+      if (p.state === 'dead') { ctx.rotate(1.5); ctx.globalAlpha = 0.85; }
       const face = p.dir >= 1 && p.dir <= 3 ? -1 : 1; // west-ish flips
       ctx.scale(face, 1);
-      const bob = p.state !== 'idle' ? Math.abs(Math.sin(p.animT * 3)) * 3 : 0;
+      const walking = p.state === 'walk' || p.state === 'flee';
+      const bob = walking ? Math.abs(Math.sin(p.animT * 3)) * 3 : 0;
       const h = 62, s2 = h / img.height;
       ctx.drawImage(img, -img.width * s2 / 2, -h - bob, img.width * s2, h);
       ctx.restore();
@@ -1136,8 +1146,9 @@
     ctx.save();
     if (b.dead) {
       ctx.globalAlpha = Math.max(0, 1 - b.fallT / 1.2);
-      ctx.translate(0, Math.min(1, b.fallT) * 90);
+      ctx.translate(bx, by);           // scale about the footprint's south corner
       ctx.scale(1 + b.fallT * 0.25, 1 - Math.min(1, b.fallT) * 0.75);
+      ctx.translate(0, Math.min(1, b.fallT) * 90 / (1 + b.fallT * 0.25));
     }
     // anchor: bottom-center of sprite at the footprint diamond's bottom vertex
     const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
@@ -1149,6 +1160,7 @@
       const ped = AssetLib.images['ch_Idle_0_0'];
       const artSlots = b.windows.length && b.windows[0].dx !== undefined;
       for (const w of b.windows) {
+        if (w.none) continue; // excluded-tower marker
         if (artSlots) {
           // per-asset: the window sits exactly where the art has one
           const wx = bx + w.dx, wy = by + w.dy;
@@ -1273,7 +1285,13 @@
     ctx.font = '14px monospace';
     ctx.fillStyle = '#cfd2d6';
     const pct = destructionPct();
-    ctx.fillText('CITY DESTROYED: ' + pct + '% (60% = WIN)', 18, 54);
+    ctx.fillText('CITY DESTROYED: ' + pct + '%   BLOCK ' + state.block + ' — ' + Math.max(0, Math.ceil(state.blockT)) + 's — QUOTA ' + (state.killedBlock || 0) + '/' + state.quota, 18, 54);
+    // police pressure bar
+    const pres = state.pressure || 0;
+    ctx.fillStyle = '#22262e';
+    ctx.fillRect(230, 50, 88, 6);
+    ctx.fillStyle = pres > 0.6 ? '#ff5f5f' : '#ffb703';
+    ctx.fillRect(230, 50, 88 * pres, 6);
     // health bar
     ctx.fillStyle = '#33383f';
     ctx.fillRect(18, 62, 300, 14);
