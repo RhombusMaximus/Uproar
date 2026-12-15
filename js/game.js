@@ -250,7 +250,7 @@
     }
     monster = {
       i: mi, j: mj, dir: 0, animT: 0, state: 'idle',
-      punchT: 0, kickT: 0, held: null, eatT: 0, moving: false,
+      punchT: 0, kickT: 0, attack: null, held: null, eatT: 0, moving: false,
       // climbing / rooftop state
       on: 'ground',            // ground | climb | roof | fall
       z: 0,                    // elevation above ground, screen px
@@ -472,8 +472,33 @@
     return null;
   }
 
+  function startAttack(kind) {
+    const m = monster;
+    if (m.attack || (kind === 'punch' ? m.punchT : m.kickT) > 0) return false;
+    const duration = kind === 'kick' ? 16 / 24 : 10 / 24;
+    m.attack = { kind, t: 0, contact: kind === 'kick' ? 4 / 24 : 2 / 24,
+      duration, hit: false };
+    if (kind === 'kick') m.kickT = duration; else m.punchT = duration;
+    m.state = kind;
+    return true;
+  }
+
+  function updateAttack(dt) {
+    const m = monster;
+    m.punchT = Math.max(0, m.punchT - dt);
+    m.kickT = Math.max(0, m.kickT - dt);
+    if (!m.attack) return;
+    m.attack.t += dt;
+    if (!m.attack.hit && m.attack.t >= m.attack.contact) {
+      m.attack.hit = true;
+      doAttack(m.attack.kind); // damage lands on the visible contact frame
+    }
+    if (m.attack.t >= m.attack.duration) m.attack = null;
+  }
+
   function updateMonster(dt) {
     const m = monster;
+    updateAttack(dt);
 
     if (m.on === 'climb') {
       // manual facade climbing: W/S climb, A/D shuffle, SPACE jumps off
@@ -586,10 +611,8 @@
         const fw = facingWorld();
         startFall(210, fw.i * 3.4, fw.j * 3.4); // small hop outward
       }
-      m.punchT = Math.max(0, m.punchT - dt);
-      m.kickT = Math.max(0, m.kickT - dt);
-      if ((keys.KeyZ || keys.KeyJ) && m.punchT <= 0) { doAttack('punch'); m.punchT = 0.38; }
-      if ((keys.KeyX || keys.KeyK) && m.kickT <= 0) { doAttack('kick'); m.kickT = 0.65; }
+      if (keys.KeyZ || keys.KeyJ) startAttack('punch');
+      else if (keys.KeyX || keys.KeyK) startAttack('kick');
       return;
     }
 
@@ -621,10 +644,8 @@
       if (m.stepT > 0.42) { m.stepT = 0; SFX.play('stomp'); }
     } else { m.animT += dt * 3; m.state = 'idle'; }
 
-    m.punchT = Math.max(0, m.punchT - dt);
-    m.kickT = Math.max(0, m.kickT - dt);
-    if ((keys.KeyZ || keys.KeyJ) && m.punchT <= 0) { doAttack('punch'); m.punchT = 0.38; }
-    if ((keys.KeyX || keys.KeyK) && m.kickT <= 0) { doAttack('kick'); m.kickT = 0.65; }
+    if (keys.KeyZ || keys.KeyJ) startAttack('punch');
+    else if (keys.KeyX || keys.KeyK) startAttack('kick');
 
     // interaction: grab / throw / eat
     if (keys.KeyE) { keys.KeyE = false; interact(); }
@@ -1056,36 +1077,50 @@
       : m.moving ? (Math.floor(m.animT / 0.16) % 2 === 0 ? 'walk1' : 'walk2')
       : 'idle';
     let gi = AssetLib.images['grom_' + poseFor] || AssetLib.images['grom'];
-    const clipName = (m.state === 'climb') ? 'idle' : (m.punchT > 0.15) ? 'punch' : (m.kickT > 0.35) ? 'kick' : m.moving ? 'walk' : 'idle';
+    const clipName = m.attack ? m.attack.kind : (m.state === 'climb') ? 'idle' : m.moving ? 'walk' : 'idle';
     const gromAnim = GMROM_CLIPS[clipName];
     const partsReady = GROM_PARTS.every(p => {
       const img = AssetLib.images['grom_part_' + p.name];
-      return img && img.width === 320;
+      return img && img.width === 320 && img.height === 320;
     });
-    if (gi && gromAnim && partsReady) {
-      // Astra-PASS v14 rigid part-cut: each visible limb rotates about its own
-      // joint; the painted backing seals the proximal socket through the sweep.
+    if (m.state !== 'climb' && gromAnim && partsReady) {
+      // Local attack clocks always begin at anticipation; damage is emitted by
+      // updateAttack on the matching extension/contact frame.
       const GH = 205, gs = GH / 320;
-      const gf = Math.floor((state.time * 24) % gromAnim.animations[clipName].end);
-      ctx.translate(-160 * gs, -GH + bob * 0.4);
+      const end = gromAnim.animations[clipName].end;
+      const gf = m.attack ? Math.min(end - 1, Math.floor(m.attack.t * 24))
+        : Math.floor((state.time * 24) % end);
+      const boneFor = p => p.bone;
+      const entryFor = p => {
+        const track = gromAnim.animations[clipName].bones[boneFor(p)] || [];
+        return track[Math.round(gf / 2)] || track[0] || { rot: 0, x: 0, y: 0 };
+      };
+      // Anchor the painted soles, not the transparent bottom of the 320px
+      // canvas. The lowest rotated sole is planted on the ground each frame.
+      let soleY = 0;
+      for (const p of GROM_PARTS) {
+        if (p.name !== 'leg_front' && p.name !== 'leg_back') continue;
+        const e = entryFor(p), sole = p.name === 'leg_front' ? [154, 272] : [225, 277];
+        const dx = sole[0] - p.pivot[0], dy = sole[1] - p.pivot[1];
+        soleY = Math.max(soleY, p.pivot[1] + dx * Math.sin(e.rot) + dy * Math.cos(e.rot) + e.y);
+      }
+      const groundedBob = m.moving ? 0 : bob * 0.4;
+      ctx.translate(-160 * gs, -soleY * gs + groundedBob);
       for (const p of GROM_PARTS) {
         const img = AssetLib.images['grom_part_' + p.name];
         ctx.save();
         if (p.bone) {
-          const track = gromAnim.animations[clipName].bones[p.bone] || [];
-          const entry = track[Math.round(gf / 2)] || track[0];
-          if (entry) {
-            ctx.translate(p.pivot[0] * gs + entry.x * gs, p.pivot[1] * gs + entry.y * gs);
-            ctx.rotate(entry.rot);
-            ctx.translate(-p.pivot[0] * gs, -p.pivot[1] * gs);
-          }
+          const entry = entryFor(p);
+          ctx.translate(p.pivot[0] * gs + entry.x * gs, p.pivot[1] * gs + entry.y * gs);
+          ctx.rotate(entry.rot);
+          ctx.translate(-p.pivot[0] * gs, -p.pivot[1] * gs);
         }
         ctx.drawImage(img, 0, 0, 320 * gs, 320 * gs);
         ctx.restore();
       }
     } else if (gi) {
       const GH = 205, gs = GH / gi.height;
-      ctx.drawImage(gi, -gi.width * gs / 2, -GH + bob * 0.4, gi.width * gs, GH);
+      ctx.drawImage(gi, -gi.width * gs / 2, -gi.height * (277 / 320) * gs + bob * 0.4, gi.width * gs, GH);
     }
     // pose frame already conveys punch/kick/climb (no rect overlays needed)
     ctx.restore();
@@ -1536,7 +1571,8 @@ const bw = img.width * b.s, bh = img.height * b.s;
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles, __ctx: ctx,
     get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }),
     debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding,
-      gromRig: () => ({ clips: Object.keys(GMROM_CLIPS), parts: GROM_PARTS.map(p => ({
+      gromRig: () => ({ clips: Object.keys(GMROM_CLIPS), attack: monster && monster.attack,
+        parts: GROM_PARTS.map(p => ({
         name: p.name, loaded: !!(AssetLib.images['grom_part_' + p.name] || {}).width })) }) }, keys, mode: () => state.mode };
 
   // bone rig (Skeletor export) — G toggles skeleton overlay over GROM
@@ -1579,9 +1615,12 @@ const bw = img.width * b.s, bh = img.height * b.s;
   for (const clip of ['idle', 'walk', 'punch', 'kick']) {
     const url = 'tools/rigforge/character/grom/build/' +
       (clip === 'idle' ? 'rig.json' : clip + '_clip.json');
-    fetch(url).then(r => r.text()).then(t => {
+    fetch(url).then(r => {
+      if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
+      return r.text();
+    }).then(t => {
       GMROM_CLIPS[clip] = JSON.parse(t);
-    }).catch(() => {});
+    }).catch(e => console.error('[uproar] GROM clip failed; whole-sprite fallback:', clip, e));
   }
   overlayText.dataset.help = overlayText.textContent;
   document.getElementById('hint').textContent = 'UPROAR MVP';

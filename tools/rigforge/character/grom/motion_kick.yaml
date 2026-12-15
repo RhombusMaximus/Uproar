@@ -3,10 +3,12 @@ fps: 24
 end: 16
 loop: false
 channels:
-  Leg R2:
+  Leg L1:
     harmonics:
-      - {amp: -0.6, k: 1, phase: 0.0}
-      - {amp: 0.35, k: 2, phase: 0.4}
+      - {amp: 0.95, k: 1, phase: 0.0}
+  Arm L:
+    harmonics:
+      - {amp: 0.45, k: 1, phase: 0.0}
   Jaw:
     harmonics:
       - {amp: 0.1, k: 3, phase: 0.0}
