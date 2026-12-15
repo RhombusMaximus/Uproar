@@ -1,0 +1,12 @@
+clip: kick
+fps: 24
+end: 16
+loop: false
+channels:
+  Leg R2:
+    harmonics:
+      - {amp: -0.6, k: 1, phase: 0.0}
+      - {amp: 0.35, k: 2, phase: 0.4}
+  Jaw:
+    harmonics:
+      - {amp: 0.1, k: 3, phase: 0.0}

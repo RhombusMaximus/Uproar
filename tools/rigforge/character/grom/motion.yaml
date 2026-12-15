@@ -1,0 +1,20 @@
+clip: idle
+fps: 24
+end: 60
+loop: true
+channels:
+  Neck:
+    harmonics:
+      - {amp: 0.04, k: 1, phase: 0.0}
+  Tail 1:
+    harmonics:
+      - {amp: 0.12, k: 1, phase: 1.2}
+  Tail 2:
+    harmonics:
+      - {amp: 0.1, k: 1, phase: 2.0}
+  Tail 3:
+    harmonics:
+      - {amp: 0.08, k: 1, phase: 2.8}
+  Jaw:
+    harmonics:
+      - {amp: 0.03, k: 2, phase: 0.5}

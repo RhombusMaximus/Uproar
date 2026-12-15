@@ -9,6 +9,7 @@
   const overlayText = document.getElementById('overlayText');
   const goText = document.getElementById('goText');
   let rigVisible = false;
+  const GMROM_CLIPS = {};
 
   // ---------- constants (asset-derived, see tools/prep_assets.py) ----------
   const TILE_W = 128, TILE_H = 64;          // half-scale 2:1 iso diamond (true tile pitch)
@@ -1048,6 +1049,18 @@
     let gi = AssetLib.images['grom_' + poseFor] || AssetLib.images['grom'];
     if (gi) {
       const GH = 205, gs = GH / gi.height;
+      // bone-clip driver: GROM sways with the forge-generated channels
+      const clipName = (m.state === 'climb') ? 'idle' : (m.punchT > 0.15) ? 'punch' : (m.kickT > 0.35) ? 'kick' : m.moving ? 'walk' : 'idle';
+      const gromAnim = GMROM_CLIPS[clipName];
+      if (gromAnim) {
+        const gf = Math.floor((state.time * 24) % gromAnim.animations[clipName].end);
+        const neckTrack = gromAnim.animations[clipName]['bones']['Neck'] || [];
+        const nEntry = neckTrack[Math.round(gf / 2)] || neckTrack[0];
+        if (nEntry) {
+          ctx.rotate(nEntry.rot * 0.3);           // subtle whole-sprite sway from Neck delta
+          ctx.translate(nEntry.x * 0.05, nEntry.y * 0.03);    // tiny positional drift
+        }
+      }
       ctx.drawImage(gi, -gi.width * gs / 2, -GH + bob * 0.4, gi.width * gs, GH);
     }
     // pose frame already conveys punch/kick/climb (no rect overlays needed)
@@ -1511,6 +1524,7 @@ const bw = img.width * b.s, bh = img.height * b.s;
     try { walkClipRaw = JSON.parse(t).animations.walk; rigLoadedCiv = true; console.log('[uproar] walk clip loaded'); } catch (e) {}
   }).catch(() => {});
   AssetLib.load({ summer_front: 'assets/civilians/summer_front.png' }, () => {});
+
   // population variants: cut cut-sprites + their palette recolors
   fetch('assets/civilians/cut/manifest.json').then((r) => r.json()).then((m) => {
     const list = {};

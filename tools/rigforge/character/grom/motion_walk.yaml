@@ -1,0 +1,17 @@
+clip: walk
+fps: 24
+end: 48
+loop: true
+channels:
+  Leg L1:
+    harmonics:
+      - {amp: 0.35, k: 1, phase: 0.0}
+  Leg R1:
+    harmonics:
+      - {amp: 0.35, k: 1, phase: 3.14}
+  Tail 1:
+    harmonics:
+      - {amp: 0.2, k: 1, phase: 1.5}
+  Neck:
+    harmonics:
+      - {amp: 0.05, k: 2, phase: 0.0}

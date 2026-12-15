@@ -1,0 +1,71 @@
+name: grom
+profile: kaiju-13
+y_down: true
+angle_units: radians
+bones:
+  - name: Root
+    parent: null
+    base: [0, 0]
+    rest: 0.0
+    length: 100
+  - name: Tail 1
+    parent: null
+    base: [100, 0]
+    rest: 0.0
+    length: 27.7
+  - name: Tail 2
+    parent: null
+    base: [112, 25]
+    rest: 0.0
+    length: 30.8
+  - name: Tail 3
+    parent: null
+    base: [119, 55]
+    rest: 0.0
+    length: 17.7
+  - name: Neck
+    parent: null
+    base: [0, 0]
+    rest: 2.82
+    length: 89.5
+  - name: Skull
+    parent: null
+    base: [-85, 28]
+    rest: 0.0
+    length: 37.9
+  - name: Jaw
+    parent: null
+    base: [-122, 20]
+    rest: 0.0
+    length: 18
+  - name: Leg L1
+    parent: null
+    base: [-25, -30]
+    rest: 0.0
+    length: 51
+  - name: Leg L2
+    parent: null
+    base: [-35, -80]
+    rest: 0.0
+    length: 38.3
+  - name: Leg R1
+    parent: null
+    base: [60, -30]
+    rest: 0.0
+    length: 52.2
+  - name: Leg R2
+    parent: null
+    base: [75, -80]
+    rest: 0.0
+    length: 38.6
+  - name: Arm L
+    parent: null
+    base: [-30, 10]
+    rest: 0.0
+    length: 51
+  - name: Arm R
+    parent: null
+    base: [60, 5]
+    rest: 0.0
+    length: 35.9
+length_note: "bone length for rig bones only; rotation deltas applied via channel harmonics"
