@@ -1104,12 +1104,13 @@
       ctx.ellipse(0, 0, 12, 4.5, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.translate(sx, sy);
+      const h = 48;
       if (p.state === 'dead') { ctx.rotate(1.5); ctx.translate(-h * 0.35, 0); ctx.globalAlpha = 0.85; }
       const face = p.dir >= 1 && p.dir <= 3 ? -1 : 1; // west-ish flips
       ctx.scale(face, 1);
       const walking = p.state === 'walk' || p.state === 'flee';
       const bob = walking ? Math.abs(Math.sin(p.animT * 3)) * 3 : 0;
-      const h = 48, s2 = h / img.height;
+      const s2 = h / img.height;
       ctx.drawImage(img, -img.width * s2 / 2, -h - bob, img.width * s2, h);
       ctx.restore();
       return;
