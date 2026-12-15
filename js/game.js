@@ -10,6 +10,15 @@
   const goText = document.getElementById('goText');
   let rigVisible = false;
   const GMROM_CLIPS = {};
+  const GROM_PARTS = [
+    { name: 'backing', bone: null, pivot: null },
+    { name: 'leg_back', bone: 'Leg R1', pivot: [238, 230] },
+    { name: 'arm_back', bone: 'Arm R', pivot: [235, 165] },
+    { name: 'torso', bone: 'Root', pivot: [175, 170] },
+    { name: 'leg_front', bone: 'Leg L1', pivot: [160, 238] },
+    { name: 'arm_front', bone: 'Arm L', pivot: [130, 165] },
+    { name: 'head_jaw', bone: 'Neck', pivot: [160, 120] },
+  ];
 
   // ---------- constants (asset-derived, see tools/prep_assets.py) ----------
   const TILE_W = 128, TILE_H = 64;          // half-scale 2:1 iso diamond (true tile pitch)
@@ -1047,20 +1056,35 @@
       : m.moving ? (Math.floor(m.animT / 0.16) % 2 === 0 ? 'walk1' : 'walk2')
       : 'idle';
     let gi = AssetLib.images['grom_' + poseFor] || AssetLib.images['grom'];
-    if (gi) {
-      const GH = 205, gs = GH / gi.height;
-      // bone-clip driver: GROM sways with the forge-generated channels
-      const clipName = (m.state === 'climb') ? 'idle' : (m.punchT > 0.15) ? 'punch' : (m.kickT > 0.35) ? 'kick' : m.moving ? 'walk' : 'idle';
-      const gromAnim = GMROM_CLIPS[clipName];
-      if (gromAnim) {
-        const gf = Math.floor((state.time * 24) % gromAnim.animations[clipName].end);
-        const neckTrack = gromAnim.animations[clipName]['bones']['Neck'] || [];
-        const nEntry = neckTrack[Math.round(gf / 2)] || neckTrack[0];
-        if (nEntry) {
-          ctx.rotate(nEntry.rot * 0.3);           // subtle whole-sprite sway from Neck delta
-          ctx.translate(nEntry.x * 0.05, nEntry.y * 0.03);    // tiny positional drift
+    const clipName = (m.state === 'climb') ? 'idle' : (m.punchT > 0.15) ? 'punch' : (m.kickT > 0.35) ? 'kick' : m.moving ? 'walk' : 'idle';
+    const gromAnim = GMROM_CLIPS[clipName];
+    const partsReady = GROM_PARTS.every(p => {
+      const img = AssetLib.images['grom_part_' + p.name];
+      return img && img.width === 320;
+    });
+    if (gi && gromAnim && partsReady) {
+      // Astra-PASS v14 rigid part-cut: each visible limb rotates about its own
+      // joint; the painted backing seals the proximal socket through the sweep.
+      const GH = 205, gs = GH / 320;
+      const gf = Math.floor((state.time * 24) % gromAnim.animations[clipName].end);
+      ctx.translate(-160 * gs, -GH + bob * 0.4);
+      for (const p of GROM_PARTS) {
+        const img = AssetLib.images['grom_part_' + p.name];
+        ctx.save();
+        if (p.bone) {
+          const track = gromAnim.animations[clipName].bones[p.bone] || [];
+          const entry = track[Math.round(gf / 2)] || track[0];
+          if (entry) {
+            ctx.translate(p.pivot[0] * gs + entry.x * gs, p.pivot[1] * gs + entry.y * gs);
+            ctx.rotate(entry.rot);
+            ctx.translate(-p.pivot[0] * gs, -p.pivot[1] * gs);
+          }
         }
+        ctx.drawImage(img, 0, 0, 320 * gs, 320 * gs);
+        ctx.restore();
       }
+    } else if (gi) {
+      const GH = 205, gs = GH / gi.height;
       ctx.drawImage(gi, -gi.width * gs / 2, -GH + bob * 0.4, gi.width * gs, GH);
     }
     // pose frame already conveys punch/kick/climb (no rect overlays needed)
@@ -1511,7 +1535,9 @@ const bw = img.width * b.s, bh = img.height * b.s;
 
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles, __ctx: ctx,
     get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }),
-    debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding }, keys, mode: () => state.mode };
+    debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding,
+      gromRig: () => ({ clips: Object.keys(GMROM_CLIPS), parts: GROM_PARTS.map(p => ({
+        name: p.name, loaded: !!(AssetLib.images['grom_part_' + p.name] || {}).width })) }) }, keys, mode: () => state.mode };
 
   // bone rig (Skeletor export) — G toggles skeleton overlay over GROM
   fetch('assets/monsters/gator-rig.json').then((r) => r.text()).then((t) => {
@@ -1550,6 +1576,13 @@ const bw = img.width * b.s, bh = img.height * b.s;
   }).catch(() => {});
 
   // ---------- boot ----------
+  for (const clip of ['idle', 'walk', 'punch', 'kick']) {
+    const url = 'tools/rigforge/character/grom/build/' +
+      (clip === 'idle' ? 'rig.json' : clip + '_clip.json');
+    fetch(url).then(r => r.text()).then(t => {
+      GMROM_CLIPS[clip] = JSON.parse(t);
+    }).catch(() => {});
+  }
   overlayText.dataset.help = overlayText.textContent;
   document.getElementById('hint').textContent = 'UPROAR MVP';
   AssetLib.load(AssetLib.buildImageList(), () => {

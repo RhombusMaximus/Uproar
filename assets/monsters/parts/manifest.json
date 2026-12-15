@@ -1,0 +1,78 @@
+{
+  "version": 14,
+  "width": 320,
+  "height": 320,
+  "draw_order": [
+    "backing",
+    "leg_back",
+    "arm_back",
+    "torso",
+    "leg_front",
+    "arm_front",
+    "head_jaw"
+  ],
+  "layers": [
+    {
+      "name": "backing",
+      "file": "assets/monsters/parts/backing.png",
+      "bone": null,
+      "pivot": null
+    },
+    {
+      "name": "leg_back",
+      "file": "assets/monsters/parts/leg_back.png",
+      "bone": "Leg R1",
+      "pivot": [
+        238,
+        230
+      ]
+    },
+    {
+      "name": "arm_back",
+      "file": "assets/monsters/parts/arm_back.png",
+      "bone": "Arm R",
+      "pivot": [
+        235,
+        165
+      ]
+    },
+    {
+      "name": "torso",
+      "file": "assets/monsters/parts/torso.png",
+      "bone": "Root",
+      "pivot": [
+        175,
+        170
+      ]
+    },
+    {
+      "name": "leg_front",
+      "file": "assets/monsters/parts/leg_front.png",
+      "bone": "Leg L1",
+      "pivot": [
+        160,
+        238
+      ]
+    },
+    {
+      "name": "arm_front",
+      "file": "assets/monsters/parts/arm_front.png",
+      "bone": "Arm L",
+      "pivot": [
+        130,
+        165
+      ]
+    },
+    {
+      "name": "head_jaw",
+      "file": "assets/monsters/parts/head_jaw.png",
+      "bone": "Neck",
+      "pivot": [
+        160,
+        120
+      ]
+    }
+  ],
+  "neutral_source": "grom_cleaned_v2.png",
+  "astra_verdict": "PASS (docs/grom-part-cut.md)"
+}

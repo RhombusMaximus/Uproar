@@ -19,6 +19,9 @@ window.AssetLib = (function () {
     const m = window.ASSET_MANIFEST;
     const list = { grom: 'assets/monsters/gator.png' };
     ['idle', 'walk1', 'walk2', 'punch', 'kick', 'climb'].forEach((t) => { list['grom_' + t] = 'assets/monsters/anim_' + t + '.png'; });
+    ['backing', 'leg_back', 'arm_back', 'torso', 'leg_front', 'arm_front', 'head_jaw'].forEach((t) => {
+      list['grom_part_' + t] = 'assets/monsters/parts/' + t + '.png';
+    });
     for (const k in m.roads) list['tile_' + k] = m.roads[k].file;
     m.buildings.forEach((b, i) => { list['bld_' + i] = b.file; });
     m.props.forEach((p, i) => { list['prop_' + p.name] = p.file; });

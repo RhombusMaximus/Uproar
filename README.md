@@ -40,7 +40,7 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 
 ## Known simplifications (next iteration backlog)
 
-- Monster is a procedurally drawn placeholder (no monster asset exists); no attack animations per limb direction.
+- Monster uses the Astra-approved articulated GROM part-cut with idle/walk/punch/kick bone clips; whole-sprite frames remain as a fallback.
 - Pedestrian sprites are top-down-ish portrait frames rotated to 8 dirs; direction row mapping is approximate (verified visually).
 - Cars are drawn as un-rotated top-down sprites; heading uses two frames from the 16-row sheet.
 - Police siren damage is the only threat; no projectiles, no military escalation.

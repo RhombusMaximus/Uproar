@@ -1,0 +1,122 @@
+{
+  "history": [
+    {
+      "iteration": 0,
+      "worst_proximal": 421,
+      "added": 727
+    },
+    {
+      "iteration": 1,
+      "worst_proximal": 60,
+      "added": 113
+    },
+    {
+      "iteration": 2,
+      "worst_proximal": 18,
+      "added": 48
+    },
+    {
+      "iteration": 3,
+      "worst_proximal": 28,
+      "added": 51
+    },
+    {
+      "iteration": 4,
+      "worst_proximal": 2,
+      "added": 6
+    },
+    {
+      "iteration": 5,
+      "worst_proximal": 1,
+      "added": 1
+    }
+  ],
+  "sweeps": {
+    "0": {
+      "proximal_holes": 0,
+      "all_enclosed_holes": 50
+    },
+    "0.25": {
+      "proximal_holes": 0,
+      "all_enclosed_holes": 68
+    },
+    "-0.25": {
+      "proximal_holes": 0,
+      "all_enclosed_holes": 84
+    },
+    "0.5": {
+      "proximal_holes": 0,
+      "all_enclosed_holes": 77
+    },
+    "-0.5": {
+      "proximal_holes": 0,
+      "all_enclosed_holes": 113
+    },
+    "1": {
+      "proximal_holes": 0,
+      "all_enclosed_holes": 111
+    },
+    "-1": {
+      "proximal_holes": 0,
+      "all_enclosed_holes": 93
+    }
+  },
+  "intermediate": [
+    {
+      "arm": -0.875,
+      "head": -0.5,
+      "leg": -0.3,
+      "proximal_holes": 0,
+      "all_enclosed_holes": 107
+    },
+    {
+      "arm": -0.75,
+      "head": 0.4,
+      "leg": -0.2,
+      "proximal_holes": 0,
+      "all_enclosed_holes": 108
+    },
+    {
+      "arm": -0.625,
+      "head": -0.3,
+      "leg": 0.15,
+      "proximal_holes": 0,
+      "all_enclosed_holes": 76
+    },
+    {
+      "arm": -0.325,
+      "head": 0.35,
+      "leg": -0.1,
+      "proximal_holes": 0,
+      "all_enclosed_holes": 69
+    },
+    {
+      "arm": 0.125,
+      "head": -0.4,
+      "leg": 0.2,
+      "proximal_holes": 0,
+      "all_enclosed_holes": 83
+    },
+    {
+      "arm": 0.325,
+      "head": 0.3,
+      "leg": -0.15,
+      "proximal_holes": 0,
+      "all_enclosed_holes": 99
+    },
+    {
+      "arm": 0.625,
+      "head": -0.3,
+      "leg": 0.15,
+      "proximal_holes": 0,
+      "all_enclosed_holes": 90
+    },
+    {
+      "arm": 0.875,
+      "head": 0.45,
+      "leg": 0.25,
+      "proximal_holes": 0,
+      "all_enclosed_holes": 107
+    }
+  ]
+}
