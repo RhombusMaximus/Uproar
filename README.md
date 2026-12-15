@@ -12,7 +12,9 @@ python3 -m http.server 8899
 # open http://localhost:8899/
 ```
 
-Opening `index.html` directly from disk also works (no fetches; assets load via `<img src>`).
+Opening `index.html` directly from disk also works. File mode uses static sprite fallbacks; serve over HTTP/HTTPS for the articulated GROM clips and full civilian-variant set.
+
+Play the hosted build at **https://rhombusmaximus.github.io/Uproar/**.
 
 ## Controls
 
@@ -20,8 +22,8 @@ Opening `index.html` directly from disk also works (no fetches; assets load via 
 - **Z / J** — punch · **X / K** — kick (stronger)
 - **SPACE (hold)** — move into a building to climb it; on roof: jump off. On the roof, punch (Z) damages the building below.
 - **E** — grab nearest car → throw it as a projectile · or **eat** a nearby pedestrian
-- **H** — help/pause · **R** — restart
-- Win: destroy **60%** of the buildings. Police hurt GROM when close; punching the cruiser destroys it (+1000).
+- **H** — help/pause · **M** — mute/unmute · **R** — restart
+- Each 90-second block has a building quota and rising police pressure. Win the city by destroying **60%** of its buildings. Police hurt GROM when close; punching the cruiser destroys it (+1000).
 
 ## Scoring
 
@@ -43,6 +45,6 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - Monster uses the Astra-approved articulated GROM part-cut with idle/walk/punch/kick bone clips; whole-sprite frames remain as a fallback.
 - Pedestrian sprites are top-down-ish portrait frames rotated to 8 dirs; direction row mapping is approximate (verified visually).
 - Cars are drawn as un-rotated top-down sprites; heading uses two frames from the 16-row sheet.
-- Police siren damage is the only threat; no projectiles, no military escalation.
-- No sound. Camera doesn't clamp at map edges. One fixed city layout seed pattern.
+- Police siren damage is the only threat; no projectiles or military escalation.
+- Procedural WebAudio sound and music are included; the camera clamps at map edges. The city currently uses one biome/layout generator.
 - Win/lose overlays pause updates; R restarts from the same gen pattern (random).

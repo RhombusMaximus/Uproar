@@ -33,6 +33,20 @@
     [0, 1], [-0.707, 0.707], [-1, 0], [-0.707, -0.707], [0, -1], [0.707, -0.707], [1, 0], [0.707, 0.707]
   ];
 
+  // file:// vs http(s): fetch() is blocked by Chrome's CORS on file:// (the page
+  // origin is null), and the requests still surface as console errors. Skipping
+  // them entirely keeps the file:// build clean — the rig/clip code has whole-
+  // sprite fallbacks (anim_*.png, gator.png) and AssetLib loads images via <img>
+  // tags which work fine on file://.
+  const IS_FILE = location.protocol === 'file:';
+  function safeFetch(url, onText, onError) {
+    if (IS_FILE) return;
+    return fetch(url).then(r => {
+      if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
+      return r.text();
+    }).then(onText).catch(onError || (() => {}));
+  }
+
   const M = window.ASSET_MANIFEST;
 
   // ---------- state ----------
@@ -383,7 +397,7 @@
   canvas.addEventListener('mousedown', () => { if (state.mode === 'title') startGame(); else if (state.mode === 'won' || state.mode === 'over') startGame(); });
 
   function toggleHelp() {
-    if (state.mode === 'paused') { state.mode = 'play'; SFX.music(true); overlay.classList.add('hidden'); return; }
+    if (state.mode === 'paused') { state.mode = 'play'; SFX.music(true); overlayText.textContent = overlayText.dataset.help; overlay.classList.add('hidden'); return; }
     if (state.mode === 'play') {
       SFX.music(false);
       state.mode = 'paused';
@@ -394,6 +408,10 @@
   }
   function startGame() {
     overlay.classList.add('hidden');
+    // restore the controls help text — gameOver/checkWin/blockCleared overwrite
+    // overlayText.textContent and dataset.help, so a subsequent PAUSED overlay
+    // would otherwise prepend 'PAUSED' to a stale WIN/DEATH message.
+    overlayText.textContent = overlayText.dataset.help;
     SFX.ensure(); SFX.play('start'); SFX.music(true);
     state.mode = 'play';
     state.score = 0;
@@ -520,6 +538,9 @@
       }
       // jumping off
       if (keys.Space) { keys.Space = false; startFall(120, 0, 0); return; }
+      // punch/kick the facade right where the monster hangs (doAttack climb branch)
+      if (keys.KeyZ || keys.KeyJ) startAttack('punch');
+      else if (keys.KeyX || keys.KeyK) startAttack('kick');
       // eat people through the windows as we pass them
       if (m.b.windows && m.eatT <= 0) {
         for (const w of m.b.windows) {
@@ -908,6 +929,9 @@
     // world dir from screen dir
     const w = worldStep(d[0], d[1], speed, dt);
     ni += w.wi; nj += w.wj;
+    // clamp to grid bounds so the police never wanders off the map
+    ni = Math.max(0.2, Math.min(GRID_W - 0.2, ni));
+    nj = Math.max(0.2, Math.min(GRID_H - 0.2, nj));
     const onRoad = isRoad(Math.floor(ni), Math.floor(nj));
     if (onRoad) { p.i = ni; p.j = nj; }
     else {
@@ -1423,11 +1447,13 @@
     if (state.mode === 'play' || state.mode === 'over' || state.mode === 'won') {
       state.time += dt;
       // arcade block contract: 90s per block, quota, rising police pressure
-      state.blockT -= dt;
-      state.pressure = Math.max(0, Math.min(1, 1 - state.blockT / (state.blockDur || 90)));
-      if (state.blockT <= 0) blockCleared(true);
-      else if (state.killedBlock >= state.quota) blockCleared(false);
+      // (gated on 'play' so the timer doesn't keep running after a win/loss —
+      // otherwise blockCleared would fire on top of the WIN/OVER overlay)
       if (state.mode === 'play') {
+        state.blockT -= dt;
+        state.pressure = Math.max(0, Math.min(1, 1 - state.blockT / (state.blockDur || 90)));
+        if (state.blockT <= 0) blockCleared(true);
+        else if (state.killedBlock >= state.quota) blockCleared(false);
         updateMonster(dt);
         updatePeds(dt);
         if (!riggedPed && rigLoadedCiv) riggedPed = { i: 9.0, j: 5.0, dir: 0, animT: 0, state: 'walk', speed: 0.4 };
@@ -1445,7 +1471,7 @@
         checkWin();
       }
       updateParticles(dt);
-      // camera follow
+      // camera follow (still works in over/won so the player can see where they died)
       const tx = isoX(monster.i, monster.j) - canvas.width / 2;
       const ty = isoY(monster.i, monster.j) - monster.z * 0.75 - canvas.height / 2;
       cam.x += (tx - cam.x) * Math.min(1, dt * 6);
@@ -1576,20 +1602,21 @@ const bw = img.width * b.s, bh = img.height * b.s;
         name: p.name, loaded: !!(AssetLib.images['grom_part_' + p.name] || {}).width })) }) }, keys, mode: () => state.mode };
 
   // bone rig (Skeletor export) — G toggles skeleton overlay over GROM
-  fetch('assets/monsters/gator-rig.json').then((r) => r.text()).then((t) => {
+  safeFetch('assets/monsters/gator-rig.json', (t) => {
     if (BoneRig.load(t)) console.log('[uproar] gator rig loaded:', BoneRig.boneNames().length, 'bones');
-  }).catch(() => {});
+  });
   // rigged civilian: walk-clip-driven pedestrian (forge pipeline)
-  fetch("assets/civilians/civ-rig.json").then((r) => r.text()).then((t) => {
+  safeFetch('assets/civilians/civ-rig.json', (t) => {
     if (BoneRig.load(t)) { rigLoadedCiv = true; console.log('[uproar] civ rig loaded:', BoneRig.boneNames().length, 'bones'); }
-  }).catch(() => {});
-  fetch('tools/rigforge/character/summer_civ/build/rig.json').then((r) => r.text()).then((t) => {
+  });
+  safeFetch('tools/rigforge/character/summer_civ/build/rig.json', (t) => {
     try { walkClipRaw = JSON.parse(t).animations.walk; rigLoadedCiv = true; console.log('[uproar] walk clip loaded'); } catch (e) {}
-  }).catch(() => {});
+  });
   AssetLib.load({ summer_front: 'assets/civilians/summer_front.png' }, () => {});
 
   // population variants: cut cut-sprites + their palette recolors
-  fetch('assets/civilians/cut/manifest.json').then((r) => r.json()).then((m) => {
+  safeFetch('assets/civilians/cut/manifest.json', (t) => {
+    const m = JSON.parse(t);
     const list = {};
     let key = 0;
     const GOOD = ['construction', 'guard', 'jogger', 'punk_stud', 'beach_dad', 'summer', 'delivery_guy', 'nurse', 'big_bob', 'grandma', 'cool'];
@@ -1609,18 +1636,14 @@ const bw = img.width * b.s, bh = img.height * b.s;
       }
     }
     AssetLib.load(list, () => {});
-  }).catch(() => {});
+  });
 
   // ---------- boot ----------
   for (const clip of ['idle', 'walk', 'punch', 'kick']) {
     const url = 'tools/rigforge/character/grom/build/' +
       (clip === 'idle' ? 'rig.json' : clip + '_clip.json');
-    fetch(url).then(r => {
-      if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
-      return r.text();
-    }).then(t => {
-      GMROM_CLIPS[clip] = JSON.parse(t);
-    }).catch(e => console.error('[uproar] GROM clip failed; whole-sprite fallback:', clip, e));
+    safeFetch(url, (t) => { GMROM_CLIPS[clip] = JSON.parse(t); },
+      e => console.error('[uproar] GROM clip failed; whole-sprite fallback:', clip, e));
   }
   overlayText.dataset.help = overlayText.textContent;
   document.getElementById('hint').textContent = 'UPROAR MVP';
