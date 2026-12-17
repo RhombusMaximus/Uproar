@@ -34,6 +34,7 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - `index.html` — page, overlay/HUD styles
 - `js/assets.js` — image loader (reads generated manifest)
 - `js/iso.js` — shared isometric projection, inverse projection, movement, and facing math
+- `js/civanim.js` — cut-civilian shadows and two-frame walking animation
 - `js/game.js` — renderer, entity sim, particles, HUD, title/won/over screens
 - `js/assets-manifest.js` — generated asset index (frame counts, sizes)
 - `assets/` — generated sprite slices (buildings, tiles, char frames, cars, props)
@@ -41,6 +42,7 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - `tools/prep_assets.py` — asset slicer (rerun if you tweak slicing)
 - `tools/verify_frames.py` — prints measured frame grids of source sheets
 - `tools/test_iso.js` — dependency-free isometric math regression checks (`node tools/test_iso.js`)
+- `tools/test_geometry.js` — building-placement and civilian-animation invariants (`node tools/test_geometry.js`)
 
 ## Known simplifications (next iteration backlog)
 

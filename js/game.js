@@ -276,6 +276,29 @@
   }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
+  // Test if the sprite's bottom edge visually extends onto any road tile.
+  // The sprite is anchored at iso(bx+fw, by+fh) with bottom-CENTER, so its
+  // base extends ±spriteW/2 in screen-x from the anchor. At the SE vertex
+  // the diamond is just a point, so the sprite is wider than the diamond
+  // there — it can spill onto adjacent road strips even when the footprint
+  // is clean. Sample the base band and reject if any sampled tile is road.
+  function spriteOverlapsRoad(bx, by, fw, fh, spriteW) {
+    const ax = isoX(bx + fw, by + fh);
+    const ay = isoY(bx + fw, by + fh);
+    const halfW = spriteW / 2;
+    const step = 4;
+    for (let x = ax - halfW; x <= ax + halfW; x += step) {
+      for (let y = ay - 4; y <= ay + 4; y += 2) {
+        const t = screenToIso(x, y);
+        const ti = Math.floor(t.i), tj = Math.floor(t.j);
+        if (ti >= 0 && ti < GRID_W && tj >= 0 && tj < GRID_H && isRoad(ti, tj)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   function placeBuilding(bx, by, fw, fh, avoid, small) {
     // footprints must stay inside the grid and never touch a road strip
     for (let i = bx; i < bx + fw; i++) for (let j = by; j < by + fh; j++) {
@@ -287,7 +310,7 @@
     const idx = (Math.random() * list.length) | 0;
     for (let t = 0; t < 6; t++) {
       const cand = (idx + t) % list.length;
-      const ok = true;
+      let ok = true;
       if (avoid) for (const o of avoid) if (o && rectOverlap(bx, by, fw, fh, o)) ok = false;
       if (!ok) continue;
       const info = list[cand];
@@ -300,6 +323,10 @@
       const fitW = (fw + fh) * 64 * 0.92 / img.width;
       const s = Math.min(base, fitW);
       const roofH = img ? img.height * s * 0.97 : 120;
+      // placement guard: reject if the sprite's bottom edge would visually
+      // overlap a road tile (the footprint is already road-free; this catches
+      // the case where the sprite is wider than the diamond at the SE anchor).
+      if (spriteOverlapsRoad(bx, by, fw, fh, img.width * s)) continue;
       // facade windows: PER-ASSET slots detected from the art (each building
       // gets its own window locations); flat face-grid is the fallback.
       // Odd towers with mismatched art get no overlay windows.
@@ -323,12 +350,24 @@
       }
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
         fallT: 0, roofH, windows,
-        cx: isoX(bx + fw / 2, by + fh / 2), cy: isoY(bx + fw / 2, by + fh / 2) };
+        // canonical anchor: the bottom/front vertex (SE corner) — same point the
+        // draw/rubble/occlusion systems already use. Keeping cx/cy here means
+        // hit math, particle spawn, rubble ellipse, and culling all line up
+        // with where the building's base is actually drawn (not the center).
+        cx: isoX(bx + fw, by + fh), cy: isoY(bx + fw, by + fh),
+        // sprite width in screen px (used by culling and the placement guard).
+        spriteW: img.width * s, spriteH: img.height * s };
     }
     return null;
   }
   function rectOverlap(ax, ay, aw, ah, o) {
     return ax < o.bx + o.fw && ax + aw > o.bx && ay < o.by + o.fh && ay + ah > o.by;
+  }
+  // Logical footprint center for combat and debris. The visual cx/cy anchor is
+  // the bottom/front vertex; using that corner for radial hit tests would make
+  // south/west facade attacks miss despite the monster touching the building.
+  function buildingCenter(b) {
+    return { x: isoX(b.bx + b.fw / 2, b.by + b.fh / 2), y: isoY(b.bx + b.fw / 2, b.by + b.fh / 2) };
   }
   function buildingAt(i, j) {
     for (const b of buildings) {
@@ -694,8 +733,9 @@
     if (m.on === 'roof') {
       const b = m.b;
       if (b && !b.dead) {
-        damageBuilding(b, Math.round(dmg * 1.3), b.cx + rnd(-30, 30), b.cy + rnd(-20, 20));
-        puff(b.cx + rnd(-40, 40), b.cy - b.roofH * 0.4, 12, '#c9a17b');
+        const center = buildingCenter(b);
+        damageBuilding(b, Math.round(dmg * 1.3), center.x + rnd(-30, 30), center.y + rnd(-20, 20));
+        puff(center.x + rnd(-40, 40), center.y - b.roofH * 0.4, 12, '#c9a17b');
         addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 50, kind === 'kick' ? 'KICK DOWN!' : 'SMASH DOWN!', '#ff5f5f');
       } else {
         addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 40, 'whiff', '#9aa0a6');
@@ -741,7 +781,8 @@
     let bestB = null, bd = 1e9;
     for (const b of buildings) {
       if (b.dead) continue;
-      const dx = b.cx - isoX(hx, hy), dy = b.cy + 30 - isoY(hx, hy);
+      const center = buildingCenter(b);
+      const dx = center.x - isoX(hx, hy), dy = center.y + 30 - isoY(hx, hy);
       const d = Math.hypot(dx / (TILE_W / 2), dy / (TILE_H / 2));
       const tol = kind === 'kick' ? 1.9 : 1.55;
       if (d < tol && d < bd) { bd = d; bestB = b; }
@@ -800,10 +841,11 @@
     state.killedBlock = (state.killedBlock || 0) + 1;
     state.shake = 12;
     SFX.play('collapse'); SFX.play('roar');
+    const center = buildingCenter(b);
     for (let n = 0; n < 40; n++) {
-      debris(b.cx + rnd(-60, 60), b.cy + rnd(-40, 40), ['#8a8f98', '#6e7278', '#c9a17b', '#4d4037'][(Math.random() * 4) | 0]);
+      debris(center.x + rnd(-60, 60), center.y + rnd(-40, 40), ['#8a8f98', '#6e7278', '#c9a17b', '#4d4037'][(Math.random() * 4) | 0]);
     }
-    addFloater(b.cx, b.cy - 80, '+500 CRUNCH!', '#ffd166');
+    addFloater(center.x, center.y - 80, '+500 CRUNCH!', '#ffd166');
     // kill everything under the rubble
     for (const p of peds) {
       if (p.state !== 'dead' && p.i > b.bx - 0.3 && p.i < b.bx + b.fw + 0.3 && p.j > b.by - 0.3 && p.j < b.by + b.fh + 0.3) squishPed(p, true);
@@ -1172,22 +1214,9 @@
     if (p.vimg) { // population variant sprite (validated: single figure, foot-anchored)
       const img = AssetLib.images[p.vimg];
       if (!img) return;
-      ctx.save();
-      // shared ground shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.3)';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 12, 4.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.translate(sx, sy);
-      const h = 48;
-      if (p.state === 'dead') { ctx.rotate(1.5); ctx.translate(-h * 0.35, 0); ctx.globalAlpha = 0.85; }
-      const face = p.dir >= 1 && p.dir <= 3 ? -1 : 1; // west-ish flips
-      ctx.scale(face, 1);
-      const walking = p.state === 'walk' || p.state === 'flee';
-      const bob = walking ? Math.abs(Math.sin(p.animT * 3)) * 3 : 0;
-      const s2 = h / img.height;
-      ctx.drawImage(img, -img.width * s2 / 2, -h - bob, img.width * s2, h);
-      ctx.restore();
+      // variant draw path lives in js/civanim.js so the shadow-ellipse fix
+      // and the 2-frame leg cycle have one focused home.
+      window.UproarCivAnim.drawVariantPed(ctx, p, img, cam, window.UproarIso);
       return;
     }
     let anim = 'Walk', f = 0;
@@ -1309,16 +1338,18 @@
     }
     // rubble pile after collapse
     if (b.dead && b.fallT > 0.9) {
+      const center = buildingCenter(b);
+      const rx = center.x - cam.x, ry = center.y - cam.y;
       ctx.save();
       ctx.globalAlpha = Math.min(1, (b.fallT - 0.9) * 3);
       ctx.fillStyle = '#5b5f66';
       ctx.beginPath();
-      ctx.ellipse(sx, sy + 10, b.fw * TILE_W * 0.42, b.fh * TILE_H * 0.4, 0, 0, Math.PI * 2);
+      ctx.ellipse(rx, ry + 10, b.fw * TILE_W * 0.42, b.fh * TILE_H * 0.4, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#7d828a';
       for (let k = 0; k < 7; k++) {
-        const px = sx + rndSeed(k * 3 + b.bx * 5, -b.fw * TILE_W * 0.3, b.fw * TILE_W * 0.3);
-        const py = sy + 4 + rndSeed(k * 9 + b.by * 3, -b.fh * TILE_H * 0.25, b.fh * TILE_H * 0.2);
+        const px = rx + rndSeed(k * 3 + b.bx * 5, -b.fw * TILE_W * 0.3, b.fw * TILE_W * 0.3);
+        const py = ry + 4 + rndSeed(k * 9 + b.by * 3, -b.fh * TILE_H * 0.25, b.fh * TILE_H * 0.2);
         ctx.fillRect(px, py, 10 + (k % 3) * 5, 6 + (k % 4) * 4);
       }
       ctx.restore();
