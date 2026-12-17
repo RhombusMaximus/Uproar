@@ -82,6 +82,7 @@
   let police = null;
   let cam = { x: 0, y: 0 };
   let helpVisible = true;
+  let assetsReady = false;
   let PED_VARIANTS = [];
   let rigLoadedCiv = false, walkClipRaw = null, riggedPed = null;
 
@@ -371,6 +372,7 @@
 
   // ---------- input ----------
   window.addEventListener('keydown', (e) => {
+    if (!assetsReady) return;
     keys[e.code] = true;
     if (e.code === 'Enter' && state.mode === 'title') startGame();
     if (e.code === 'KeyR') startGame();
@@ -385,7 +387,7 @@
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
-  canvas.addEventListener('mousedown', () => { if (state.mode === 'title') startGame(); else if (state.mode === 'won' || state.mode === 'over') startGame(); });
+  canvas.addEventListener('mousedown', () => { if (!assetsReady) return; if (state.mode === 'title') startGame(); else if (state.mode === 'won' || state.mode === 'over') startGame(); });
 
   function toggleHelp() {
     if (state.mode === 'paused') { state.mode = 'play'; SFX.music(true); overlayText.textContent = overlayText.dataset.help; overlay.classList.add('hidden'); return; }
@@ -1641,6 +1643,14 @@ const bw = img.width * b.s, bh = img.height * b.s;
     console.log('[uproar] assets loaded:', Object.keys(AssetLib.images).length, 'failed:', Object.values(AssetLib.images).filter((i) => !i.width).length);
     genWorld(); // pre-generate so the title screen shows the city behind the overlay
     overlay.style.background = 'rgba(10,8,20,0.55)';
+    document.getElementById('loadProgress').value = 100;
+    document.getElementById('loadStatus').textContent = '100% · city ready';
+    document.getElementById('loading').classList.add('hidden');
+    assetsReady = true;
     requestAnimationFrame(frame);
+  }, (loaded, total) => {
+    const pct = Math.round(loaded / total * 100);
+    document.getElementById('loadProgress').value = pct;
+    document.getElementById('loadStatus').textContent = pct + '% · ' + loaded + ' / ' + total + ' assets';
   });
 })();
