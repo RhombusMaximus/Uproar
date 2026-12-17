@@ -21,17 +21,23 @@
   ];
 
   // ---------- constants (asset-derived, see tools/prep_assets.py) ----------
-  const TILE_W = 128, TILE_H = 64;          // half-scale 2:1 iso diamond (true tile pitch)
-  const HALF_W = TILE_W / 2, HALF_H = TILE_H / 2;
+  // TILE_W / TILE_H / HALF_W / HALF_H / DIRS / isoX / isoY / screenToIso /
+  // worldStep / dirFromVec / screenDirToWorld live in js/iso.js (loaded
+  // before this script). We destructure them once at the top so the rest
+  // of game.js reads as it always did.
+  const iso = window.UproarIso;
+  const TILE_W = iso.TILE_W, TILE_H = iso.TILE_H;
+  const HALF_W = iso.HALF_W, HALF_H = iso.HALF_H;
+  const DIRS = iso.DIRS;
+  const isoX = iso.isoX, isoY = iso.isoY;
+  const screenToIso = iso.screenToIso, worldStep = iso.worldStep;
+  const dirFromVec = iso.dirFromVec;
   const GRID_W = 20, GRID_H = 14;
   const PED_SCALE = 1.2;                    // humans are small next to a kaiju
   const CAR_SCALE = 0.45;                   // car frames are 100..128 px
   const BLD_SCALE = 0.7;                    // 1.4x the old 0.5 — buildings dwarf GROM
   const SMALL_BLD_SCALE = 0.62;             // low-rise corner shops (256-cell art)
   const CLIMB_TIME = 0.8;                   // seconds to climb a facade
-  const DIRS = [ // screen-space facing vectors, index = sprite row (S,SW,W,NW,N,NE,E,SE)
-    [0, 1], [-0.707, 0.707], [-1, 0], [-0.707, -0.707], [0, -1], [0.707, -0.707], [1, 0], [0.707, 0.707]
-  ];
 
   // file:// vs http(s): fetch() is blocked by Chrome's CORS on file:// (the page
   // origin is null), and the requests still surface as console errors. Skipping
@@ -79,24 +85,9 @@
   let PED_VARIANTS = [];
   let rigLoadedCiv = false, walkClipRaw = null, riggedPed = null;
 
-  // ---------- iso helpers ----------
-  function isoX(i, j) { return (i - j) * HALF_W; }
-  function isoY(i, j) { return (i + j) * HALF_H; }
-  function screenToIso(sx, sy) {
-    return { i: (sx / 64 + sy / 39) / 2, j: (sy / 39 - sx / 64) / 2 };
-  }
-  // convert a screen-space direction into world (tile) delta rates
-  function worldStep(sx, sy, spd, dt) {
-    return { wi: (sx / 64 + sy / 39) / 2 * spd * dt, wj: (sy / 39 - sx / 64) / 2 * spd * dt };
-  }
-  function dirFromVec(vx, vy) {
-    let best = 0, bd = -Infinity;
-    for (let d = 0; d < 8; d++) {
-      const dot = DIRS[d][0] * vx + DIRS[d][1] * vy;
-      if (dot > bd) { bd = dot; best = d; }
-    }
-    return best;
-  }
+  // ---------- iso helpers (isoX/isoY/screenToIso/worldStep/dirFromVec from js/iso.js) ----------
+  // (Constants/functions are destructured from window.UproarIso at the top of this IIFE.)
+
 
   // ---------- world generation ----------
   const CIVILIAN_CARS = ['PixelWheels_Ferrari_Red', 'PixelWheels_Ferrari_Yellow', 'PixelWheels_Ferrari_Green',
@@ -686,9 +677,8 @@
   }
 
   function facingWorld() {
-    const m = monster;
-    const d = DIRS[m.dir];
-    return { i: (d[0] / 64 + d[1] / 39) / 2, j: (d[1] / 39 - d[0] / 64) / 2 };
+    const d = DIRS[monster.dir];
+    return iso.screenDirToWorld(d[0], d[1]);
   }
 
   function doAttack(kind) {
