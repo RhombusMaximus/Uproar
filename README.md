@@ -47,6 +47,7 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - `tools/test_window_mutations.js` — deliberate facade-flip, drift, duplicate and removal defects (`node tools/test_window_mutations.js`)
 - `tools/test_doors.js` — all 55 door mappings, approach projection and open/close motion (`node tools/test_doors.js`)
 - `tools/test_roofs.js` — all 37 measured roof-front landmarks and kaiju roof-entry clamping (`node tools/test_roofs.js`)
+- `tools/test_sfx.js` — recorded music loop, pause/resume and mute intent (`node tools/test_sfx.js`)
 - `tools/window_slots.json` — hand-reviewed source-pixel window rectangles; see `docs/window-slots.md`
 
 ## Known simplifications (next iteration backlog)
@@ -55,5 +56,5 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - Pedestrian sprites are top-down-ish portrait frames rotated to 8 dirs; direction row mapping is approximate (verified visually).
 - Cars are drawn as un-rotated top-down sprites; heading uses two frames from the 16-row sheet.
 - Police siren damage is the only threat; no projectiles or military escalation.
-- Procedural WebAudio sound and music are included; the camera clamps at map edges. The city currently uses one biome/layout generator.
+- Procedural WebAudio effects and a PixelLab-generated chiptune loop are included, with a procedural music fallback; the camera clamps at map edges. The city currently uses one biome/layout generator.
 - Win/lose overlays pause updates; R restarts from the same gen pattern (random).

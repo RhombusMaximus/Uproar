@@ -1,6 +1,7 @@
-// UPROAR sfx — procedural WebAudio, no assets. Created on first user gesture.
+// UPROAR sfx — WebAudio effects plus a recorded music loop with procedural fallback.
 window.SFX = (function () {
   let ctx = null, master = null, musicOn = false, musicTimer = null, musicStep = 0;
+  let recordedTrack = null, recordedFailed = false, musicWanted = false;
   const muted = { v: false };
 
   function ensure() {
@@ -75,20 +76,45 @@ window.SFX = (function () {
     if (s === 6 && musicStep % 16 >= 8) tone(220, 'sawtooth', 0.01, 0.2, 0.06); // stab
     musicStep++;
   }
-  function music(on) {
-    const c = ensure(); if (!c) return;
-    if (on && !musicOn) {
-      musicOn = true; musicStep = 0;
-      musicTimer = setInterval(musicStepTick, 250); // 120 BPM, 8th notes
-    } else if (!on && musicOn) {
-      musicOn = false; clearInterval(musicTimer);
+  function startProceduralMusic() {
+    musicOn = true; musicStep = 0;
+    musicTimer = setInterval(musicStepTick, 250); // 120 BPM fallback groove
+  }
+  function stopMusicPlayback() {
+    musicOn = false; clearInterval(musicTimer);
+    if (recordedTrack) recordedTrack.pause();
+  }
+  function startMusicPlayback() {
+    if (musicOn) return;
+    if (!recordedFailed && typeof Audio !== 'undefined') {
+      try {
+        if (!recordedTrack) {
+          recordedTrack = new Audio('assets/audio/grom-city-smash-loop.ogg');
+          recordedTrack.loop = true; recordedTrack.volume = 0.24;
+        }
+        recordedTrack.play().then(() => { musicOn = musicWanted && !muted.v; }).catch(() => {
+          recordedFailed = true;
+          if (musicWanted && !muted.v) startProceduralMusic();
+        });
+        return;
+      } catch (e) { recordedFailed = true; }
     }
+    startProceduralMusic();
+  }
+  function music(on) {
+    musicWanted = on;
+    const c = ensure(); if (!c) return;
+    if (on && !muted.v) startMusicPlayback(); else stopMusicPlayback();
   }
   function toggle() {
     muted.v = !muted.v;
-    if (muted.v) music(false);
+    if (muted.v) stopMusicPlayback();
+    else if (musicWanted) startMusicPlayback();
     return !muted.v;
   }
 
-  return { ensure, play, music, toggle, isMuted: () => muted.v };
+  return { ensure, play, music, toggle, isMuted: () => muted.v,
+    musicStatus: () => ({ wanted: musicWanted, playing: musicOn,
+      recorded: !!recordedTrack && !recordedFailed,
+      paused: recordedTrack ? recordedTrack.paused : !musicOn }) };
 })();
