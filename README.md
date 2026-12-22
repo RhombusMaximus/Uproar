@@ -49,6 +49,7 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - `tools/test_roofs.js` — all 37 measured roof-front landmarks and kaiju roof-entry clamping (`node tools/test_roofs.js`)
 - `tools/test_sfx.js` — recorded music loop, pause/resume and mute intent (`node tools/test_sfx.js`)
 - `tools/test_city_density.js` — seeded tall-building weighting and downtown distribution (`node tools/test_city_density.js`)
+- `tools/test_floaters.js` — combat/reward coalescing, stacking, capping and layout purity (`node tools/test_floaters.js`)
 - `tools/window_slots.json` — hand-reviewed source-pixel window rectangles; see `docs/window-slots.md`
 
 ## Known simplifications (next iteration backlog)

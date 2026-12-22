@@ -1092,7 +1092,7 @@
     }
   }
   function addFloater(x, y, txt, color) {
-    floaters.push({ x, y, txt, color, life: 1.4 });
+    window.UproarFloaters.add(floaters, { x, y, txt, color, life: 1.4 });
   }
   function updateParticles(dt) {
     for (const p of particles) {
@@ -1116,7 +1116,7 @@
   function drawMonster() {
     const m = monster;
     const sx = isoX(m.i, m.j) - cam.x, sy = isoY(m.i, m.j) - cam.y;
-    const bounce = m.moving ? Math.abs(Math.sin(m.animT)) * 5 : Math.sin(m.animT * 0.5) * 2;
+    const bounce = m.moving ? Math.abs(Math.sin(m.animT)) * 5 : 0;
     const flip = m.dir >= 2 && m.dir <= 3 ? 1 : -1; // gator sprite faces LEFT natively
     ctx.save();
     ctx.translate(sx, sy);
@@ -1190,8 +1190,9 @@
         const dx = sole[0] - p.pivot[0], dy = sole[1] - p.pivot[1];
         soleY = Math.max(soleY, p.pivot[1] + dx * Math.sin(e.rot) + dy * Math.cos(e.rot) + e.y);
       }
-      const groundedBob = m.moving ? 0 : bob * 0.4;
-      ctx.translate(-160 * gs, -soleY * gs + groundedBob);
+      // The painted-sole anchor owns vertical placement; idle breathing moves
+      // bones inside the clip, never the gameplay root.
+      ctx.translate(-160 * gs, -soleY * gs);
       for (const p of GROM_PARTS) {
         const img = AssetLib.images['grom_part_' + p.name];
         ctx.save();
@@ -1448,12 +1449,14 @@
     ctx.globalAlpha = 1;
     ctx.font = 'bold 16px monospace';
     ctx.textAlign = 'center';
-    for (const f of floaters) {
+    const placedFloaters = window.UproarFloaters.layout(floaters, cam, label => ctx.measureText(label).width);
+    for (const p of placedFloaters) {
+      const f = p.f;
       ctx.globalAlpha = Math.min(1, f.life);
       ctx.fillStyle = '#000';
-      ctx.fillText(f.txt, f.x - cam.x + 2, f.y - cam.y + 2);
+      ctx.fillText(p.txt, p.x + 2, p.y + 2);
       ctx.fillStyle = f.color;
-      ctx.fillText(f.txt, f.x - cam.x, f.y - cam.y);
+      ctx.fillText(p.txt, p.x, p.y);
     }
     ctx.globalAlpha = 1;
     ctx.textAlign = 'left';
@@ -1486,7 +1489,7 @@
     ctx.fillStyle = '#cfd2d6';
     ctx.fillText('GROM health', 326, 74);
     // controls
-    if (helpVisible) {
+    if (helpVisible && state.time < 12) {
       ctx.fillStyle = 'rgba(10,10,18,0.6)';
       ctx.fillRect(canvas.width - 340, canvas.height - 136, 332, 128);
       ctx.fillStyle = '#9fe8a0';
@@ -1496,6 +1499,12 @@
       ctx.fillText('SPACE on roof = jump off · Z = punch DOWN', canvas.width - 328, canvas.height - 78);
       ctx.fillText('E grab car / eat pedestrian / throw', canvas.width - 328, canvas.height - 60);
       ctx.fillText('H toggle help · R restart', canvas.width - 328, canvas.height - 42);
+    } else {
+      ctx.fillStyle = 'rgba(10,10,18,0.65)';
+      ctx.fillRect(canvas.width - 104, canvas.height - 30, 96, 22);
+      ctx.fillStyle = '#9fe8a0';
+      ctx.font = '12px monospace';
+      ctx.fillText('H — HELP', canvas.width - 94, canvas.height - 15);
     }
     // "GOAL" progress on collapsed near-completion
     if (pct >= 45 && pct < 60) {
@@ -1568,7 +1577,6 @@
         state.blockT -= dt;
         state.pressure = Math.max(0, Math.min(1, 1 - state.blockT / (state.blockDur || 90)));
         if (state.blockT <= 0) blockCleared(true);
-        else if (state.killedBlock >= state.quota) blockCleared(false);
         updateMonster(dt);
         updateWindows(dt);
         updatePeds(dt);
@@ -1585,6 +1593,8 @@
         updatePolice(dt);
         for (const b of buildings) if (b.dead && b.fallT < 1.2) b.fallT += dt * 1.4;
         checkWin();
+        // City victory takes precedence when one collapse satisfies both goals.
+        if (state.mode === 'play' && state.killedBlock >= state.quota) blockCleared(false);
       }
       updateParticles(dt);
       // camera follow (still works in over/won so the player can see where they died)
@@ -1711,7 +1721,7 @@ const bw = img.width * b.s, bh = img.height * b.s;
 
 
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles, __ctx: ctx,
-    get: () => ({ buildings, cars, peds, monster, police, particles, tiles, cam }),
+    get: () => ({ buildings, cars, peds, monster, police, particles, floaters, tiles, cam }),
     debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding,
       gromRig: () => ({ clips: Object.keys(GMROM_CLIPS), attack: monster && monster.attack,
         parts: GROM_PARTS.map(p => ({
