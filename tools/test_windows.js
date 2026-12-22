@@ -52,4 +52,9 @@ const rowH=Math.max(26,(b.roofH*.55)/grid.floors);
 const expected={x:iso.isoX(4,5)-along,y:iso.isoY(4,5)-Math.abs(along)*.5-rowH*(grid.row+.75)};
 const gp=api.screenPos(b,grid,0,0,iso);
 if(gp.x!==expected.x||gp.y!==expected.y)throw new Error('Grid screen position mismatch');
+// User-reported alignment regressions: Sunset Tides' center spine and the
+// brown brick families' uniform leftward correction.
+if(slots.pinkhotel_master[4].shear!==.5||slots.pinkhotel_master[11].shear!==.5)throw new Error('Sunset Tides center windows have flipped shear');
+const correctionSentinels=[['brownlight_master_1',0,105],['brownlight_master_2',0,74],['brownold_master_1',0,21],['brownold_master_2',4,21],['brownold_master_3',11,161]];
+for(const [stem,index,x] of correctionSentinels)if(slots[stem][index].x!==x)throw new Error('Brown brick x correction missing '+stem);
 console.log(`PASS ${checked} per-asset windows; ${occupiable} occupiable; centers, sheared bounds, occupancy rolls and occupant fit`);

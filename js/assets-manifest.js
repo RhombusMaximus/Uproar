@@ -333,7 +333,7 @@ window.ASSET_MANIFEST = {
    "h": 191,
    "windows": [
     {
-     "x": 111,
+     "x": 105,
      "y": 127,
      "w": 34,
      "h": 37,
@@ -348,7 +348,7 @@ window.ASSET_MANIFEST = {
    "h": 266,
    "windows": [
     {
-     "x": 80,
+     "x": 74,
      "y": 122,
      "w": 33,
      "h": 52,
@@ -356,7 +356,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 120,
+     "x": 114,
      "y": 96,
      "w": 33,
      "h": 56,
@@ -364,7 +364,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 111,
+     "x": 105,
      "y": 202,
      "w": 34,
      "h": 37,
@@ -379,7 +379,7 @@ window.ASSET_MANIFEST = {
    "h": 340,
    "windows": [
     {
-     "x": 80,
+     "x": 74,
      "y": 122,
      "w": 33,
      "h": 52,
@@ -387,7 +387,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 120,
+     "x": 114,
      "y": 96,
      "w": 33,
      "h": 56,
@@ -395,7 +395,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 80,
+     "x": 74,
      "y": 197,
      "w": 33,
      "h": 52,
@@ -403,7 +403,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 120,
+     "x": 114,
      "y": 171,
      "w": 33,
      "h": 56,
@@ -411,7 +411,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 111,
+     "x": 105,
      "y": 277,
      "w": 34,
      "h": 37,
@@ -426,7 +426,7 @@ window.ASSET_MANIFEST = {
    "h": 273,
    "windows": [
     {
-     "x": 27,
+     "x": 21,
      "y": 94,
      "w": 27,
      "h": 54,
@@ -434,7 +434,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 67,
+     "x": 61,
      "y": 115,
      "w": 27,
      "h": 54,
@@ -442,7 +442,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 127,
+     "x": 121,
      "y": 109,
      "w": 28,
      "h": 58,
@@ -450,7 +450,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 167,
+     "x": 161,
      "y": 93,
      "w": 28,
      "h": 58,
@@ -465,7 +465,7 @@ window.ASSET_MANIFEST = {
    "h": 353,
    "windows": [
     {
-     "x": 27,
+     "x": 21,
      "y": 94,
      "w": 27,
      "h": 54,
@@ -473,7 +473,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 67,
+     "x": 61,
      "y": 115,
      "w": 27,
      "h": 54,
@@ -481,7 +481,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 127,
+     "x": 121,
      "y": 109,
      "w": 28,
      "h": 58,
@@ -489,7 +489,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 167,
+     "x": 161,
      "y": 93,
      "w": 28,
      "h": 58,
@@ -497,7 +497,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 27,
+     "x": 21,
      "y": 174,
      "w": 27,
      "h": 54,
@@ -505,7 +505,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 67,
+     "x": 61,
      "y": 195,
      "w": 27,
      "h": 54,
@@ -513,7 +513,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 127,
+     "x": 121,
      "y": 189,
      "w": 28,
      "h": 58,
@@ -521,7 +521,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 167,
+     "x": 161,
      "y": 173,
      "w": 28,
      "h": 58,
@@ -536,7 +536,7 @@ window.ASSET_MANIFEST = {
    "h": 434,
    "windows": [
     {
-     "x": 27,
+     "x": 21,
      "y": 94,
      "w": 27,
      "h": 54,
@@ -544,7 +544,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 67,
+     "x": 61,
      "y": 115,
      "w": 27,
      "h": 54,
@@ -552,7 +552,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 127,
+     "x": 121,
      "y": 109,
      "w": 28,
      "h": 58,
@@ -560,7 +560,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 167,
+     "x": 161,
      "y": 93,
      "w": 28,
      "h": 58,
@@ -568,7 +568,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 27,
+     "x": 21,
      "y": 174,
      "w": 27,
      "h": 54,
@@ -576,7 +576,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 67,
+     "x": 61,
      "y": 195,
      "w": 27,
      "h": 54,
@@ -584,7 +584,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 127,
+     "x": 121,
      "y": 189,
      "w": 28,
      "h": 58,
@@ -592,7 +592,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 167,
+     "x": 161,
      "y": 173,
      "w": 28,
      "h": 58,
@@ -600,7 +600,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 27,
+     "x": 21,
      "y": 254,
      "w": 27,
      "h": 54,
@@ -608,7 +608,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 67,
+     "x": 61,
      "y": 275,
      "w": 27,
      "h": 54,
@@ -616,7 +616,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 127,
+     "x": 121,
      "y": 269,
      "w": 28,
      "h": 58,
@@ -624,7 +624,7 @@ window.ASSET_MANIFEST = {
      "occupiable": true
     },
     {
-     "x": 167,
+     "x": 161,
      "y": 253,
      "w": 28,
      "h": 58,
@@ -984,7 +984,7 @@ window.ASSET_MANIFEST = {
      "y": 185,
      "w": 12,
      "h": 29,
-     "shear": -0.5,
+     "shear": 0.5,
      "occupiable": false
     },
     {
@@ -1040,7 +1040,7 @@ window.ASSET_MANIFEST = {
      "y": 232,
      "w": 12,
      "h": 29,
-     "shear": -0.5,
+     "shear": 0.5,
      "occupiable": false
     },
     {
