@@ -330,18 +330,20 @@
       // overlap a road tile (the footprint is already road-free; this catches
       // the case where the sprite is wider than the diamond at the SE anchor).
       if (spriteOverlapsRoad(bx, by, fw, fh, img.width * s)) continue;
-      // facade windows: PER-ASSET slots detected from the art (each building
-      // gets its own window locations); flat face-grid is the fallback.
-      // Odd towers with mismatched art get no overlay windows.
+      // Per-asset source-pixel slots match the actual window rectangles. Small
+      // panes remain damage/fire targets but never spawn an occupant.
       const windows = [];
-      const excludeWindows = /office_building_1|office_grandhotel/.test(info.file);
-      if (excludeWindows) {
-        windows.push({ none: true }); // marker: odd towers get no overlay
-      } else if (info.windows && info.windows.length) {
+      if (info.windows && info.windows.length) {
         for (const sl of info.windows) {
-          const dx = (sl.nx - 0.5) * img.width * s, dy = -(1 - sl.ny) * img.height * s;
-          windows.push({ dx, dy, v: Math.abs(dy), shear: dx < 0 ? 0.5 : -0.5,
-            occ: Math.random() < 0.45, eaten: false });
+          const custom = sl.x !== undefined;
+          const sw = custom ? sl.w * s : 14;
+          const sh = custom ? Math.max(2, sl.h - Math.abs(sl.shear) * sl.w) * s : 15;
+          const dx = custom ? (sl.x + sl.w / 2 - img.width / 2) * s : (sl.nx - 0.5) * img.width * s;
+          const dy = custom ? (sl.y + sl.h / 2 - img.height) * s : -(1 - sl.ny) * img.height * s;
+          const occupiable = custom ? !!sl.occupiable && sh >= 8 : true;
+          windows.push({ dx, dy, v: Math.abs(dy), w: sw, h: sh,
+            shear: custom ? sl.shear : dx < 0 ? 0.5 : -0.5,
+            occupiable, occ: occupiable && Math.random() < 0.45, eaten: false });
         }
       } else if (!small) {
         const floors = Math.max(1, Math.min(6, Math.round((img.height * s * 0.6) / 44)));
@@ -1258,7 +1260,7 @@
     const sx = isoX(b.bx + b.fw, b.by + b.fh) - camx;
     const sy = isoY(b.bx + b.fw, b.by + b.fh) - camy;
     if (w.dx !== undefined) { // per-asset art slot: stored offset from vertex
-      return { x: sx + w.dx, y: sy + w.dy, v: w.v, rowH: 20 };
+      return { x: sx + w.dx, y: sy + w.dy, v: w.v, rowH: w.h || 20 };
     }
     // face length = the actual footprint edge in screen px, so windows never
     // walk past the corner into the street
@@ -1292,46 +1294,38 @@
     }
     ctx.drawImage(img, bx - img.width * s / 2, by - img.height * s, img.width * s, img.height * s);
     ctx.restore();
-    // facade windows + occupants, sheared onto the two iso faces (S/E)
+    // Facade placeholders use the asset's own rectangle dimensions. Large
+    // windows can hold people; small panes only light up with damage/fire.
     if (b.windows && !b.dead) {
       const artSlots = b.windows.length && b.windows[0].dx !== undefined;
-      for (const w of b.windows) {
-        if (w.none) continue; // excluded-tower marker
+      for (const [wi, w] of b.windows.entries()) {
+        if (w.none) continue;
         const pixIndex = WINDOW_PEDS.length ?
-          Math.abs((b.imgIndex * 13 + (w.row || 0) * 7 + (w.col || 0) * 3 + (w.face === 'E' ? 1 : 0)) % WINDOW_PEDS.length) : -1;
+          Math.abs((b.imgIndex * 13 + wi * 7 + (w.face === 'E' ? 1 : 0)) % WINDOW_PEDS.length) : -1;
         const pixPed = pixIndex >= 0 ? AssetLib.images[WINDOW_PEDS[pixIndex]] : null;
-        const pixReady = pixPed && pixPed.width > 0;
-        const ped = pixReady ? pixPed : AssetLib.images['ch_Idle_0_0'];
-        if (artSlots) {
-          // per-asset: the window sits exactly where the art has one
-          const wx = bx + w.dx, wy = by + w.dy;
-          ctx.save();
-          ctx.translate(wx, wy);
-          ctx.transform(1, w.shear, 0, 1, 0, 0);
-          ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.5)' : 'rgba(22,20,26,0.85)';
-          ctx.fillRect(-7, -13, 14, 15);
-          if (w.occ && !w.eaten && ped) {
-            const ph = WINDOW_PED_HEIGHT, pw = ph * ped.width / ped.height;
-            ctx.drawImage(ped, -pw / 2, 1 - ph, pw, ph);
-          }
-          ctx.restore();
-        } else {
-          const p = windowScreenPos(b, w, 64, cam.x, cam.y);
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.transform(1, w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
-          const sc = Math.min(1.15, Math.max(0.7, b.s / 0.62 * 0.62 + 0.3));
-          ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.55)' : 'rgba(22,20,26,0.8)';
-          ctx.fillRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
-          ctx.strokeStyle = 'rgba(15,13,18,0.9)';
-          ctx.lineWidth = 1.4;
-          ctx.strokeRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
-          if (w.occ && !w.eaten && ped) {
-            const ph = WINDOW_PED_HEIGHT * sc, pw = ph * ped.width / ped.height;
-            ctx.drawImage(ped, -pw / 2, sc - ph, pw, ph);
-          }
-          ctx.restore();
+        const ped = pixPed && pixPed.width > 0 ? pixPed : AssetLib.images['ch_Idle_0_0'];
+        const p = artSlots ? { x: bx + w.dx, y: by + w.dy } : windowScreenPos(b, w, 64, cam.x, cam.y);
+        const sc = artSlots ? 1 : Math.min(1.15, Math.max(0.7, b.s / 0.62 * 0.62 + 0.3));
+        const ww = artSlots ? (w.w || 14) : 12 * sc;
+        const hh = artSlots ? (w.h || 15) : 14 * sc;
+        const damage = 1 - b.hp / b.maxHp;
+        const fire = damage > 0.3 && wi % 3 === 0;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.transform(1, artSlots ? w.shear : w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
+        ctx.fillStyle = fire ? `rgba(255,105,35,${0.5 + Math.sin(state.time * 11 + wi) * 0.18})`
+          : w.occ && !w.eaten ? 'rgba(255,208,110,0.42)' : 'rgba(22,20,26,0.48)';
+        ctx.fillRect(-ww / 2, -hh / 2, ww, hh);
+        ctx.strokeStyle = 'rgba(15,13,18,0.65)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-ww / 2, -hh / 2, ww, hh);
+        if (w.occ && !w.eaten && ped) {
+          const ph = Math.min(WINDOW_PED_HEIGHT * sc, hh * 0.75,
+            ww * 0.65 * ped.height / ped.width);
+          const pw = ph * ped.width / ped.height;
+          ctx.drawImage(ped, -pw / 2, hh / 2 - ph - sc, pw, ph);
         }
+        ctx.restore();
       }
     }
     // crackage overlay

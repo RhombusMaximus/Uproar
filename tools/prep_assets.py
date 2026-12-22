@@ -55,6 +55,19 @@ manifest["roads"]["grass_0"] = {"file": "assets/city/grass_0.png", "w": TW, "h":
 
 
 import statistics
+WINDOW_SLOTS = {}
+if os.path.exists("tools/window_slots.json"):
+    with open("tools/window_slots.json") as f:
+        WINDOW_SLOTS = json.load(f)
+
+def windows_for(out, im, legacy_limit=None):
+    if out in WINDOW_SLOTS:
+        return WINDOW_SLOTS[out]
+    detected = detect_windows(im)
+    if legacy_limit is not None:
+        detected = detected[:legacy_limit]
+    return [{"nx": round(x, 3), "ny": round(y, 3)} for x, y in detected]
+
 def detect_windows(im):
     """Return [(nx, ny)] normalized (0..1 of trimmed sprite, from top) window-slot hints."""
     im2 = im.copy(); im2.thumbnail((220, 320))
@@ -114,7 +127,7 @@ for name in BUILDINGS:
     out = name.replace("PHC_", "").lower()
     im.save(f"{OUT}/city/{out}.png")
     manifest["buildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height,
-                                  "windows": [{"nx": round(x, 3), "ny": round(y, 3)} for x, y in detect_windows(im)]})
+                                  "windows": windows_for(out, im)})
 
 
 # ---- 2b. Low-rise shop buildings ("Base" series are whole small buildings) ----
@@ -134,7 +147,7 @@ for name in SMALLS:
     out = name.replace("PHC_", "").replace("_Building_Base", "_Shop").replace("_Base", "_Shop").lower()
     im.save(f"{OUT}/city/{out}.png")
     manifest["smallBuildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height,
-                                  "windows": [{"nx": round(x, 3), "ny": round(y, 3)} for x, y in detect_windows(im)[:2]]})
+                                  "windows": windows_for(out, im, legacy_limit=2)})
 
 # ---- 3. Props: small standalone sprites (trim only) ----
 PROPS = ["Tree_1", "Street_Light_1", "Street_Light_2", "Hydrant_1", "Bench_Wooden",
