@@ -1,0 +1,13 @@
+{
+  "generator": "PixelLab Pixen + simple background removal",
+  "canvas": [32, 48],
+  "view": "low top-down, south",
+  "sources": {
+    "construction.png": "9342d0fd-d167-4b50-94ef-a728e46e8a0c",
+    "jogger.png": "af5fc448-0529-489c-9622-264952866314",
+    "grandma.png": "5270857e-17df-4887-b57b-7b0a83932e32"
+  },
+  "rejected": {
+    "rejected/office.png": "58724fde-b288-4f71-bde8-39a7a8ebf640"
+  }
+}

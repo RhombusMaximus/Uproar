@@ -84,6 +84,7 @@
   let helpVisible = true;
   let assetsReady = false;
   let PED_VARIANTS = [];
+  let WINDOW_PEDS = [];
   let rigLoadedCiv = false, walkClipRaw = null, riggedPed = null;
 
   // ---------- iso helpers (isoX/isoY/screenToIso/worldStep/dirFromVec from js/iso.js) ----------
@@ -1280,10 +1281,14 @@
     ctx.restore();
     // facade windows + occupants, sheared onto the two iso faces (S/E)
     if (b.windows && !b.dead) {
-      const ped = AssetLib.images['ch_Idle_0_0'];
       const artSlots = b.windows.length && b.windows[0].dx !== undefined;
       for (const w of b.windows) {
         if (w.none) continue; // excluded-tower marker
+        const pixIndex = WINDOW_PEDS.length ?
+          Math.abs((b.imgIndex * 13 + (w.row || 0) * 7 + (w.col || 0) * 3 + (w.face === 'E' ? 1 : 0)) % WINDOW_PEDS.length) : -1;
+        const pixPed = pixIndex >= 0 ? AssetLib.images[WINDOW_PEDS[pixIndex]] : null;
+        const pixReady = pixPed && pixPed.width > 0;
+        const ped = pixReady ? pixPed : AssetLib.images['ch_Idle_0_0'];
         if (artSlots) {
           // per-asset: the window sits exactly where the art has one
           const wx = bx + w.dx, wy = by + w.dy;
@@ -1293,7 +1298,12 @@
           ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.5)' : 'rgba(22,20,26,0.85)';
           ctx.fillRect(-7, -13, 14, 15);
           if (w.occ && !w.eaten && ped) {
-            ctx.drawImage(ped, -6, -20, ped.width * 0.4, ped.height * 0.4);
+            if (pixReady) {
+              const ph = 12, pw = ph * ped.width / ped.height;
+              ctx.drawImage(ped, -pw / 2, 1 - ph, pw, ph);
+            } else {
+              ctx.drawImage(ped, -6, -20, ped.width * 0.4, ped.height * 0.4);
+            }
           }
           ctx.restore();
         } else {
@@ -1308,7 +1318,12 @@
           ctx.lineWidth = 1.4;
           ctx.strokeRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
           if (w.occ && !w.eaten && ped) {
-            ctx.drawImage(ped, -5 * sc, -19 * sc, ped.width * 0.32 * sc, ped.height * 0.32 * sc);
+            if (pixReady) {
+              const ph = 12 * sc, pw = ph * ped.width / ped.height;
+              ctx.drawImage(ped, -pw / 2, sc - ph, pw, ph);
+            } else {
+              ctx.drawImage(ped, -5 * sc, -19 * sc, ped.width * 0.32 * sc, ped.height * 0.32 * sc);
+            }
           }
           ctx.restore();
         }
@@ -1657,6 +1672,20 @@ const bw = img.width * b.s, bh = img.height * b.s;
         key++;
       }
       }
+    }
+    AssetLib.load(list, () => {});
+  });
+
+  // PixelLab's native 32×48 civilians: half-height on the street and explicit
+  // 12px occupants inside facade windows, rather than oversized portrait art.
+  safeFetch('assets/civilians/pixellab/manifest.json', (t) => {
+    const files = JSON.parse(t);
+    const list = {};
+    for (const f of files) {
+      const key = 'pix_' + f.replace(/\.png$/, '');
+      list[key] = 'assets/civilians/pixellab/' + f;
+      PED_VARIANTS.push(key);
+      WINDOW_PEDS.push(key);
     }
     AssetLib.load(list, () => {});
   });

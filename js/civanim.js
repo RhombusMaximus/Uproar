@@ -30,6 +30,9 @@
   function drawVariantPed(ctx, p, img, cam, iso) {
     const sx = iso.isoX(p.i, p.j) - cam.x;
     const sy = iso.isoY(p.i, p.j) - cam.y;
+    const compact = p.vimg && p.vimg.startsWith('pix_');
+    const h = compact ? 32 : 48;
+    const legOffset = LEG_OFFSET_PX * h / 48;
     ctx.save();
     // translate BEFORE drawing the shadow ellipse — fix for the previous
     // (0, 0) bug.
@@ -37,10 +40,9 @@
     // ground shadow — matches Tony Rico path proportions.
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     ctx.beginPath();
-    ctx.ellipse(0, 0, 12, 4.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, h * 0.25, h * 0.09375, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    const h = 48;
     // death tilt + fade (preserved from the original drawPed variant path)
     if (p.state === 'dead') {
       ctx.rotate(1.5);
@@ -72,7 +74,7 @@
     if (walking) {
       // 2-frame walk cycle: phase 0/1 alternates with animT
       const phase = Math.floor(p.animT * LEG_HZ * 2) % 2;
-      const dx = phase === 0 ? -LEG_OFFSET_PX : LEG_OFFSET_PX;
+      const dx = phase === 0 ? -legOffset : legOffset;
       ctx.drawImage(
         img,
         0, bodySrcH, img.width, legsSrcH,
