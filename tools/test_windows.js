@@ -20,6 +20,13 @@ for(const [stem,list] of Object.entries(slots)){
   if(!info)throw new Error('Missing manifest entry '+stem);
   const img={width:info.w,height:info.h},s=.7;
   for(const source of list){
+    for(const prior of list){
+      if(prior===source)continue;
+      const ix=Math.max(0,Math.min(source.x+source.w,prior.x+prior.w)-Math.max(source.x,prior.x));
+      const iy=Math.max(0,Math.min(source.y+source.h,prior.y+prior.h)-Math.max(source.y,prior.y));
+      const overlap=ix*iy/Math.min(source.w*source.h,prior.w*prior.h);
+      if(source.shear===prior.shear&&overlap>.75)throw new Error('Duplicate window overlap '+stem);
+    }
     const w=api.fromSource(source,img,s,()=>.1);
     const dx=(source.x+source.w/2-img.width/2)*s;
     const dy=(source.y+source.h/2-img.height)*s;
