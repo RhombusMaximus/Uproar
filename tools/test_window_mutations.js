@@ -14,6 +14,10 @@ function expectFailure(name,mutate){
 const clean=audit(original,reference);
 if(clean.length)throw new Error('Approved reference failed: '+clean.join('; '));
 console.log('  ok approved references pass');
+const reordered=clone();reordered.pinkhotel_master.reverse();reordered.brownold_master_1.reverse();
+const reorderErrors=audit(reordered,reference);
+if(reorderErrors.length)throw new Error('Stable-ID reorder failed: '+reorderErrors.join('; '));
+console.log('  ok source reorder preserves references');
 expectFailure('Sunset Tides facade flip',d=>{d.pinkhotel_master[4].shear=-.5;});
 expectFailure('brown-brick collective six-pixel drift',d=>{for(const n of Object.keys(d))if(n.startsWith('brownlight_master_')||n.startsWith('brownold_master_'))for(const s of d[n])s.x+=6;});
 expectFailure('exact duplicate',d=>{d.office_building_3_master.push(JSON.parse(JSON.stringify(d.office_building_3_master[0])));});

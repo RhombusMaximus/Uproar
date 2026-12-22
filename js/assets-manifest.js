@@ -13,7 +13,8 @@ window.ASSET_MANIFEST = {
      "w": 30,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_master:win-000"
     },
     {
      "x": 84,
@@ -21,7 +22,8 @@ window.ASSET_MANIFEST = {
      "w": 30,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_master:win-001"
     },
     {
      "x": 36,
@@ -29,7 +31,8 @@ window.ASSET_MANIFEST = {
      "w": 30,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_master:win-002"
     },
     {
      "x": 84,
@@ -37,7 +40,8 @@ window.ASSET_MANIFEST = {
      "w": 30,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_master:win-003"
     },
     {
      "x": 174,
@@ -45,7 +49,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 37,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_master:win-004"
     },
     {
      "x": 130,
@@ -53,7 +58,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 37,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_master:win-005"
     },
     {
      "x": 174,
@@ -61,7 +67,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 37,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_master:win-006"
     },
     {
      "x": 130,
@@ -69,7 +76,21 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 37,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_master:win-007"
+    }
+   ],
+   "doors": [
+    {
+     "x": 44,
+     "y": 204,
+     "w": 26,
+     "h": 47,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "beige_master:door-000"
     }
    ]
   },
@@ -84,7 +105,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 45,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master:win-000"
     },
     {
      "x": 68,
@@ -92,7 +114,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master:win-001"
     },
     {
      "x": 109,
@@ -100,7 +123,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master:win-002"
     },
     {
      "x": 135,
@@ -108,7 +132,8 @@ window.ASSET_MANIFEST = {
      "w": 32,
      "h": 44,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master:win-003"
     },
     {
      "x": 169,
@@ -116,7 +141,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master:win-004"
     },
     {
      "x": 208,
@@ -124,7 +150,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 44,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master:win-005"
     },
     {
      "x": 42,
@@ -132,7 +159,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 44,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master:win-006"
     },
     {
      "x": 68,
@@ -140,7 +168,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master:win-007"
     },
     {
      "x": 109,
@@ -148,7 +177,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master:win-008"
     },
     {
      "x": 135,
@@ -156,7 +186,8 @@ window.ASSET_MANIFEST = {
      "w": 32,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master:win-009"
     },
     {
      "x": 169,
@@ -164,7 +195,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master:win-010"
     },
     {
      "x": 208,
@@ -172,7 +204,32 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 44,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master:win-011"
+    }
+   ],
+   "doors": [
+    {
+     "x": 101,
+     "y": 39,
+     "w": 21,
+     "h": 45,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "green_master:door-000"
+    },
+    {
+     "x": 58,
+     "y": 273,
+     "w": 36,
+     "h": 48,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "green_master:door-001"
     }
    ]
   },
@@ -187,7 +244,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 45,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master_2:win-000"
     },
     {
      "x": 68,
@@ -195,7 +253,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-001"
     },
     {
      "x": 109,
@@ -203,7 +262,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-002"
     },
     {
      "x": 135,
@@ -211,7 +271,8 @@ window.ASSET_MANIFEST = {
      "w": 32,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-003"
     },
     {
      "x": 169,
@@ -219,7 +280,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-004"
     },
     {
      "x": 208,
@@ -227,7 +289,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 44,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master_2:win-005"
     },
     {
      "x": 42,
@@ -235,7 +298,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 45,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master_2:win-006"
     },
     {
      "x": 68,
@@ -243,7 +307,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-007"
     },
     {
      "x": 109,
@@ -251,7 +316,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-008"
     },
     {
      "x": 135,
@@ -259,7 +325,8 @@ window.ASSET_MANIFEST = {
      "w": 32,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-009"
     },
     {
      "x": 169,
@@ -267,7 +334,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-010"
     },
     {
      "x": 208,
@@ -275,7 +343,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 44,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master_2:win-011"
     },
     {
      "x": 42,
@@ -283,7 +352,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 45,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master_2:win-012"
     },
     {
      "x": 68,
@@ -291,7 +361,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-013"
     },
     {
      "x": 109,
@@ -299,7 +370,8 @@ window.ASSET_MANIFEST = {
      "w": 29,
      "h": 45,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-014"
     },
     {
      "x": 135,
@@ -307,7 +379,8 @@ window.ASSET_MANIFEST = {
      "w": 32,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-015"
     },
     {
      "x": 169,
@@ -315,7 +388,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_master_2:win-016"
     },
     {
      "x": 208,
@@ -323,7 +397,21 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 44,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "green_master_2:win-017"
+    }
+   ],
+   "doors": [
+    {
+     "x": 58,
+     "y": 326,
+     "w": 36,
+     "h": 53,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "green_master_2:door-000"
     }
    ]
   },
@@ -338,7 +426,32 @@ window.ASSET_MANIFEST = {
      "w": 34,
      "h": 37,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_1:win-000"
+    }
+   ],
+   "doors": [
+    {
+     "x": 80,
+     "y": 29,
+     "w": 17,
+     "h": 41,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "brownlight_master_1:door-000"
+    },
+    {
+     "x": 73,
+     "y": 127,
+     "w": 30,
+     "h": 48,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "brownlight_master_1:door-001"
     }
    ]
   },
@@ -353,7 +466,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 52,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_2:win-000"
     },
     {
      "x": 114,
@@ -361,7 +475,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 56,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_2:win-001"
     },
     {
      "x": 105,
@@ -369,7 +484,32 @@ window.ASSET_MANIFEST = {
      "w": 34,
      "h": 37,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_2:win-002"
+    }
+   ],
+   "doors": [
+    {
+     "x": 85,
+     "y": 29,
+     "w": 17,
+     "h": 41,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "brownlight_master_2:door-000"
+    },
+    {
+     "x": 73,
+     "y": 202,
+     "w": 30,
+     "h": 48,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "brownlight_master_2:door-001"
     }
    ]
   },
@@ -384,7 +524,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 52,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_3:win-000"
     },
     {
      "x": 114,
@@ -392,7 +533,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 56,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_3:win-001"
     },
     {
      "x": 74,
@@ -400,7 +542,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 52,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_3:win-002"
     },
     {
      "x": 114,
@@ -408,7 +551,8 @@ window.ASSET_MANIFEST = {
      "w": 33,
      "h": 56,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_3:win-003"
     },
     {
      "x": 105,
@@ -416,7 +560,32 @@ window.ASSET_MANIFEST = {
      "w": 34,
      "h": 37,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_master_3:win-004"
+    }
+   ],
+   "doors": [
+    {
+     "x": 85,
+     "y": 29,
+     "w": 17,
+     "h": 41,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "brownlight_master_3:door-000"
+    },
+    {
+     "x": 73,
+     "y": 277,
+     "w": 30,
+     "h": 48,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "brownlight_master_3:door-001"
     }
    ]
   },
@@ -431,7 +600,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_1:win-000"
     },
     {
      "x": 61,
@@ -439,7 +609,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_1:win-001"
     },
     {
      "x": 121,
@@ -447,7 +618,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_1:win-002"
     },
     {
      "x": 161,
@@ -455,7 +627,21 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_1:win-003"
+    }
+   ],
+   "doors": [
+    {
+     "x": 114,
+     "y": 209,
+     "w": 28,
+     "h": 53,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "brownold_master_1:door-000"
     }
    ]
   },
@@ -470,7 +656,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_2:win-000"
     },
     {
      "x": 61,
@@ -478,7 +665,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_2:win-001"
     },
     {
      "x": 121,
@@ -486,7 +674,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_2:win-002"
     },
     {
      "x": 161,
@@ -494,7 +683,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_2:win-003"
     },
     {
      "x": 21,
@@ -502,7 +692,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_2:win-004"
     },
     {
      "x": 61,
@@ -510,7 +701,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_2:win-005"
     },
     {
      "x": 121,
@@ -518,7 +710,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_2:win-006"
     },
     {
      "x": 161,
@@ -526,7 +719,21 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_2:win-007"
+    }
+   ],
+   "doors": [
+    {
+     "x": 114,
+     "y": 289,
+     "w": 28,
+     "h": 53,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "brownold_master_2:door-000"
     }
    ]
   },
@@ -541,7 +748,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-000"
     },
     {
      "x": 61,
@@ -549,7 +757,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-001"
     },
     {
      "x": 121,
@@ -557,7 +766,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-002"
     },
     {
      "x": 161,
@@ -565,7 +775,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-003"
     },
     {
      "x": 21,
@@ -573,7 +784,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-004"
     },
     {
      "x": 61,
@@ -581,7 +793,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-005"
     },
     {
      "x": 121,
@@ -589,7 +802,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-006"
     },
     {
      "x": 161,
@@ -597,7 +811,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-007"
     },
     {
      "x": 21,
@@ -605,7 +820,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-008"
     },
     {
      "x": 61,
@@ -613,7 +829,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 54,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-009"
     },
     {
      "x": 121,
@@ -621,7 +838,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-010"
     },
     {
      "x": 161,
@@ -629,7 +847,21 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownold_master_3:win-011"
+    }
+   ],
+   "doors": [
+    {
+     "x": 114,
+     "y": 369,
+     "w": 28,
+     "h": 53,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "brownold_master_3:door-000"
     }
    ]
   },
@@ -644,7 +876,8 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_1:win-000"
     },
     {
      "x": 110,
@@ -652,7 +885,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 35,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_1:win-001"
     },
     {
      "x": 185,
@@ -660,7 +894,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_1:win-002"
     },
     {
      "x": 233,
@@ -668,7 +903,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 42,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_1:win-003"
     },
     {
      "x": 293,
@@ -676,7 +912,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_1:win-004"
     },
     {
      "x": 110,
@@ -684,7 +921,32 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 35,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_1:win-005"
+    }
+   ],
+   "doors": [
+    {
+     "x": 40,
+     "y": 148,
+     "w": 25,
+     "h": 54,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "oldpinkhotel_master_1:door-000"
+    },
+    {
+     "x": 245,
+     "y": 213,
+     "w": 41,
+     "h": 50,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "oldpinkhotel_master_1:door-001"
     }
    ]
   },
@@ -699,7 +961,8 @@ window.ASSET_MANIFEST = {
      "w": 23,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_2:win-000"
     },
     {
      "x": 188,
@@ -707,7 +970,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_2:win-001"
     },
     {
      "x": 369,
@@ -715,7 +979,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_2:win-002"
     },
     {
      "x": 117,
@@ -723,7 +988,8 @@ window.ASSET_MANIFEST = {
      "w": 23,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_2:win-003"
     },
     {
      "x": 188,
@@ -731,7 +997,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_2:win-004"
     },
     {
      "x": 265,
@@ -739,7 +1006,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 36,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_2:win-005"
     },
     {
      "x": 310,
@@ -747,7 +1015,8 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_2:win-006"
     },
     {
      "x": 369,
@@ -755,7 +1024,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_2:win-007"
     },
     {
      "x": 188,
@@ -763,7 +1033,32 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_2:win-008"
+    }
+   ],
+   "doors": [
+    {
+     "x": 117,
+     "y": 192,
+     "w": 26,
+     "h": 53,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "oldpinkhotel_master_2:door-000"
+    },
+    {
+     "x": 325,
+     "y": 263,
+     "w": 41,
+     "h": 50,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "oldpinkhotel_master_2:door-001"
     }
    ]
   },
@@ -778,7 +1073,8 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-000"
     },
     {
      "x": 42,
@@ -786,7 +1082,8 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-001"
     },
     {
      "x": 42,
@@ -794,7 +1091,8 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-002"
     },
     {
      "x": 42,
@@ -802,7 +1100,8 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-003"
     },
     {
      "x": 110,
@@ -810,7 +1109,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_3:win-004"
     },
     {
      "x": 110,
@@ -818,7 +1118,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_3:win-005"
     },
     {
      "x": 110,
@@ -826,7 +1127,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_3:win-006"
     },
     {
      "x": 110,
@@ -834,7 +1136,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_3:win-007"
     },
     {
      "x": 185,
@@ -842,7 +1145,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 36,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-008"
     },
     {
      "x": 185,
@@ -850,7 +1154,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 36,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-009"
     },
     {
      "x": 185,
@@ -858,7 +1163,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 36,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-010"
     },
     {
      "x": 185,
@@ -866,7 +1172,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 36,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-011"
     },
     {
      "x": 233,
@@ -874,7 +1181,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-012"
     },
     {
      "x": 233,
@@ -882,7 +1190,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-013"
     },
     {
      "x": 233,
@@ -890,7 +1199,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-014"
     },
     {
      "x": 233,
@@ -898,7 +1208,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-015"
     },
     {
      "x": 293,
@@ -906,7 +1217,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-016"
     },
     {
      "x": 293,
@@ -914,7 +1226,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-017"
     },
     {
      "x": 293,
@@ -922,7 +1235,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-018"
     },
     {
      "x": 293,
@@ -930,7 +1244,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_master_3:win-019"
     },
     {
      "x": 110,
@@ -938,7 +1253,32 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 36,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_master_3:win-020"
+    }
+   ],
+   "doors": [
+    {
+     "x": 40,
+     "y": 313,
+     "w": 25,
+     "h": 54,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "oldpinkhotel_master_3:door-000"
+    },
+    {
+     "x": 245,
+     "y": 379,
+     "w": 41,
+     "h": 50,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "oldpinkhotel_master_3:door-001"
     }
    ]
   },
@@ -953,7 +1293,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 27,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-000"
     },
     {
      "x": 13,
@@ -961,7 +1302,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 28,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "pinkhotel_master:win-001"
     },
     {
      "x": 32,
@@ -969,7 +1311,8 @@ window.ASSET_MANIFEST = {
      "w": 17,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-002"
     },
     {
      "x": 271,
@@ -977,7 +1320,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 27,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-003"
     },
     {
      "x": 147,
@@ -985,7 +1329,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 29,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "pinkhotel_master:center-upper"
     },
     {
      "x": 58,
@@ -993,7 +1338,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-005"
     },
     {
      "x": 85,
@@ -1001,7 +1347,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-006"
     },
     {
      "x": 120,
@@ -1009,7 +1356,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-007"
     },
     {
      "x": 13,
@@ -1017,7 +1365,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 28,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "pinkhotel_master:win-008"
     },
     {
      "x": 267,
@@ -1025,7 +1374,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 29,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-009"
     },
     {
      "x": 31,
@@ -1033,7 +1383,8 @@ window.ASSET_MANIFEST = {
      "w": 17,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-010"
     },
     {
      "x": 147,
@@ -1041,7 +1392,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 29,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "pinkhotel_master:center-lower"
     },
     {
      "x": 58,
@@ -1049,7 +1401,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-012"
     },
     {
      "x": 85,
@@ -1057,7 +1410,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-013"
     },
     {
      "x": 120,
@@ -1065,7 +1419,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 30,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-014"
     },
     {
      "x": 231,
@@ -1073,7 +1428,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 37,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-015"
     },
     {
      "x": 174,
@@ -1081,7 +1437,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 38,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pinkhotel_master:win-016"
     },
     {
      "x": 68,
@@ -1089,7 +1446,8 @@ window.ASSET_MANIFEST = {
      "w": 20,
      "h": 29,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "pinkhotel_master:win-017"
     },
     {
      "x": 87,
@@ -1097,7 +1455,43 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 26,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "pinkhotel_master:win-018"
+    }
+   ],
+   "doors": [
+    {
+     "x": 189,
+     "y": 28,
+     "w": 14,
+     "h": 45,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "pinkhotel_master:door-000"
+    },
+    {
+     "x": 29,
+     "y": 264,
+     "w": 23,
+     "h": 45,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "pinkhotel_master:door-001"
+    },
+    {
+     "x": 183,
+     "y": 251,
+     "w": 48,
+     "h": 57,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "pinkhotel_master:door-002"
     }
    ]
   },
@@ -1112,7 +1506,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-000"
     },
     {
      "x": 26,
@@ -1120,7 +1515,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-001"
     },
     {
      "x": 162,
@@ -1128,7 +1524,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-002"
     },
     {
      "x": 41,
@@ -1136,7 +1533,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-003"
     },
     {
      "x": 146,
@@ -1144,7 +1542,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-004"
     },
     {
      "x": 57,
@@ -1152,7 +1551,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-005"
     },
     {
      "x": 178,
@@ -1160,7 +1560,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-006"
     },
     {
      "x": 26,
@@ -1168,7 +1569,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-007"
     },
     {
      "x": 162,
@@ -1176,7 +1578,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-008"
     },
     {
      "x": 41,
@@ -1184,7 +1587,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-009"
     },
     {
      "x": 146,
@@ -1192,7 +1596,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-010"
     },
     {
      "x": 57,
@@ -1200,7 +1605,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-011"
     },
     {
      "x": 178,
@@ -1208,7 +1614,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-012"
     },
     {
      "x": 26,
@@ -1216,7 +1623,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-013"
     },
     {
      "x": 162,
@@ -1224,7 +1632,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-014"
     },
     {
      "x": 41,
@@ -1232,7 +1641,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-015"
     },
     {
      "x": 146,
@@ -1240,7 +1650,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-016"
     },
     {
      "x": 57,
@@ -1248,7 +1659,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-017"
     },
     {
      "x": 178,
@@ -1256,7 +1668,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-018"
     },
     {
      "x": 26,
@@ -1264,7 +1677,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-019"
     },
     {
      "x": 162,
@@ -1272,7 +1686,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-020"
     },
     {
      "x": 41,
@@ -1280,7 +1695,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-021"
     },
     {
      "x": 146,
@@ -1288,7 +1704,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-022"
     },
     {
      "x": 57,
@@ -1296,7 +1713,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-023"
     },
     {
      "x": 178,
@@ -1304,7 +1722,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-024"
     },
     {
      "x": 26,
@@ -1312,7 +1731,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-025"
     },
     {
      "x": 162,
@@ -1320,7 +1740,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-026"
     },
     {
      "x": 41,
@@ -1328,7 +1749,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-027"
     },
     {
      "x": 146,
@@ -1336,7 +1758,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-028"
     },
     {
      "x": 57,
@@ -1344,7 +1767,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-029"
     },
     {
      "x": 178,
@@ -1352,7 +1776,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-030"
     },
     {
      "x": 26,
@@ -1360,7 +1785,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-031"
     },
     {
      "x": 162,
@@ -1368,7 +1794,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-032"
     },
     {
      "x": 41,
@@ -1376,7 +1803,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-033"
     },
     {
      "x": 146,
@@ -1384,7 +1812,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-034"
     },
     {
      "x": 57,
@@ -1392,7 +1821,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-035"
     },
     {
      "x": 178,
@@ -1400,7 +1830,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-036"
     },
     {
      "x": 26,
@@ -1408,7 +1839,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-037"
     },
     {
      "x": 162,
@@ -1416,7 +1848,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-038"
     },
     {
      "x": 41,
@@ -1424,7 +1857,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-039"
     },
     {
      "x": 146,
@@ -1432,7 +1866,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-040"
     },
     {
      "x": 57,
@@ -1440,7 +1875,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-041"
     },
     {
      "x": 178,
@@ -1448,7 +1884,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-042"
     },
     {
      "x": 26,
@@ -1456,7 +1893,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-043"
     },
     {
      "x": 162,
@@ -1464,7 +1902,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-044"
     },
     {
      "x": 41,
@@ -1472,7 +1911,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-045"
     },
     {
      "x": 146,
@@ -1480,7 +1920,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-046"
     },
     {
      "x": 57,
@@ -1488,7 +1929,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-047"
     },
     {
      "x": 178,
@@ -1496,7 +1938,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-048"
     },
     {
      "x": 26,
@@ -1504,7 +1947,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-049"
     },
     {
      "x": 162,
@@ -1512,7 +1956,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-050"
     },
     {
      "x": 41,
@@ -1520,7 +1965,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-051"
     },
     {
      "x": 146,
@@ -1528,7 +1974,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-052"
     },
     {
      "x": 57,
@@ -1536,7 +1983,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-053"
     },
     {
      "x": 178,
@@ -1544,7 +1992,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-054"
     },
     {
      "x": 26,
@@ -1552,7 +2001,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-055"
     },
     {
      "x": 162,
@@ -1560,7 +2010,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-056"
     },
     {
      "x": 41,
@@ -1568,7 +2019,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-057"
     },
     {
      "x": 146,
@@ -1576,7 +2028,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-058"
     },
     {
      "x": 57,
@@ -1584,7 +2037,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-059"
     },
     {
      "x": 178,
@@ -1592,7 +2046,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-060"
     },
     {
      "x": 26,
@@ -1600,7 +2055,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-061"
     },
     {
      "x": 162,
@@ -1608,7 +2064,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-062"
     },
     {
      "x": 41,
@@ -1616,7 +2073,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-063"
     },
     {
      "x": 146,
@@ -1624,7 +2082,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-064"
     },
     {
      "x": 57,
@@ -1632,7 +2091,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-065"
     },
     {
      "x": 178,
@@ -1640,7 +2100,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-066"
     },
     {
      "x": 26,
@@ -1648,7 +2109,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-067"
     },
     {
      "x": 162,
@@ -1656,7 +2118,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-068"
     },
     {
      "x": 41,
@@ -1664,7 +2127,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-069"
     },
     {
      "x": 146,
@@ -1672,7 +2136,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-070"
     },
     {
      "x": 57,
@@ -1680,7 +2145,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-071"
     },
     {
      "x": 178,
@@ -1688,7 +2154,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-072"
     },
     {
      "x": 26,
@@ -1696,7 +2163,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-073"
     },
     {
      "x": 162,
@@ -1704,7 +2172,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-074"
     },
     {
      "x": 41,
@@ -1712,7 +2181,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-075"
     },
     {
      "x": 146,
@@ -1720,7 +2190,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-076"
     },
     {
      "x": 57,
@@ -1728,7 +2199,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-077"
     },
     {
      "x": 178,
@@ -1736,7 +2208,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-078"
     },
     {
      "x": 26,
@@ -1744,7 +2217,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-079"
     },
     {
      "x": 162,
@@ -1752,7 +2226,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-080"
     },
     {
      "x": 41,
@@ -1760,7 +2235,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-081"
     },
     {
      "x": 146,
@@ -1768,7 +2244,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-082"
     },
     {
      "x": 57,
@@ -1776,7 +2253,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-083"
     },
     {
      "x": 178,
@@ -1784,7 +2262,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-084"
     },
     {
      "x": 26,
@@ -1792,7 +2271,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-085"
     },
     {
      "x": 162,
@@ -1800,7 +2280,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 18,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-086"
     },
     {
      "x": 41,
@@ -1808,7 +2289,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 17,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-087"
     },
     {
      "x": 146,
@@ -1816,7 +2298,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 19,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-088"
     },
     {
      "x": 57,
@@ -1824,7 +2307,32 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 15,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_master:win-089"
+    }
+   ],
+   "doors": [
+    {
+     "x": 77,
+     "y": 570,
+     "w": 33,
+     "h": 51,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_1_master:door-000"
+    },
+    {
+     "x": 154,
+     "y": 553,
+     "w": 19,
+     "h": 51,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_1_master:door-001"
     }
    ]
   },
@@ -1839,7 +2347,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 34,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-000"
     },
     {
      "x": 145,
@@ -1847,7 +2356,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 31,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-001"
     },
     {
      "x": 60,
@@ -1855,7 +2365,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-002"
     },
     {
      "x": 107,
@@ -1863,7 +2374,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-003"
     },
     {
      "x": 25,
@@ -1871,7 +2383,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 34,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-004"
     },
     {
      "x": 145,
@@ -1879,7 +2392,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 31,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-005"
     },
     {
      "x": 60,
@@ -1887,7 +2401,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-006"
     },
     {
      "x": 107,
@@ -1895,7 +2410,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-007"
     },
     {
      "x": 25,
@@ -1903,7 +2419,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 34,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-008"
     },
     {
      "x": 145,
@@ -1911,7 +2428,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 31,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-009"
     },
     {
      "x": 60,
@@ -1919,7 +2437,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-010"
     },
     {
      "x": 107,
@@ -1927,7 +2446,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-011"
     },
     {
      "x": 13,
@@ -1935,7 +2455,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 36,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-012"
     },
     {
      "x": 153,
@@ -1943,7 +2464,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 34,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-013"
     },
     {
      "x": 52,
@@ -1951,7 +2473,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 39,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-014"
     },
     {
      "x": 107,
@@ -1959,7 +2482,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 39,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-015"
     },
     {
      "x": 13,
@@ -1967,7 +2491,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 46,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-016"
     },
     {
      "x": 128,
@@ -1975,7 +2500,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 58,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-017"
     },
     {
      "x": 52,
@@ -1983,7 +2509,21 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 49,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_1:win-018"
+    }
+   ],
+   "doors": [
+    {
+     "x": 127,
+     "y": 398,
+     "w": 38,
+     "h": 61,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_2_master_1:door-000"
     }
    ]
   },
@@ -1998,7 +2538,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 31,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-000"
     },
     {
      "x": 63,
@@ -2006,7 +2547,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-001"
     },
     {
      "x": 110,
@@ -2014,7 +2556,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 29,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-002"
     },
     {
      "x": 148,
@@ -2022,7 +2565,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 31,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-003"
     },
     {
      "x": 28,
@@ -2030,7 +2574,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-004"
     },
     {
      "x": 63,
@@ -2038,7 +2583,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-005"
     },
     {
      "x": 110,
@@ -2046,7 +2592,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-006"
     },
     {
      "x": 16,
@@ -2054,7 +2601,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 36,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-007"
     },
     {
      "x": 156,
@@ -2062,7 +2610,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 34,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-008"
     },
     {
      "x": 55,
@@ -2070,7 +2619,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 28,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-009"
     },
     {
      "x": 110,
@@ -2078,7 +2628,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 39,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-010"
     },
     {
      "x": 16,
@@ -2086,7 +2637,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 33,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-011"
     },
     {
      "x": 156,
@@ -2094,7 +2646,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 31,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-012"
     },
     {
      "x": 55,
@@ -2102,7 +2655,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-013"
     },
     {
      "x": 110,
@@ -2110,7 +2664,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 39,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-014"
     },
     {
      "x": 16,
@@ -2118,7 +2673,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-015"
     },
     {
      "x": 156,
@@ -2126,7 +2682,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 24,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_2_master_2:win-016"
     },
     {
      "x": 55,
@@ -2134,7 +2691,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 39,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-017"
     },
     {
      "x": 110,
@@ -2142,7 +2700,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_2_master_2:win-018"
     },
     {
      "x": 16,
@@ -2150,7 +2709,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 46,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-019"
     },
     {
      "x": 148,
@@ -2158,7 +2718,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-020"
     },
     {
      "x": 55,
@@ -2166,7 +2727,8 @@ window.ASSET_MANIFEST = {
      "w": 35,
      "h": 49,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-021"
     },
     {
      "x": 130,
@@ -2174,7 +2736,21 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_master_2:win-022"
+    }
+   ],
+   "doors": [
+    {
+     "x": 128,
+     "y": 406,
+     "w": 40,
+     "h": 56,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_2_master_2:door-000"
     }
    ]
   },
@@ -2189,7 +2765,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-000"
     },
     {
      "x": 158,
@@ -2197,7 +2774,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-001"
     },
     {
      "x": 147,
@@ -2205,7 +2783,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-002"
     },
     {
      "x": 168,
@@ -2213,7 +2792,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-003"
     },
     {
      "x": 40,
@@ -2221,7 +2801,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-004"
     },
     {
      "x": 135,
@@ -2229,7 +2810,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-005"
     },
     {
      "x": 158,
@@ -2237,7 +2819,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-006"
     },
     {
      "x": 52,
@@ -2245,7 +2828,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-007"
     },
     {
      "x": 124,
@@ -2253,7 +2837,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-008"
     },
     {
      "x": 147,
@@ -2261,7 +2846,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-009"
     },
     {
      "x": 168,
@@ -2269,7 +2855,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-010"
     },
     {
      "x": 62,
@@ -2277,7 +2864,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-011"
     },
     {
      "x": 112,
@@ -2285,7 +2873,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-012"
     },
     {
      "x": 40,
@@ -2293,7 +2882,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-013"
     },
     {
      "x": 135,
@@ -2301,7 +2891,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-014"
     },
     {
      "x": 107,
@@ -2309,7 +2900,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-015"
     },
     {
      "x": 158,
@@ -2317,7 +2909,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-016"
     },
     {
      "x": 73,
@@ -2325,7 +2918,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-017"
     },
     {
      "x": 52,
@@ -2333,7 +2927,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-018"
     },
     {
      "x": 124,
@@ -2341,7 +2936,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-019"
     },
     {
      "x": 147,
@@ -2349,7 +2945,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-020"
     },
     {
      "x": 168,
@@ -2357,7 +2954,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-021"
     },
     {
      "x": 62,
@@ -2365,7 +2963,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-022"
     },
     {
      "x": 112,
@@ -2373,7 +2972,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-023"
     },
     {
      "x": 40,
@@ -2381,7 +2981,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-024"
     },
     {
      "x": 135,
@@ -2389,7 +2990,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-025"
     },
     {
      "x": 107,
@@ -2397,7 +2999,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-026"
     },
     {
      "x": 158,
@@ -2405,7 +3008,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-027"
     },
     {
      "x": 73,
@@ -2413,7 +3017,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-028"
     },
     {
      "x": 52,
@@ -2421,7 +3026,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-029"
     },
     {
      "x": 124,
@@ -2429,7 +3035,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-030"
     },
     {
      "x": 147,
@@ -2437,7 +3044,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-031"
     },
     {
      "x": 62,
@@ -2445,7 +3053,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-032"
     },
     {
      "x": 112,
@@ -2453,7 +3062,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-033"
     },
     {
      "x": 40,
@@ -2461,7 +3071,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-034"
     },
     {
      "x": 135,
@@ -2469,7 +3080,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-035"
     },
     {
      "x": 107,
@@ -2477,7 +3089,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-036"
     },
     {
      "x": 73,
@@ -2485,7 +3098,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-037"
     },
     {
      "x": 52,
@@ -2493,7 +3107,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-038"
     },
     {
      "x": 124,
@@ -2501,7 +3116,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-039"
     },
     {
      "x": 170,
@@ -2509,7 +3125,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-040"
     },
     {
      "x": 62,
@@ -2517,7 +3134,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-041"
     },
     {
      "x": 112,
@@ -2525,7 +3143,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-042"
     },
     {
      "x": 107,
@@ -2533,7 +3152,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-043"
     },
     {
      "x": 160,
@@ -2541,7 +3161,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-044"
     },
     {
      "x": 73,
@@ -2549,7 +3170,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-045"
     },
     {
      "x": 149,
@@ -2557,7 +3179,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-046"
     },
     {
      "x": 170,
@@ -2565,7 +3188,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-047"
     },
     {
      "x": 137,
@@ -2573,7 +3197,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-048"
     },
     {
      "x": 160,
@@ -2581,7 +3206,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-049"
     },
     {
      "x": 126,
@@ -2589,7 +3215,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-050"
     },
     {
      "x": 149,
@@ -2597,7 +3224,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-051"
     },
     {
      "x": 170,
@@ -2605,7 +3233,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-052"
     },
     {
      "x": 114,
@@ -2613,7 +3242,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-053"
     },
     {
      "x": 137,
@@ -2621,7 +3251,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-054"
     },
     {
      "x": 109,
@@ -2629,7 +3260,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-055"
     },
     {
      "x": 160,
@@ -2637,7 +3269,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-056"
     },
     {
      "x": 126,
@@ -2645,7 +3278,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-057"
     },
     {
      "x": 149,
@@ -2653,7 +3287,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-058"
     },
     {
      "x": 31,
@@ -2661,7 +3296,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-059"
     },
     {
      "x": 170,
@@ -2669,7 +3305,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-060"
     },
     {
      "x": 114,
@@ -2677,7 +3314,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-061"
     },
     {
      "x": 137,
@@ -2685,7 +3323,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-062"
     },
     {
      "x": 43,
@@ -2693,7 +3332,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-063"
     },
     {
      "x": 109,
@@ -2701,7 +3341,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-064"
     },
     {
      "x": 160,
@@ -2709,7 +3350,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-065"
     },
     {
      "x": 126,
@@ -2717,7 +3359,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-066"
     },
     {
      "x": 53,
@@ -2725,7 +3368,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-067"
     },
     {
      "x": 149,
@@ -2733,7 +3377,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-068"
     },
     {
      "x": 31,
@@ -2741,7 +3386,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-069"
     },
     {
      "x": 114,
@@ -2749,7 +3395,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-070"
     },
     {
      "x": 64,
@@ -2757,7 +3404,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-071"
     },
     {
      "x": 137,
@@ -2765,7 +3413,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-072"
     },
     {
      "x": 43,
@@ -2773,7 +3422,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-073"
     },
     {
      "x": 109,
@@ -2781,7 +3431,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-074"
     },
     {
      "x": 76,
@@ -2789,7 +3440,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-075"
     },
     {
      "x": 126,
@@ -2797,7 +3449,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-076"
     },
     {
      "x": 53,
@@ -2805,7 +3458,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-077"
     },
     {
      "x": 31,
@@ -2813,7 +3467,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-078"
     },
     {
      "x": 114,
@@ -2821,7 +3476,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-079"
     },
     {
      "x": 64,
@@ -2829,7 +3485,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-080"
     },
     {
      "x": 43,
@@ -2837,7 +3494,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-081"
     },
     {
      "x": 109,
@@ -2845,7 +3503,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-082"
     },
     {
      "x": 22,
@@ -2853,7 +3512,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-083"
     },
     {
      "x": 177,
@@ -2861,7 +3521,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-084"
     },
     {
      "x": 76,
@@ -2869,7 +3530,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-085"
     },
     {
      "x": 53,
@@ -2877,7 +3539,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-086"
     },
     {
      "x": 31,
@@ -2885,7 +3548,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-087"
     },
     {
      "x": 167,
@@ -2893,7 +3557,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-088"
     },
     {
      "x": 64,
@@ -2901,7 +3566,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-089"
     },
     {
      "x": 43,
@@ -2909,7 +3575,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-090"
     },
     {
      "x": 156,
@@ -2917,7 +3584,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-091"
     },
     {
      "x": 22,
@@ -2925,7 +3593,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-092"
     },
     {
      "x": 177,
@@ -2933,7 +3602,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-093"
     },
     {
      "x": 76,
@@ -2941,7 +3611,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-094"
     },
     {
      "x": 53,
@@ -2949,7 +3620,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-095"
     },
     {
      "x": 144,
@@ -2957,7 +3629,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-096"
     },
     {
      "x": 34,
@@ -2965,7 +3638,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-097"
     },
     {
      "x": 167,
@@ -2973,7 +3647,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-098"
     },
     {
      "x": 64,
@@ -2981,7 +3656,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-099"
     },
     {
      "x": 133,
@@ -2989,7 +3665,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-100"
     },
     {
      "x": 44,
@@ -2997,7 +3674,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-101"
     },
     {
      "x": 156,
@@ -3005,7 +3683,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-102"
     },
     {
      "x": 22,
@@ -3013,7 +3692,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-103"
     },
     {
      "x": 177,
@@ -3021,7 +3701,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-104"
     },
     {
      "x": 76,
@@ -3029,7 +3710,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-105"
     },
     {
      "x": 121,
@@ -3037,7 +3719,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-106"
     },
     {
      "x": 55,
@@ -3045,7 +3728,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-107"
     },
     {
      "x": 144,
@@ -3053,7 +3737,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-108"
     },
     {
      "x": 34,
@@ -3061,7 +3746,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-109"
     },
     {
      "x": 167,
@@ -3069,7 +3755,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-110"
     },
     {
      "x": 90,
@@ -3077,7 +3764,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-111"
     },
     {
      "x": 116,
@@ -3085,7 +3773,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-112"
     },
     {
      "x": 67,
@@ -3093,7 +3782,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-113"
     },
     {
      "x": 133,
@@ -3101,7 +3791,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-114"
     },
     {
      "x": 44,
@@ -3109,7 +3800,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-115"
     },
     {
      "x": 156,
@@ -3117,7 +3809,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-116"
     },
     {
      "x": 22,
@@ -3125,7 +3818,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-117"
     },
     {
      "x": 177,
@@ -3133,7 +3827,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-118"
     },
     {
      "x": 78,
@@ -3141,7 +3836,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-119"
     },
     {
      "x": 121,
@@ -3149,7 +3845,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-120"
     },
     {
      "x": 55,
@@ -3157,7 +3854,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-121"
     },
     {
      "x": 144,
@@ -3165,7 +3863,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-122"
     },
     {
      "x": 34,
@@ -3173,7 +3872,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-123"
     },
     {
      "x": 167,
@@ -3181,7 +3881,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-124"
     },
     {
      "x": 90,
@@ -3189,7 +3890,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-125"
     },
     {
      "x": 116,
@@ -3197,7 +3899,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-126"
     },
     {
      "x": 67,
@@ -3205,7 +3908,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-127"
     },
     {
      "x": 133,
@@ -3213,7 +3917,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-128"
     },
     {
      "x": 44,
@@ -3221,7 +3926,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-129"
     },
     {
      "x": 156,
@@ -3229,7 +3935,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-130"
     },
     {
      "x": 78,
@@ -3237,7 +3944,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-131"
     },
     {
      "x": 121,
@@ -3245,7 +3953,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-132"
     },
     {
      "x": 55,
@@ -3253,7 +3962,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-133"
     },
     {
      "x": 144,
@@ -3261,7 +3971,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-134"
     },
     {
      "x": 90,
@@ -3269,7 +3980,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-135"
     },
     {
      "x": 116,
@@ -3277,7 +3989,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-136"
     },
     {
      "x": 141,
@@ -3285,7 +3998,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-137"
     },
     {
      "x": 67,
@@ -3293,7 +4007,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-138"
     },
     {
      "x": 133,
@@ -3301,7 +4016,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-139"
     },
     {
      "x": 23,
@@ -3309,7 +4025,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-140"
     },
     {
      "x": 176,
@@ -3317,7 +4034,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-141"
     },
     {
      "x": 78,
@@ -3325,7 +4043,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-142"
     },
     {
      "x": 121,
@@ -3333,7 +4052,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-143"
     },
     {
      "x": 35,
@@ -3341,7 +4061,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-144"
     },
     {
      "x": 166,
@@ -3349,7 +4070,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-145"
     },
     {
      "x": 90,
@@ -3357,7 +4079,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-146"
     },
     {
      "x": 116,
@@ -3365,7 +4088,8 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-147"
     },
     {
      "x": 141,
@@ -3373,7 +4097,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-148"
     },
     {
      "x": 45,
@@ -3381,7 +4106,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-149"
     },
     {
      "x": 155,
@@ -3389,7 +4115,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-150"
     },
     {
      "x": 23,
@@ -3397,7 +4124,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-151"
     },
     {
      "x": 176,
@@ -3405,7 +4133,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-152"
     },
     {
      "x": 35,
@@ -3413,7 +4142,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-153"
     },
     {
      "x": 166,
@@ -3421,7 +4151,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-154"
     },
     {
      "x": 62,
@@ -3429,7 +4160,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-155"
     },
     {
      "x": 141,
@@ -3437,7 +4169,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-156"
     },
     {
      "x": 45,
@@ -3445,7 +4178,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-157"
     },
     {
      "x": 155,
@@ -3453,7 +4187,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-158"
     },
     {
      "x": 23,
@@ -3461,7 +4196,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-159"
     },
     {
      "x": 74,
@@ -3469,7 +4205,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-160"
     },
     {
      "x": 176,
@@ -3477,7 +4214,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-161"
     },
     {
      "x": 84,
@@ -3485,7 +4223,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-162"
     },
     {
      "x": 35,
@@ -3493,7 +4232,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-163"
     },
     {
      "x": 166,
@@ -3501,7 +4241,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-164"
     },
     {
      "x": 62,
@@ -3509,7 +4250,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-165"
     },
     {
      "x": 141,
@@ -3517,7 +4259,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-166"
     },
     {
      "x": 45,
@@ -3525,7 +4268,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-167"
     },
     {
      "x": 155,
@@ -3533,7 +4277,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-168"
     },
     {
      "x": 23,
@@ -3541,7 +4286,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-169"
     },
     {
      "x": 74,
@@ -3549,7 +4295,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-170"
     },
     {
      "x": 176,
@@ -3557,7 +4304,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-171"
     },
     {
      "x": 84,
@@ -3565,7 +4313,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-172"
     },
     {
      "x": 35,
@@ -3573,7 +4322,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-173"
     },
     {
      "x": 166,
@@ -3581,7 +4331,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-174"
     },
     {
      "x": 62,
@@ -3589,7 +4340,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-175"
     },
     {
      "x": 45,
@@ -3597,7 +4349,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-176"
     },
     {
      "x": 155,
@@ -3605,7 +4358,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-177"
     },
     {
      "x": 74,
@@ -3613,7 +4367,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-178"
     },
     {
      "x": 84,
@@ -3621,7 +4376,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-179"
     },
     {
      "x": 62,
@@ -3629,7 +4385,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-180"
     },
     {
      "x": 74,
@@ -3637,7 +4394,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-181"
     },
     {
      "x": 84,
@@ -3645,7 +4403,21 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_3_master:win-182"
+    }
+   ],
+   "doors": [
+    {
+     "x": 116,
+     "y": 286,
+     "w": 28,
+     "h": 57,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_3_master:door-000"
     }
    ]
   },
@@ -3660,7 +4432,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-000"
     },
     {
      "x": 18,
@@ -3668,7 +4441,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-001"
     },
     {
      "x": 154,
@@ -3676,7 +4450,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-002"
     },
     {
      "x": 33,
@@ -3684,7 +4459,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-003"
     },
     {
      "x": 138,
@@ -3692,7 +4468,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-004"
     },
     {
      "x": 49,
@@ -3700,7 +4477,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-005"
     },
     {
      "x": 122,
@@ -3708,7 +4486,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-006"
     },
     {
      "x": 65,
@@ -3716,7 +4495,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-007"
     },
     {
      "x": 110,
@@ -3724,7 +4504,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-008"
     },
     {
      "x": 81,
@@ -3732,7 +4513,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-009"
     },
     {
      "x": 170,
@@ -3740,7 +4522,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-010"
     },
     {
      "x": 18,
@@ -3748,7 +4531,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-011"
     },
     {
      "x": 154,
@@ -3756,7 +4540,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-012"
     },
     {
      "x": 33,
@@ -3764,7 +4549,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-013"
     },
     {
      "x": 138,
@@ -3772,7 +4558,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-014"
     },
     {
      "x": 49,
@@ -3780,7 +4567,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-015"
     },
     {
      "x": 122,
@@ -3788,7 +4576,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-016"
     },
     {
      "x": 65,
@@ -3796,7 +4585,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-017"
     },
     {
      "x": 110,
@@ -3804,7 +4594,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-018"
     },
     {
      "x": 81,
@@ -3812,7 +4603,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-019"
     },
     {
      "x": 170,
@@ -3820,7 +4612,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-020"
     },
     {
      "x": 18,
@@ -3828,7 +4621,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-021"
     },
     {
      "x": 154,
@@ -3836,7 +4630,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-022"
     },
     {
      "x": 33,
@@ -3844,7 +4639,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-023"
     },
     {
      "x": 138,
@@ -3852,7 +4648,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-024"
     },
     {
      "x": 49,
@@ -3860,7 +4657,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-025"
     },
     {
      "x": 122,
@@ -3868,7 +4666,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-026"
     },
     {
      "x": 65,
@@ -3876,7 +4675,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-027"
     },
     {
      "x": 110,
@@ -3884,7 +4684,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-028"
     },
     {
      "x": 81,
@@ -3892,7 +4693,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-029"
     },
     {
      "x": 170,
@@ -3900,7 +4702,8 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 47,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_4_master:win-030"
     },
     {
      "x": 18,
@@ -3908,7 +4711,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-031"
     },
     {
      "x": 160,
@@ -3916,7 +4720,8 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 39,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_4_master:win-032"
     },
     {
      "x": 33,
@@ -3924,7 +4729,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-033"
     },
     {
      "x": 49,
@@ -3932,7 +4738,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-034"
     },
     {
      "x": 122,
@@ -3940,7 +4747,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 22,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-035"
     },
     {
      "x": 65,
@@ -3948,7 +4756,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-036"
     },
     {
      "x": 110,
@@ -3956,7 +4765,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 20,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-037"
     },
     {
      "x": 81,
@@ -3964,7 +4774,21 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 20,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_4_master:win-038"
+    }
+   ],
+   "doors": [
+    {
+     "x": 138,
+     "y": 292,
+     "w": 23,
+     "h": 47,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_4_master:door-000"
     }
    ]
   },
@@ -3979,7 +4803,8 @@ window.ASSET_MANIFEST = {
      "w": 20,
      "h": 32,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-000"
     },
     {
      "x": 199,
@@ -3987,7 +4812,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 82,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-001"
     },
     {
      "x": 184,
@@ -3995,7 +4821,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 82,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-002"
     },
     {
      "x": 94,
@@ -4003,7 +4830,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 33,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-003"
     },
     {
      "x": 170,
@@ -4011,7 +4839,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 82,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-004"
     },
     {
      "x": 114,
@@ -4019,7 +4848,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 34,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-005"
     },
     {
      "x": 156,
@@ -4027,7 +4857,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 82,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-006"
     },
     {
      "x": 55,
@@ -4035,7 +4866,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 37,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-007"
     },
     {
      "x": 76,
@@ -4043,7 +4875,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 37,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-008"
     },
     {
      "x": 97,
@@ -4051,7 +4884,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 36,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-009"
     },
     {
      "x": 199,
@@ -4059,7 +4893,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 75,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-010"
     },
     {
      "x": 184,
@@ -4067,7 +4902,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 75,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-011"
     },
     {
      "x": 170,
@@ -4075,7 +4911,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 75,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-012"
     },
     {
      "x": 156,
@@ -4083,7 +4920,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 75,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-013"
     },
     {
      "x": 32,
@@ -4091,7 +4929,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 22,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_grandhotel_master:win-014"
     },
     {
      "x": 47,
@@ -4099,7 +4938,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-015"
     },
     {
      "x": 65,
@@ -4107,7 +4947,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-016"
     },
     {
      "x": 120,
@@ -4115,7 +4956,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-017"
     },
     {
      "x": 81,
@@ -4123,7 +4965,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-018"
     },
     {
      "x": 199,
@@ -4131,7 +4974,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 75,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-019"
     },
     {
      "x": 184,
@@ -4139,7 +4983,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 75,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-020"
     },
     {
      "x": 170,
@@ -4147,7 +4992,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 75,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-021"
     },
     {
      "x": 156,
@@ -4155,7 +5001,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 75,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-022"
     },
     {
      "x": 32,
@@ -4163,7 +5010,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 22,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_grandhotel_master:win-023"
     },
     {
      "x": 47,
@@ -4171,7 +5019,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-024"
     },
     {
      "x": 65,
@@ -4179,7 +5028,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-025"
     },
     {
      "x": 120,
@@ -4187,7 +5037,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-026"
     },
     {
      "x": 81,
@@ -4195,7 +5046,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-027"
     },
     {
      "x": 199,
@@ -4203,7 +5055,8 @@ window.ASSET_MANIFEST = {
      "w": 13,
      "h": 52,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-028"
     },
     {
      "x": 184,
@@ -4211,7 +5064,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 52,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-029"
     },
     {
      "x": 170,
@@ -4219,7 +5073,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 52,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-030"
     },
     {
      "x": 156,
@@ -4227,7 +5082,8 @@ window.ASSET_MANIFEST = {
      "w": 10,
      "h": 52,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-031"
     },
     {
      "x": 32,
@@ -4235,7 +5091,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 22,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_grandhotel_master:win-032"
     },
     {
      "x": 47,
@@ -4243,7 +5100,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-033"
     },
     {
      "x": 65,
@@ -4251,7 +5109,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-034"
     },
     {
      "x": 120,
@@ -4259,7 +5118,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-035"
     },
     {
      "x": 81,
@@ -4267,7 +5127,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 29,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-036"
     },
     {
      "x": 18,
@@ -4275,7 +5136,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 68,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-037"
     },
     {
      "x": 202,
@@ -4283,7 +5145,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 53,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-038"
     },
     {
      "x": 33,
@@ -4291,7 +5154,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 67,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-039"
     },
     {
      "x": 184,
@@ -4299,7 +5163,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 53,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-040"
     },
     {
      "x": 51,
@@ -4307,7 +5172,8 @@ window.ASSET_MANIFEST = {
      "w": 17,
      "h": 65,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-041"
     },
     {
      "x": 166,
@@ -4315,7 +5181,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 50,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-042"
     },
     {
      "x": 67,
@@ -4323,7 +5190,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 62,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-043"
     },
     {
      "x": 150,
@@ -4331,7 +5199,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 47,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-044"
     },
     {
      "x": 136,
@@ -4339,7 +5208,21 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 44,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_grandhotel_master:win-045"
+    }
+   ],
+   "doors": [
+    {
+     "x": 165,
+     "y": 466,
+     "w": 38,
+     "h": 68,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_grandhotel_master:door-000"
     }
    ]
   },
@@ -4354,7 +5237,8 @@ window.ASSET_MANIFEST = {
      "w": 38,
      "h": 36,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "littlecafe_master_1:win-000"
     },
     {
      "x": 9,
@@ -4362,7 +5246,21 @@ window.ASSET_MANIFEST = {
      "w": 48,
      "h": 58,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "littlecafe_master_1:win-001"
+    }
+   ],
+   "doors": [
+    {
+     "x": 63,
+     "y": 84,
+     "w": 26,
+     "h": 51,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "littlecafe_master_1:door-000"
     }
    ]
   },
@@ -4377,7 +5275,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 22,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "littlecafe_master_2:win-000"
     },
     {
      "x": 9,
@@ -4385,7 +5284,8 @@ window.ASSET_MANIFEST = {
      "w": 48,
      "h": 68,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "littlecafe_master_2:win-001"
     },
     {
      "x": 99,
@@ -4393,7 +5293,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 22,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "littlecafe_master_2:win-002"
     },
     {
      "x": 129,
@@ -4401,7 +5302,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 22,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "littlecafe_master_2:win-003"
     },
     {
      "x": 67,
@@ -4409,7 +5311,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 22,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "littlecafe_master_2:win-004"
     },
     {
      "x": 99,
@@ -4417,7 +5320,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 22,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "littlecafe_master_2:win-005"
     },
     {
      "x": 67,
@@ -4425,7 +5329,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 22,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "littlecafe_master_2:win-006"
     },
     {
      "x": 97,
@@ -4433,7 +5338,8 @@ window.ASSET_MANIFEST = {
      "w": 38,
      "h": 36,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "littlecafe_master_2:win-007"
     },
     {
      "x": 9,
@@ -4441,7 +5347,21 @@ window.ASSET_MANIFEST = {
      "w": 48,
      "h": 58,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "littlecafe_master_2:win-008"
+    }
+   ],
+   "doors": [
+    {
+     "x": 63,
+     "y": 148,
+     "w": 26,
+     "h": 51,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "littlecafe_master_2:door-000"
     }
    ]
   },
@@ -4456,7 +5376,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-000"
     },
     {
      "x": 306,
@@ -4464,7 +5385,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-001"
     },
     {
      "x": 195,
@@ -4472,7 +5394,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-002"
     },
     {
      "x": 374,
@@ -4480,7 +5403,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-003"
     },
     {
      "x": 123,
@@ -4488,7 +5412,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-004"
     },
     {
      "x": 446,
@@ -4496,7 +5421,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 35,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-005"
     },
     {
      "x": 205,
@@ -4504,7 +5430,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 25,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-006"
     },
     {
      "x": 364,
@@ -4512,7 +5439,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 25,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-007"
     },
     {
      "x": 145,
@@ -4520,7 +5448,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 25,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-008"
     },
     {
      "x": 424,
@@ -4528,7 +5457,153 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 25,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "motel_oasis_master:win-009"
+    }
+   ],
+   "doors": [
+    {
+     "x": 77,
+     "y": 250,
+     "w": 30,
+     "h": 41,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "motel_oasis_master:door-000"
+    },
+    {
+     "x": 96,
+     "y": 173,
+     "w": 21,
+     "h": 56,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "motel_oasis_master:door-001"
+    },
+    {
+     "x": 169,
+     "y": 135,
+     "w": 22,
+     "h": 60,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "motel_oasis_master:door-002"
+    },
+    {
+     "x": 237,
+     "y": 97,
+     "w": 22,
+     "h": 64,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "motel_oasis_master:door-003"
+    },
+    {
+     "x": 339,
+     "y": 109,
+     "w": 22,
+     "h": 55,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "motel_oasis_master:door-004"
+    },
+    {
+     "x": 407,
+     "y": 143,
+     "w": 23,
+     "h": 55,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "motel_oasis_master:door-005"
+    },
+    {
+     "x": 478,
+     "y": 178,
+     "w": 23,
+     "h": 55,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": false,
+     "id": "motel_oasis_master:door-006"
+    },
+    {
+     "x": 117,
+     "y": 229,
+     "w": 23,
+     "h": 48,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "motel_oasis_master:door-007"
+    },
+    {
+     "x": 175,
+     "y": 197,
+     "w": 23,
+     "h": 48,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "motel_oasis_master:door-008"
+    },
+    {
+     "x": 235,
+     "y": 165,
+     "w": 24,
+     "h": 56,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "motel_oasis_master:door-009"
+    },
+    {
+     "x": 337,
+     "y": 163,
+     "w": 24,
+     "h": 56,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "motel_oasis_master:door-010"
+    },
+    {
+     "x": 399,
+     "y": 196,
+     "w": 24,
+     "h": 56,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "motel_oasis_master:door-011"
+    },
+    {
+     "x": 454,
+     "y": 228,
+     "w": 24,
+     "h": 53,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "motel_oasis_master:door-012"
     }
    ]
   }
@@ -5020,7 +6095,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 47,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "beige_shop_1:win-000"
     },
     {
      "x": 55,
@@ -5028,7 +6104,21 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 35,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "beige_shop_1:win-001"
+    }
+   ],
+   "doors": [
+    {
+     "x": 30,
+     "y": 79,
+     "w": 24,
+     "h": 47,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "beige_shop_1:door-000"
     }
    ]
   },
@@ -5043,7 +6133,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 27,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_shop_2:win-000"
     },
     {
      "x": 56,
@@ -5051,7 +6142,8 @@ window.ASSET_MANIFEST = {
      "w": 26,
      "h": 30,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_shop_2:win-001"
     },
     {
      "x": 118,
@@ -5059,7 +6151,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 30,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_shop_2:win-002"
     },
     {
      "x": 165,
@@ -5067,9 +6160,11 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 27,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_shop_2:win-003"
     }
-   ]
+   ],
+   "doors": []
   },
   {
    "file": "assets/city/beige_shop_3.png",
@@ -5082,7 +6177,8 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 30,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_shop_3:win-000"
     },
     {
      "x": 81,
@@ -5090,7 +6186,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 31,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_shop_3:win-001"
     },
     {
      "x": 125,
@@ -5098,7 +6195,8 @@ window.ASSET_MANIFEST = {
      "w": 28,
      "h": 31,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_shop_3:win-002"
     },
     {
      "x": 175,
@@ -5106,15 +6204,18 @@ window.ASSET_MANIFEST = {
      "w": 24,
      "h": 30,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "beige_shop_3:win-003"
     }
-   ]
+   ],
+   "doors": []
   },
   {
    "file": "assets/city/beige_shop_5.png",
    "w": 218,
    "h": 165,
-   "windows": []
+   "windows": [],
+   "doors": []
   },
   {
    "file": "assets/city/green_shop_1.png",
@@ -5127,7 +6228,8 @@ window.ASSET_MANIFEST = {
      "w": 30,
      "h": 44,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_shop_1:win-000"
     },
     {
      "x": 59,
@@ -5135,7 +6237,21 @@ window.ASSET_MANIFEST = {
      "w": 26,
      "h": 43,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_shop_1:win-001"
+    }
+   ],
+   "doors": [
+    {
+     "x": 31,
+     "y": 82,
+     "w": 31,
+     "h": 64,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "green_shop_1:door-000"
     }
    ]
   },
@@ -5143,7 +6259,8 @@ window.ASSET_MANIFEST = {
    "file": "assets/city/green_shop_2.png",
    "w": 236,
    "h": 173,
-   "windows": []
+   "windows": [],
+   "doors": []
   },
   {
    "file": "assets/city/green_shop_3.png",
@@ -5156,7 +6273,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 39,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_shop_3:win-000"
     },
     {
      "x": 47,
@@ -5164,7 +6282,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 44,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_shop_3:win-001"
     },
     {
      "x": 80,
@@ -5172,7 +6291,8 @@ window.ASSET_MANIFEST = {
      "w": 26,
      "h": 39,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_shop_3:win-002"
     },
     {
      "x": 109,
@@ -5180,7 +6300,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 39,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_shop_3:win-003"
     },
     {
      "x": 145,
@@ -5188,7 +6309,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 44,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_shop_3:win-004"
     },
     {
      "x": 184,
@@ -5196,15 +6318,30 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 39,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "green_shop_3:win-005"
     }
-   ]
+   ],
+   "doors": []
   },
   {
    "file": "assets/city/brownold_shop_1.png",
    "w": 196,
    "h": 179,
-   "windows": []
+   "windows": [],
+   "doors": [
+    {
+     "x": 114,
+     "y": 115,
+     "w": 28,
+     "h": 53,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "brownold_shop_1:door-000"
+    }
+   ]
   },
   {
    "file": "assets/city/brownlight_shop_1.png",
@@ -5217,7 +6354,21 @@ window.ASSET_MANIFEST = {
      "w": 37,
      "h": 59,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "brownlight_shop_1:win-000"
+    }
+   ],
+   "doors": [
+    {
+     "x": 75,
+     "y": 64,
+     "w": 30,
+     "h": 64,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "brownlight_shop_1:door-000"
     }
    ]
   },
@@ -5232,7 +6383,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 22,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_shop_1:win-000"
     },
     {
      "x": 20,
@@ -5240,7 +6392,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 22,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_shop_1:win-001"
     },
     {
      "x": 37,
@@ -5248,7 +6401,8 @@ window.ASSET_MANIFEST = {
      "w": 8,
      "h": 16,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_shop_1:win-002"
     },
     {
      "x": 125,
@@ -5256,7 +6410,8 @@ window.ASSET_MANIFEST = {
      "w": 20,
      "h": 48,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_1_shop_1:win-003"
     },
     {
      "x": 144,
@@ -5264,7 +6419,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 23,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_shop_1:win-004"
     },
     {
      "x": 160,
@@ -5272,7 +6428,32 @@ window.ASSET_MANIFEST = {
      "w": 14,
      "h": 22,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_1_shop_1:win-005"
+    }
+   ],
+   "doors": [
+    {
+     "x": 52,
+     "y": 83,
+     "w": 28,
+     "h": 53,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_1_shop_1:door-000"
+    },
+    {
+     "x": 125,
+     "y": 68,
+     "w": 20,
+     "h": 48,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_1_shop_1:door-001"
     }
    ]
   },
@@ -5287,7 +6468,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 43,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_shop_1:win-000"
     },
     {
      "x": 49,
@@ -5295,7 +6477,8 @@ window.ASSET_MANIFEST = {
      "w": 26,
      "h": 43,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_shop_1:win-001"
     },
     {
      "x": 108,
@@ -5303,7 +6486,8 @@ window.ASSET_MANIFEST = {
      "w": 12,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_shop_1:win-002"
     },
     {
      "x": 119,
@@ -5311,7 +6495,8 @@ window.ASSET_MANIFEST = {
      "w": 15,
      "h": 29,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_2_shop_1:win-003"
     },
     {
      "x": 129,
@@ -5319,7 +6504,8 @@ window.ASSET_MANIFEST = {
      "w": 17,
      "h": 52,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_shop_1:win-004"
     },
     {
      "x": 146,
@@ -5327,7 +6513,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 52,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_shop_1:win-005"
     },
     {
      "x": 172,
@@ -5335,7 +6522,8 @@ window.ASSET_MANIFEST = {
      "w": 11,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "office_building_2_shop_1:win-006"
     },
     {
      "x": 185,
@@ -5343,7 +6531,21 @@ window.ASSET_MANIFEST = {
      "w": 7,
      "h": 17,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "office_building_2_shop_1:win-007"
+    }
+   ],
+   "doors": [
+    {
+     "x": 129,
+     "y": 82,
+     "w": 35,
+     "h": 64,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "office_building_2_shop_1:door-000"
     }
    ]
   },
@@ -5358,7 +6560,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 60,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-000"
     },
     {
      "x": 34,
@@ -5366,7 +6569,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 59,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-001"
     },
     {
      "x": 52,
@@ -5374,7 +6578,8 @@ window.ASSET_MANIFEST = {
      "w": 17,
      "h": 59,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-002"
     },
     {
      "x": 69,
@@ -5382,7 +6587,8 @@ window.ASSET_MANIFEST = {
      "w": 16,
      "h": 58,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-003"
     },
     {
      "x": 113,
@@ -5390,7 +6596,8 @@ window.ASSET_MANIFEST = {
      "w": 21,
      "h": 48,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-004"
     },
     {
      "x": 132,
@@ -5398,7 +6605,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 47,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-005"
     },
     {
      "x": 150,
@@ -5406,7 +6614,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 45,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-006"
     },
     {
      "x": 168,
@@ -5414,7 +6623,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 44,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-007"
     },
     {
      "x": 185,
@@ -5422,7 +6632,8 @@ window.ASSET_MANIFEST = {
      "w": 18,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-008"
     },
     {
      "x": 202,
@@ -5430,7 +6641,8 @@ window.ASSET_MANIFEST = {
      "w": 17,
      "h": 43,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "grandhotel_shop_1:win-009"
     },
     {
      "x": 121,
@@ -5438,7 +6650,21 @@ window.ASSET_MANIFEST = {
      "w": 22,
      "h": 26,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "grandhotel_shop_1:win-010"
+    }
+   ],
+   "doors": [
+    {
+     "x": 150,
+     "y": 102,
+     "w": 36,
+     "h": 53,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "grandhotel_shop_1:door-000"
     }
    ]
   },
@@ -5453,7 +6679,8 @@ window.ASSET_MANIFEST = {
      "w": 25,
      "h": 35,
      "shear": 0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "oldpinkhotel_shop_1:win-000"
     },
     {
      "x": 205,
@@ -5461,7 +6688,8 @@ window.ASSET_MANIFEST = {
      "w": 26,
      "h": 40,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_shop_1:win-001"
     },
     {
      "x": 228,
@@ -5469,7 +6697,32 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 40,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "oldpinkhotel_shop_1:win-002"
+    }
+   ],
+   "doors": [
+    {
+     "x": 17,
+     "y": 73,
+     "w": 25,
+     "h": 54,
+     "shear": 0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "oldpinkhotel_shop_1:door-000"
+    },
+    {
+     "x": 205,
+     "y": 128,
+     "w": 50,
+     "h": 51,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "oldpinkhotel_shop_1:door-001"
     }
    ]
   },
@@ -5484,7 +6737,8 @@ window.ASSET_MANIFEST = {
      "w": 27,
      "h": 41,
      "shear": 0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pink_hotel_shop_1:win-000"
     },
     {
      "x": 181,
@@ -5492,7 +6746,8 @@ window.ASSET_MANIFEST = {
      "w": 20,
      "h": 36,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pink_hotel_shop_1:win-001"
     },
     {
      "x": 218,
@@ -5500,7 +6755,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 40,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pink_hotel_shop_1:win-002"
     },
     {
      "x": 237,
@@ -5508,7 +6764,8 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 40,
      "shear": -0.5,
-     "occupiable": true
+     "occupiable": true,
+     "id": "pink_hotel_shop_1:win-003"
     },
     {
      "x": 280,
@@ -5516,7 +6773,21 @@ window.ASSET_MANIFEST = {
      "w": 19,
      "h": 24,
      "shear": -0.5,
-     "occupiable": false
+     "occupiable": false,
+     "id": "pink_hotel_shop_1:win-004"
+    }
+   ],
+   "doors": [
+    {
+     "x": 200,
+     "y": 117,
+     "w": 37,
+     "h": 49,
+     "shear": -0.5,
+     "kind": "door",
+     "openable": true,
+     "street": true,
+     "id": "pink_hotel_shop_1:door-000"
     }
    ]
   },
@@ -5524,7 +6795,8 @@ window.ASSET_MANIFEST = {
    "file": "assets/city/motel_oasis_shop_2.png",
    "w": 151,
    "h": 183,
-   "windows": []
+   "windows": [],
+   "doors": []
   }
  ]
 };

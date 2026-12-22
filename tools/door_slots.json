@@ -1,0 +1,675 @@
+{
+  "beige_master": [
+    {
+      "x": 44,
+      "y": 204,
+      "w": 26,
+      "h": 47,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "beige_master:door-000"
+    }
+  ],
+  "green_master": [
+    {
+      "x": 101,
+      "y": 39,
+      "w": 21,
+      "h": 45,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "green_master:door-000"
+    },
+    {
+      "x": 58,
+      "y": 273,
+      "w": 36,
+      "h": 48,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "green_master:door-001"
+    }
+  ],
+  "green_master_2": [
+    {
+      "x": 58,
+      "y": 326,
+      "w": 36,
+      "h": 53,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "green_master_2:door-000"
+    }
+  ],
+  "brownlight_master_1": [
+    {
+      "x": 80,
+      "y": 29,
+      "w": 17,
+      "h": 41,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "brownlight_master_1:door-000"
+    },
+    {
+      "x": 73,
+      "y": 127,
+      "w": 30,
+      "h": 48,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "brownlight_master_1:door-001"
+    }
+  ],
+  "brownlight_master_2": [
+    {
+      "x": 85,
+      "y": 29,
+      "w": 17,
+      "h": 41,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "brownlight_master_2:door-000"
+    },
+    {
+      "x": 73,
+      "y": 202,
+      "w": 30,
+      "h": 48,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "brownlight_master_2:door-001"
+    }
+  ],
+  "brownlight_master_3": [
+    {
+      "x": 85,
+      "y": 29,
+      "w": 17,
+      "h": 41,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "brownlight_master_3:door-000"
+    },
+    {
+      "x": 73,
+      "y": 277,
+      "w": 30,
+      "h": 48,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "brownlight_master_3:door-001"
+    }
+  ],
+  "brownold_master_1": [
+    {
+      "x": 114,
+      "y": 209,
+      "w": 28,
+      "h": 53,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "brownold_master_1:door-000"
+    }
+  ],
+  "brownold_master_2": [
+    {
+      "x": 114,
+      "y": 289,
+      "w": 28,
+      "h": 53,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "brownold_master_2:door-000"
+    }
+  ],
+  "brownold_master_3": [
+    {
+      "x": 114,
+      "y": 369,
+      "w": 28,
+      "h": 53,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "brownold_master_3:door-000"
+    }
+  ],
+  "oldpinkhotel_master_1": [
+    {
+      "x": 40,
+      "y": 148,
+      "w": 25,
+      "h": 54,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "oldpinkhotel_master_1:door-000"
+    },
+    {
+      "x": 245,
+      "y": 213,
+      "w": 41,
+      "h": 50,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "oldpinkhotel_master_1:door-001"
+    }
+  ],
+  "oldpinkhotel_master_2": [
+    {
+      "x": 117,
+      "y": 192,
+      "w": 26,
+      "h": 53,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "oldpinkhotel_master_2:door-000"
+    },
+    {
+      "x": 325,
+      "y": 263,
+      "w": 41,
+      "h": 50,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "oldpinkhotel_master_2:door-001"
+    }
+  ],
+  "oldpinkhotel_master_3": [
+    {
+      "x": 40,
+      "y": 313,
+      "w": 25,
+      "h": 54,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "oldpinkhotel_master_3:door-000"
+    },
+    {
+      "x": 245,
+      "y": 379,
+      "w": 41,
+      "h": 50,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "oldpinkhotel_master_3:door-001"
+    }
+  ],
+  "pinkhotel_master": [
+    {
+      "x": 189,
+      "y": 28,
+      "w": 14,
+      "h": 45,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "pinkhotel_master:door-000"
+    },
+    {
+      "x": 29,
+      "y": 264,
+      "w": 23,
+      "h": 45,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "pinkhotel_master:door-001"
+    },
+    {
+      "x": 183,
+      "y": 251,
+      "w": 48,
+      "h": 57,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "pinkhotel_master:door-002"
+    }
+  ],
+  "office_building_1_master": [
+    {
+      "x": 77,
+      "y": 570,
+      "w": 33,
+      "h": 51,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_1_master:door-000"
+    },
+    {
+      "x": 154,
+      "y": 553,
+      "w": 19,
+      "h": 51,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_1_master:door-001"
+    }
+  ],
+  "office_building_2_master_1": [
+    {
+      "x": 127,
+      "y": 398,
+      "w": 38,
+      "h": 61,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_2_master_1:door-000"
+    }
+  ],
+  "office_building_2_master_2": [
+    {
+      "x": 128,
+      "y": 406,
+      "w": 40,
+      "h": 56,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_2_master_2:door-000"
+    }
+  ],
+  "office_building_3_master": [
+    {
+      "x": 116,
+      "y": 286,
+      "w": 28,
+      "h": 57,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_3_master:door-000"
+    }
+  ],
+  "office_building_4_master": [
+    {
+      "x": 138,
+      "y": 292,
+      "w": 23,
+      "h": 47,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_4_master:door-000"
+    }
+  ],
+  "office_grandhotel_master": [
+    {
+      "x": 165,
+      "y": 466,
+      "w": 38,
+      "h": 68,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_grandhotel_master:door-000"
+    }
+  ],
+  "littlecafe_master_1": [
+    {
+      "x": 63,
+      "y": 84,
+      "w": 26,
+      "h": 51,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "littlecafe_master_1:door-000"
+    }
+  ],
+  "littlecafe_master_2": [
+    {
+      "x": 63,
+      "y": 148,
+      "w": 26,
+      "h": 51,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "littlecafe_master_2:door-000"
+    }
+  ],
+  "motel_oasis_master": [
+    {
+      "x": 77,
+      "y": 250,
+      "w": 30,
+      "h": 41,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "motel_oasis_master:door-000"
+    },
+    {
+      "x": 96,
+      "y": 173,
+      "w": 21,
+      "h": 56,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "motel_oasis_master:door-001"
+    },
+    {
+      "x": 169,
+      "y": 135,
+      "w": 22,
+      "h": 60,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "motel_oasis_master:door-002"
+    },
+    {
+      "x": 237,
+      "y": 97,
+      "w": 22,
+      "h": 64,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "motel_oasis_master:door-003"
+    },
+    {
+      "x": 339,
+      "y": 109,
+      "w": 22,
+      "h": 55,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "motel_oasis_master:door-004"
+    },
+    {
+      "x": 407,
+      "y": 143,
+      "w": 23,
+      "h": 55,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "motel_oasis_master:door-005"
+    },
+    {
+      "x": 478,
+      "y": 178,
+      "w": 23,
+      "h": 55,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": false,
+      "id": "motel_oasis_master:door-006"
+    },
+    {
+      "x": 117,
+      "y": 229,
+      "w": 23,
+      "h": 48,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "motel_oasis_master:door-007"
+    },
+    {
+      "x": 175,
+      "y": 197,
+      "w": 23,
+      "h": 48,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "motel_oasis_master:door-008"
+    },
+    {
+      "x": 235,
+      "y": 165,
+      "w": 24,
+      "h": 56,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "motel_oasis_master:door-009"
+    },
+    {
+      "x": 337,
+      "y": 163,
+      "w": 24,
+      "h": 56,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "motel_oasis_master:door-010"
+    },
+    {
+      "x": 399,
+      "y": 196,
+      "w": 24,
+      "h": 56,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "motel_oasis_master:door-011"
+    },
+    {
+      "x": 454,
+      "y": 228,
+      "w": 24,
+      "h": 53,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "motel_oasis_master:door-012"
+    }
+  ],
+  "beige_shop_1": [
+    {
+      "x": 30,
+      "y": 79,
+      "w": 24,
+      "h": 47,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "beige_shop_1:door-000"
+    }
+  ],
+  "beige_shop_2": [],
+  "beige_shop_3": [],
+  "beige_shop_5": [],
+  "green_shop_1": [
+    {
+      "x": 31,
+      "y": 82,
+      "w": 31,
+      "h": 64,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "green_shop_1:door-000"
+    }
+  ],
+  "green_shop_2": [],
+  "green_shop_3": [],
+  "brownold_shop_1": [
+    {
+      "x": 114,
+      "y": 115,
+      "w": 28,
+      "h": 53,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "brownold_shop_1:door-000"
+    }
+  ],
+  "brownlight_shop_1": [
+    {
+      "x": 75,
+      "y": 64,
+      "w": 30,
+      "h": 64,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "brownlight_shop_1:door-000"
+    }
+  ],
+  "office_building_1_shop_1": [
+    {
+      "x": 52,
+      "y": 83,
+      "w": 28,
+      "h": 53,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_1_shop_1:door-000"
+    },
+    {
+      "x": 125,
+      "y": 68,
+      "w": 20,
+      "h": 48,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_1_shop_1:door-001"
+    }
+  ],
+  "office_building_2_shop_1": [
+    {
+      "x": 129,
+      "y": 82,
+      "w": 35,
+      "h": 64,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "office_building_2_shop_1:door-000"
+    }
+  ],
+  "grandhotel_shop_1": [
+    {
+      "x": 150,
+      "y": 102,
+      "w": 36,
+      "h": 53,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "grandhotel_shop_1:door-000"
+    }
+  ],
+  "oldpinkhotel_shop_1": [
+    {
+      "x": 17,
+      "y": 73,
+      "w": 25,
+      "h": 54,
+      "shear": 0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "oldpinkhotel_shop_1:door-000"
+    },
+    {
+      "x": 205,
+      "y": 128,
+      "w": 50,
+      "h": 51,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "oldpinkhotel_shop_1:door-001"
+    }
+  ],
+  "pink_hotel_shop_1": [
+    {
+      "x": 200,
+      "y": 117,
+      "w": 37,
+      "h": 49,
+      "shear": -0.5,
+      "kind": "door",
+      "openable": true,
+      "street": true,
+      "id": "pink_hotel_shop_1:door-000"
+    }
+  ],
+  "motel_oasis_shop_2": []
+}

@@ -6,7 +6,8 @@
       "w": 30,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_master:win-000"
     },
     {
       "x": 84,
@@ -14,7 +15,8 @@
       "w": 30,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_master:win-001"
     },
     {
       "x": 36,
@@ -22,7 +24,8 @@
       "w": 30,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_master:win-002"
     },
     {
       "x": 84,
@@ -30,7 +33,8 @@
       "w": 30,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_master:win-003"
     },
     {
       "x": 174,
@@ -38,7 +42,8 @@
       "w": 29,
       "h": 37,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_master:win-004"
     },
     {
       "x": 130,
@@ -46,7 +51,8 @@
       "w": 29,
       "h": 37,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_master:win-005"
     },
     {
       "x": 174,
@@ -54,7 +60,8 @@
       "w": 29,
       "h": 37,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_master:win-006"
     },
     {
       "x": 130,
@@ -62,7 +69,8 @@
       "w": 29,
       "h": 37,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_master:win-007"
     }
   ],
   "green_master": [
@@ -72,7 +80,8 @@
       "w": 21,
       "h": 45,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master:win-000"
     },
     {
       "x": 68,
@@ -80,7 +89,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master:win-001"
     },
     {
       "x": 109,
@@ -88,7 +98,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master:win-002"
     },
     {
       "x": 135,
@@ -96,7 +107,8 @@
       "w": 32,
       "h": 44,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master:win-003"
     },
     {
       "x": 169,
@@ -104,7 +116,8 @@
       "w": 33,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master:win-004"
     },
     {
       "x": 208,
@@ -112,7 +125,8 @@
       "w": 21,
       "h": 44,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master:win-005"
     },
     {
       "x": 42,
@@ -120,7 +134,8 @@
       "w": 21,
       "h": 44,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master:win-006"
     },
     {
       "x": 68,
@@ -128,7 +143,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master:win-007"
     },
     {
       "x": 109,
@@ -136,7 +152,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master:win-008"
     },
     {
       "x": 135,
@@ -144,7 +161,8 @@
       "w": 32,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master:win-009"
     },
     {
       "x": 169,
@@ -152,7 +170,8 @@
       "w": 33,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master:win-010"
     },
     {
       "x": 208,
@@ -160,7 +179,8 @@
       "w": 21,
       "h": 44,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master:win-011"
     }
   ],
   "green_master_2": [
@@ -170,7 +190,8 @@
       "w": 21,
       "h": 45,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master_2:win-000"
     },
     {
       "x": 68,
@@ -178,7 +199,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-001"
     },
     {
       "x": 109,
@@ -186,7 +208,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-002"
     },
     {
       "x": 135,
@@ -194,7 +217,8 @@
       "w": 32,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-003"
     },
     {
       "x": 169,
@@ -202,7 +226,8 @@
       "w": 33,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-004"
     },
     {
       "x": 208,
@@ -210,7 +235,8 @@
       "w": 21,
       "h": 44,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master_2:win-005"
     },
     {
       "x": 42,
@@ -218,7 +244,8 @@
       "w": 21,
       "h": 45,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master_2:win-006"
     },
     {
       "x": 68,
@@ -226,7 +253,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-007"
     },
     {
       "x": 109,
@@ -234,7 +262,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-008"
     },
     {
       "x": 135,
@@ -242,7 +271,8 @@
       "w": 32,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-009"
     },
     {
       "x": 169,
@@ -250,7 +280,8 @@
       "w": 33,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-010"
     },
     {
       "x": 208,
@@ -258,7 +289,8 @@
       "w": 21,
       "h": 44,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master_2:win-011"
     },
     {
       "x": 42,
@@ -266,7 +298,8 @@
       "w": 21,
       "h": 45,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master_2:win-012"
     },
     {
       "x": 68,
@@ -274,7 +307,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-013"
     },
     {
       "x": 109,
@@ -282,7 +316,8 @@
       "w": 29,
       "h": 45,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-014"
     },
     {
       "x": 135,
@@ -290,7 +325,8 @@
       "w": 32,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-015"
     },
     {
       "x": 169,
@@ -298,7 +334,8 @@
       "w": 33,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_master_2:win-016"
     },
     {
       "x": 208,
@@ -306,7 +343,8 @@
       "w": 21,
       "h": 44,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "green_master_2:win-017"
     }
   ],
   "brownlight_master_1": [
@@ -316,7 +354,8 @@
       "w": 34,
       "h": 37,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_1:win-000"
     }
   ],
   "brownlight_master_2": [
@@ -326,7 +365,8 @@
       "w": 33,
       "h": 52,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_2:win-000"
     },
     {
       "x": 114,
@@ -334,7 +374,8 @@
       "w": 33,
       "h": 56,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_2:win-001"
     },
     {
       "x": 105,
@@ -342,7 +383,8 @@
       "w": 34,
       "h": 37,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_2:win-002"
     }
   ],
   "brownlight_master_3": [
@@ -352,7 +394,8 @@
       "w": 33,
       "h": 52,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_3:win-000"
     },
     {
       "x": 114,
@@ -360,7 +403,8 @@
       "w": 33,
       "h": 56,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_3:win-001"
     },
     {
       "x": 74,
@@ -368,7 +412,8 @@
       "w": 33,
       "h": 52,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_3:win-002"
     },
     {
       "x": 114,
@@ -376,7 +421,8 @@
       "w": 33,
       "h": 56,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_3:win-003"
     },
     {
       "x": 105,
@@ -384,7 +430,8 @@
       "w": 34,
       "h": 37,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_master_3:win-004"
     }
   ],
   "brownold_master_1": [
@@ -394,7 +441,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_1:win-000"
     },
     {
       "x": 61,
@@ -402,7 +450,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_1:win-001"
     },
     {
       "x": 121,
@@ -410,7 +459,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_1:win-002"
     },
     {
       "x": 161,
@@ -418,7 +468,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_1:win-003"
     }
   ],
   "brownold_master_2": [
@@ -428,7 +479,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_2:win-000"
     },
     {
       "x": 61,
@@ -436,7 +488,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_2:win-001"
     },
     {
       "x": 121,
@@ -444,7 +497,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_2:win-002"
     },
     {
       "x": 161,
@@ -452,7 +506,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_2:win-003"
     },
     {
       "x": 21,
@@ -460,7 +515,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_2:win-004"
     },
     {
       "x": 61,
@@ -468,7 +524,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_2:win-005"
     },
     {
       "x": 121,
@@ -476,7 +533,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_2:win-006"
     },
     {
       "x": 161,
@@ -484,7 +542,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_2:win-007"
     }
   ],
   "brownold_master_3": [
@@ -494,7 +553,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-000"
     },
     {
       "x": 61,
@@ -502,7 +562,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-001"
     },
     {
       "x": 121,
@@ -510,7 +571,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-002"
     },
     {
       "x": 161,
@@ -518,7 +580,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-003"
     },
     {
       "x": 21,
@@ -526,7 +589,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-004"
     },
     {
       "x": 61,
@@ -534,7 +598,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-005"
     },
     {
       "x": 121,
@@ -542,7 +607,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-006"
     },
     {
       "x": 161,
@@ -550,7 +616,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-007"
     },
     {
       "x": 21,
@@ -558,7 +625,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-008"
     },
     {
       "x": 61,
@@ -566,7 +634,8 @@
       "w": 27,
       "h": 54,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-009"
     },
     {
       "x": 121,
@@ -574,7 +643,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-010"
     },
     {
       "x": 161,
@@ -582,7 +652,8 @@
       "w": 28,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownold_master_3:win-011"
     }
   ],
   "oldpinkhotel_master_1": [
@@ -592,7 +663,8 @@
       "w": 22,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_1:win-000"
     },
     {
       "x": 110,
@@ -600,7 +672,8 @@
       "w": 25,
       "h": 35,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_1:win-001"
     },
     {
       "x": 185,
@@ -608,7 +681,8 @@
       "w": 24,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_1:win-002"
     },
     {
       "x": 233,
@@ -616,7 +690,8 @@
       "w": 21,
       "h": 42,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_1:win-003"
     },
     {
       "x": 293,
@@ -624,7 +699,8 @@
       "w": 24,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_1:win-004"
     },
     {
       "x": 110,
@@ -632,7 +708,8 @@
       "w": 25,
       "h": 35,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_1:win-005"
     }
   ],
   "oldpinkhotel_master_2": [
@@ -642,7 +719,8 @@
       "w": 23,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_2:win-000"
     },
     {
       "x": 188,
@@ -650,7 +728,8 @@
       "w": 25,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_2:win-001"
     },
     {
       "x": 369,
@@ -658,7 +737,8 @@
       "w": 24,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_2:win-002"
     },
     {
       "x": 117,
@@ -666,7 +746,8 @@
       "w": 23,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_2:win-003"
     },
     {
       "x": 188,
@@ -674,7 +755,8 @@
       "w": 25,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_2:win-004"
     },
     {
       "x": 265,
@@ -682,7 +764,8 @@
       "w": 24,
       "h": 36,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_2:win-005"
     },
     {
       "x": 310,
@@ -690,7 +773,8 @@
       "w": 22,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_2:win-006"
     },
     {
       "x": 369,
@@ -698,7 +782,8 @@
       "w": 24,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_2:win-007"
     },
     {
       "x": 188,
@@ -706,7 +791,8 @@
       "w": 25,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_2:win-008"
     }
   ],
   "oldpinkhotel_master_3": [
@@ -716,7 +802,8 @@
       "w": 22,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-000"
     },
     {
       "x": 42,
@@ -724,7 +811,8 @@
       "w": 22,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-001"
     },
     {
       "x": 42,
@@ -732,7 +820,8 @@
       "w": 22,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-002"
     },
     {
       "x": 42,
@@ -740,7 +829,8 @@
       "w": 22,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-003"
     },
     {
       "x": 110,
@@ -748,7 +838,8 @@
       "w": 25,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_3:win-004"
     },
     {
       "x": 110,
@@ -756,7 +847,8 @@
       "w": 25,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_3:win-005"
     },
     {
       "x": 110,
@@ -764,7 +856,8 @@
       "w": 25,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_3:win-006"
     },
     {
       "x": 110,
@@ -772,7 +865,8 @@
       "w": 25,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_3:win-007"
     },
     {
       "x": 185,
@@ -780,7 +874,8 @@
       "w": 24,
       "h": 36,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-008"
     },
     {
       "x": 185,
@@ -788,7 +883,8 @@
       "w": 24,
       "h": 36,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-009"
     },
     {
       "x": 185,
@@ -796,7 +892,8 @@
       "w": 24,
       "h": 36,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-010"
     },
     {
       "x": 185,
@@ -804,7 +901,8 @@
       "w": 24,
       "h": 36,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-011"
     },
     {
       "x": 233,
@@ -812,7 +910,8 @@
       "w": 21,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-012"
     },
     {
       "x": 233,
@@ -820,7 +919,8 @@
       "w": 21,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-013"
     },
     {
       "x": 233,
@@ -828,7 +928,8 @@
       "w": 21,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-014"
     },
     {
       "x": 233,
@@ -836,7 +937,8 @@
       "w": 21,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-015"
     },
     {
       "x": 293,
@@ -844,7 +946,8 @@
       "w": 24,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-016"
     },
     {
       "x": 293,
@@ -852,7 +955,8 @@
       "w": 24,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-017"
     },
     {
       "x": 293,
@@ -860,7 +964,8 @@
       "w": 24,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-018"
     },
     {
       "x": 293,
@@ -868,7 +973,8 @@
       "w": 24,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_master_3:win-019"
     },
     {
       "x": 110,
@@ -876,7 +982,8 @@
       "w": 25,
       "h": 36,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_master_3:win-020"
     }
   ],
   "pinkhotel_master": [
@@ -886,7 +993,8 @@
       "w": 21,
       "h": 27,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-000"
     },
     {
       "x": 13,
@@ -894,7 +1002,8 @@
       "w": 10,
       "h": 28,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "pinkhotel_master:win-001"
     },
     {
       "x": 32,
@@ -902,7 +1011,8 @@
       "w": 17,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-002"
     },
     {
       "x": 271,
@@ -910,7 +1020,8 @@
       "w": 21,
       "h": 27,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-003"
     },
     {
       "x": 147,
@@ -918,7 +1029,8 @@
       "w": 12,
       "h": 29,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "pinkhotel_master:center-upper"
     },
     {
       "x": 58,
@@ -926,7 +1038,8 @@
       "w": 18,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-005"
     },
     {
       "x": 85,
@@ -934,7 +1047,8 @@
       "w": 18,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-006"
     },
     {
       "x": 120,
@@ -942,7 +1056,8 @@
       "w": 19,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-007"
     },
     {
       "x": 13,
@@ -950,7 +1065,8 @@
       "w": 10,
       "h": 28,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "pinkhotel_master:win-008"
     },
     {
       "x": 267,
@@ -958,7 +1074,8 @@
       "w": 25,
       "h": 29,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-009"
     },
     {
       "x": 31,
@@ -966,7 +1083,8 @@
       "w": 17,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-010"
     },
     {
       "x": 147,
@@ -974,7 +1092,8 @@
       "w": 12,
       "h": 29,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "pinkhotel_master:center-lower"
     },
     {
       "x": 58,
@@ -982,7 +1101,8 @@
       "w": 18,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-012"
     },
     {
       "x": 85,
@@ -990,7 +1110,8 @@
       "w": 18,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-013"
     },
     {
       "x": 120,
@@ -998,7 +1119,8 @@
       "w": 19,
       "h": 30,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-014"
     },
     {
       "x": 231,
@@ -1006,7 +1128,8 @@
       "w": 27,
       "h": 37,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-015"
     },
     {
       "x": 174,
@@ -1014,7 +1137,8 @@
       "w": 24,
       "h": 38,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pinkhotel_master:win-016"
     },
     {
       "x": 68,
@@ -1022,7 +1146,8 @@
       "w": 20,
       "h": 29,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "pinkhotel_master:win-017"
     },
     {
       "x": 87,
@@ -1030,7 +1155,8 @@
       "w": 21,
       "h": 26,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "pinkhotel_master:win-018"
     }
   ],
   "office_building_1_master": [
@@ -1040,7 +1166,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-000"
     },
     {
       "x": 26,
@@ -1048,7 +1175,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-001"
     },
     {
       "x": 162,
@@ -1056,7 +1184,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-002"
     },
     {
       "x": 41,
@@ -1064,7 +1193,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-003"
     },
     {
       "x": 146,
@@ -1072,7 +1202,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-004"
     },
     {
       "x": 57,
@@ -1080,7 +1211,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-005"
     },
     {
       "x": 178,
@@ -1088,7 +1220,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-006"
     },
     {
       "x": 26,
@@ -1096,7 +1229,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-007"
     },
     {
       "x": 162,
@@ -1104,7 +1238,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-008"
     },
     {
       "x": 41,
@@ -1112,7 +1247,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-009"
     },
     {
       "x": 146,
@@ -1120,7 +1256,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-010"
     },
     {
       "x": 57,
@@ -1128,7 +1265,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-011"
     },
     {
       "x": 178,
@@ -1136,7 +1274,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-012"
     },
     {
       "x": 26,
@@ -1144,7 +1283,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-013"
     },
     {
       "x": 162,
@@ -1152,7 +1292,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-014"
     },
     {
       "x": 41,
@@ -1160,7 +1301,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-015"
     },
     {
       "x": 146,
@@ -1168,7 +1310,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-016"
     },
     {
       "x": 57,
@@ -1176,7 +1319,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-017"
     },
     {
       "x": 178,
@@ -1184,7 +1328,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-018"
     },
     {
       "x": 26,
@@ -1192,7 +1337,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-019"
     },
     {
       "x": 162,
@@ -1200,7 +1346,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-020"
     },
     {
       "x": 41,
@@ -1208,7 +1355,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-021"
     },
     {
       "x": 146,
@@ -1216,7 +1364,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-022"
     },
     {
       "x": 57,
@@ -1224,7 +1373,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-023"
     },
     {
       "x": 178,
@@ -1232,7 +1382,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-024"
     },
     {
       "x": 26,
@@ -1240,7 +1391,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-025"
     },
     {
       "x": 162,
@@ -1248,7 +1400,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-026"
     },
     {
       "x": 41,
@@ -1256,7 +1409,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-027"
     },
     {
       "x": 146,
@@ -1264,7 +1418,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-028"
     },
     {
       "x": 57,
@@ -1272,7 +1427,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-029"
     },
     {
       "x": 178,
@@ -1280,7 +1436,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-030"
     },
     {
       "x": 26,
@@ -1288,7 +1445,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-031"
     },
     {
       "x": 162,
@@ -1296,7 +1454,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-032"
     },
     {
       "x": 41,
@@ -1304,7 +1463,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-033"
     },
     {
       "x": 146,
@@ -1312,7 +1472,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-034"
     },
     {
       "x": 57,
@@ -1320,7 +1481,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-035"
     },
     {
       "x": 178,
@@ -1328,7 +1490,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-036"
     },
     {
       "x": 26,
@@ -1336,7 +1499,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-037"
     },
     {
       "x": 162,
@@ -1344,7 +1508,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-038"
     },
     {
       "x": 41,
@@ -1352,7 +1517,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-039"
     },
     {
       "x": 146,
@@ -1360,7 +1526,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-040"
     },
     {
       "x": 57,
@@ -1368,7 +1535,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-041"
     },
     {
       "x": 178,
@@ -1376,7 +1544,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-042"
     },
     {
       "x": 26,
@@ -1384,7 +1553,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-043"
     },
     {
       "x": 162,
@@ -1392,7 +1562,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-044"
     },
     {
       "x": 41,
@@ -1400,7 +1571,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-045"
     },
     {
       "x": 146,
@@ -1408,7 +1580,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-046"
     },
     {
       "x": 57,
@@ -1416,7 +1589,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-047"
     },
     {
       "x": 178,
@@ -1424,7 +1598,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-048"
     },
     {
       "x": 26,
@@ -1432,7 +1607,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-049"
     },
     {
       "x": 162,
@@ -1440,7 +1616,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-050"
     },
     {
       "x": 41,
@@ -1448,7 +1625,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-051"
     },
     {
       "x": 146,
@@ -1456,7 +1634,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-052"
     },
     {
       "x": 57,
@@ -1464,7 +1643,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-053"
     },
     {
       "x": 178,
@@ -1472,7 +1652,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-054"
     },
     {
       "x": 26,
@@ -1480,7 +1661,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-055"
     },
     {
       "x": 162,
@@ -1488,7 +1670,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-056"
     },
     {
       "x": 41,
@@ -1496,7 +1679,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-057"
     },
     {
       "x": 146,
@@ -1504,7 +1688,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-058"
     },
     {
       "x": 57,
@@ -1512,7 +1697,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-059"
     },
     {
       "x": 178,
@@ -1520,7 +1706,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-060"
     },
     {
       "x": 26,
@@ -1528,7 +1715,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-061"
     },
     {
       "x": 162,
@@ -1536,7 +1724,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-062"
     },
     {
       "x": 41,
@@ -1544,7 +1733,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-063"
     },
     {
       "x": 146,
@@ -1552,7 +1742,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-064"
     },
     {
       "x": 57,
@@ -1560,7 +1751,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-065"
     },
     {
       "x": 178,
@@ -1568,7 +1760,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-066"
     },
     {
       "x": 26,
@@ -1576,7 +1769,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-067"
     },
     {
       "x": 162,
@@ -1584,7 +1778,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-068"
     },
     {
       "x": 41,
@@ -1592,7 +1787,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-069"
     },
     {
       "x": 146,
@@ -1600,7 +1796,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-070"
     },
     {
       "x": 57,
@@ -1608,7 +1805,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-071"
     },
     {
       "x": 178,
@@ -1616,7 +1814,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-072"
     },
     {
       "x": 26,
@@ -1624,7 +1823,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-073"
     },
     {
       "x": 162,
@@ -1632,7 +1832,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-074"
     },
     {
       "x": 41,
@@ -1640,7 +1841,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-075"
     },
     {
       "x": 146,
@@ -1648,7 +1850,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-076"
     },
     {
       "x": 57,
@@ -1656,7 +1859,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-077"
     },
     {
       "x": 178,
@@ -1664,7 +1868,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-078"
     },
     {
       "x": 26,
@@ -1672,7 +1877,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-079"
     },
     {
       "x": 162,
@@ -1680,7 +1886,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-080"
     },
     {
       "x": 41,
@@ -1688,7 +1895,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-081"
     },
     {
       "x": 146,
@@ -1696,7 +1904,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-082"
     },
     {
       "x": 57,
@@ -1704,7 +1913,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-083"
     },
     {
       "x": 178,
@@ -1712,7 +1922,8 @@
       "w": 16,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-084"
     },
     {
       "x": 26,
@@ -1720,7 +1931,8 @@
       "w": 14,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-085"
     },
     {
       "x": 162,
@@ -1728,7 +1940,8 @@
       "w": 15,
       "h": 18,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-086"
     },
     {
       "x": 41,
@@ -1736,7 +1949,8 @@
       "w": 15,
       "h": 17,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-087"
     },
     {
       "x": 146,
@@ -1744,7 +1958,8 @@
       "w": 15,
       "h": 19,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-088"
     },
     {
       "x": 57,
@@ -1752,7 +1967,8 @@
       "w": 11,
       "h": 15,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_master:win-089"
     }
   ],
   "office_building_2_master_1": [
@@ -1762,7 +1978,8 @@
       "w": 24,
       "h": 34,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-000"
     },
     {
       "x": 145,
@@ -1770,7 +1987,8 @@
       "w": 24,
       "h": 31,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-001"
     },
     {
       "x": 60,
@@ -1778,7 +1996,8 @@
       "w": 27,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-002"
     },
     {
       "x": 107,
@@ -1786,7 +2005,8 @@
       "w": 27,
       "h": 35,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-003"
     },
     {
       "x": 25,
@@ -1794,7 +2014,8 @@
       "w": 24,
       "h": 34,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-004"
     },
     {
       "x": 145,
@@ -1802,7 +2023,8 @@
       "w": 24,
       "h": 31,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-005"
     },
     {
       "x": 60,
@@ -1810,7 +2032,8 @@
       "w": 27,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-006"
     },
     {
       "x": 107,
@@ -1818,7 +2041,8 @@
       "w": 27,
       "h": 35,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-007"
     },
     {
       "x": 25,
@@ -1826,7 +2050,8 @@
       "w": 24,
       "h": 34,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-008"
     },
     {
       "x": 145,
@@ -1834,7 +2059,8 @@
       "w": 24,
       "h": 31,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-009"
     },
     {
       "x": 60,
@@ -1842,7 +2068,8 @@
       "w": 27,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-010"
     },
     {
       "x": 107,
@@ -1850,7 +2077,8 @@
       "w": 27,
       "h": 35,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-011"
     },
     {
       "x": 13,
@@ -1858,7 +2086,8 @@
       "w": 28,
       "h": 36,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-012"
     },
     {
       "x": 153,
@@ -1866,7 +2095,8 @@
       "w": 28,
       "h": 34,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-013"
     },
     {
       "x": 52,
@@ -1874,7 +2104,8 @@
       "w": 35,
       "h": 39,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-014"
     },
     {
       "x": 107,
@@ -1882,7 +2113,8 @@
       "w": 35,
       "h": 39,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-015"
     },
     {
       "x": 13,
@@ -1890,7 +2122,8 @@
       "w": 28,
       "h": 46,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-016"
     },
     {
       "x": 128,
@@ -1898,7 +2131,8 @@
       "w": 35,
       "h": 58,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-017"
     },
     {
       "x": 52,
@@ -1906,7 +2140,8 @@
       "w": 35,
       "h": 49,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_1:win-018"
     }
   ],
   "office_building_2_master_2": [
@@ -1916,7 +2151,8 @@
       "w": 24,
       "h": 31,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-000"
     },
     {
       "x": 63,
@@ -1924,7 +2160,8 @@
       "w": 27,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-001"
     },
     {
       "x": 110,
@@ -1932,7 +2169,8 @@
       "w": 27,
       "h": 29,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-002"
     },
     {
       "x": 148,
@@ -1940,7 +2178,8 @@
       "w": 24,
       "h": 31,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-003"
     },
     {
       "x": 28,
@@ -1948,7 +2187,8 @@
       "w": 24,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-004"
     },
     {
       "x": 63,
@@ -1956,7 +2196,8 @@
       "w": 27,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-005"
     },
     {
       "x": 110,
@@ -1964,7 +2205,8 @@
       "w": 27,
       "h": 35,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-006"
     },
     {
       "x": 16,
@@ -1972,7 +2214,8 @@
       "w": 28,
       "h": 36,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-007"
     },
     {
       "x": 156,
@@ -1980,7 +2223,8 @@
       "w": 28,
       "h": 34,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-008"
     },
     {
       "x": 55,
@@ -1988,7 +2232,8 @@
       "w": 35,
       "h": 28,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-009"
     },
     {
       "x": 110,
@@ -1996,7 +2241,8 @@
       "w": 35,
       "h": 39,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-010"
     },
     {
       "x": 16,
@@ -2004,7 +2250,8 @@
       "w": 28,
       "h": 33,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-011"
     },
     {
       "x": 156,
@@ -2012,7 +2259,8 @@
       "w": 28,
       "h": 31,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-012"
     },
     {
       "x": 55,
@@ -2020,7 +2268,8 @@
       "w": 35,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-013"
     },
     {
       "x": 110,
@@ -2028,7 +2277,8 @@
       "w": 35,
       "h": 39,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-014"
     },
     {
       "x": 16,
@@ -2036,7 +2286,8 @@
       "w": 28,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-015"
     },
     {
       "x": 156,
@@ -2044,7 +2295,8 @@
       "w": 28,
       "h": 24,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_2_master_2:win-016"
     },
     {
       "x": 55,
@@ -2052,7 +2304,8 @@
       "w": 35,
       "h": 39,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-017"
     },
     {
       "x": 110,
@@ -2060,7 +2313,8 @@
       "w": 35,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_2_master_2:win-018"
     },
     {
       "x": 16,
@@ -2068,7 +2322,8 @@
       "w": 28,
       "h": 46,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-019"
     },
     {
       "x": 148,
@@ -2076,7 +2331,8 @@
       "w": 19,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-020"
     },
     {
       "x": 55,
@@ -2084,7 +2340,8 @@
       "w": 35,
       "h": 49,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-021"
     },
     {
       "x": 130,
@@ -2092,7 +2349,8 @@
       "w": 22,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_master_2:win-022"
     }
   ],
   "office_building_3_master": [
@@ -2102,7 +2360,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-000"
     },
     {
       "x": 158,
@@ -2110,7 +2369,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-001"
     },
     {
       "x": 147,
@@ -2118,7 +2378,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-002"
     },
     {
       "x": 168,
@@ -2126,7 +2387,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-003"
     },
     {
       "x": 40,
@@ -2134,7 +2396,8 @@
       "w": 14,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-004"
     },
     {
       "x": 135,
@@ -2142,7 +2405,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-005"
     },
     {
       "x": 158,
@@ -2150,7 +2414,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-006"
     },
     {
       "x": 52,
@@ -2158,7 +2423,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-007"
     },
     {
       "x": 124,
@@ -2166,7 +2432,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-008"
     },
     {
       "x": 147,
@@ -2174,7 +2441,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-009"
     },
     {
       "x": 168,
@@ -2182,7 +2450,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-010"
     },
     {
       "x": 62,
@@ -2190,7 +2459,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-011"
     },
     {
       "x": 112,
@@ -2198,7 +2468,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-012"
     },
     {
       "x": 40,
@@ -2206,7 +2477,8 @@
       "w": 14,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-013"
     },
     {
       "x": 135,
@@ -2214,7 +2486,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-014"
     },
     {
       "x": 107,
@@ -2222,7 +2495,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-015"
     },
     {
       "x": 158,
@@ -2230,7 +2504,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-016"
     },
     {
       "x": 73,
@@ -2238,7 +2513,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-017"
     },
     {
       "x": 52,
@@ -2246,7 +2522,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-018"
     },
     {
       "x": 124,
@@ -2254,7 +2531,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-019"
     },
     {
       "x": 147,
@@ -2262,7 +2540,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-020"
     },
     {
       "x": 168,
@@ -2270,7 +2549,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-021"
     },
     {
       "x": 62,
@@ -2278,7 +2558,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-022"
     },
     {
       "x": 112,
@@ -2286,7 +2567,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-023"
     },
     {
       "x": 40,
@@ -2294,7 +2576,8 @@
       "w": 14,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-024"
     },
     {
       "x": 135,
@@ -2302,7 +2585,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-025"
     },
     {
       "x": 107,
@@ -2310,7 +2594,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-026"
     },
     {
       "x": 158,
@@ -2318,7 +2603,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-027"
     },
     {
       "x": 73,
@@ -2326,7 +2612,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-028"
     },
     {
       "x": 52,
@@ -2334,7 +2621,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-029"
     },
     {
       "x": 124,
@@ -2342,7 +2630,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-030"
     },
     {
       "x": 147,
@@ -2350,7 +2639,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-031"
     },
     {
       "x": 62,
@@ -2358,7 +2648,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-032"
     },
     {
       "x": 112,
@@ -2366,7 +2657,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-033"
     },
     {
       "x": 40,
@@ -2374,7 +2666,8 @@
       "w": 14,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-034"
     },
     {
       "x": 135,
@@ -2382,7 +2675,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-035"
     },
     {
       "x": 107,
@@ -2390,7 +2684,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-036"
     },
     {
       "x": 73,
@@ -2398,7 +2693,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-037"
     },
     {
       "x": 52,
@@ -2406,7 +2702,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-038"
     },
     {
       "x": 124,
@@ -2414,7 +2711,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-039"
     },
     {
       "x": 170,
@@ -2422,7 +2720,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-040"
     },
     {
       "x": 62,
@@ -2430,7 +2729,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-041"
     },
     {
       "x": 112,
@@ -2438,7 +2738,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-042"
     },
     {
       "x": 107,
@@ -2446,7 +2747,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-043"
     },
     {
       "x": 160,
@@ -2454,7 +2756,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-044"
     },
     {
       "x": 73,
@@ -2462,7 +2765,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-045"
     },
     {
       "x": 149,
@@ -2470,7 +2774,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-046"
     },
     {
       "x": 170,
@@ -2478,7 +2783,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-047"
     },
     {
       "x": 137,
@@ -2486,7 +2792,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-048"
     },
     {
       "x": 160,
@@ -2494,7 +2801,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-049"
     },
     {
       "x": 126,
@@ -2502,7 +2810,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-050"
     },
     {
       "x": 149,
@@ -2510,7 +2819,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-051"
     },
     {
       "x": 170,
@@ -2518,7 +2828,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-052"
     },
     {
       "x": 114,
@@ -2526,7 +2837,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-053"
     },
     {
       "x": 137,
@@ -2534,7 +2846,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-054"
     },
     {
       "x": 109,
@@ -2542,7 +2855,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-055"
     },
     {
       "x": 160,
@@ -2550,7 +2864,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-056"
     },
     {
       "x": 126,
@@ -2558,7 +2873,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-057"
     },
     {
       "x": 149,
@@ -2566,7 +2882,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-058"
     },
     {
       "x": 31,
@@ -2574,7 +2891,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-059"
     },
     {
       "x": 170,
@@ -2582,7 +2900,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-060"
     },
     {
       "x": 114,
@@ -2590,7 +2909,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-061"
     },
     {
       "x": 137,
@@ -2598,7 +2918,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-062"
     },
     {
       "x": 43,
@@ -2606,7 +2927,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-063"
     },
     {
       "x": 109,
@@ -2614,7 +2936,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-064"
     },
     {
       "x": 160,
@@ -2622,7 +2945,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-065"
     },
     {
       "x": 126,
@@ -2630,7 +2954,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-066"
     },
     {
       "x": 53,
@@ -2638,7 +2963,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-067"
     },
     {
       "x": 149,
@@ -2646,7 +2972,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-068"
     },
     {
       "x": 31,
@@ -2654,7 +2981,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-069"
     },
     {
       "x": 114,
@@ -2662,7 +2990,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-070"
     },
     {
       "x": 64,
@@ -2670,7 +2999,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-071"
     },
     {
       "x": 137,
@@ -2678,7 +3008,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-072"
     },
     {
       "x": 43,
@@ -2686,7 +3017,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-073"
     },
     {
       "x": 109,
@@ -2694,7 +3026,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-074"
     },
     {
       "x": 76,
@@ -2702,7 +3035,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-075"
     },
     {
       "x": 126,
@@ -2710,7 +3044,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-076"
     },
     {
       "x": 53,
@@ -2718,7 +3053,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-077"
     },
     {
       "x": 31,
@@ -2726,7 +3062,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-078"
     },
     {
       "x": 114,
@@ -2734,7 +3071,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-079"
     },
     {
       "x": 64,
@@ -2742,7 +3080,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-080"
     },
     {
       "x": 43,
@@ -2750,7 +3089,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-081"
     },
     {
       "x": 109,
@@ -2758,7 +3098,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-082"
     },
     {
       "x": 22,
@@ -2766,7 +3107,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-083"
     },
     {
       "x": 177,
@@ -2774,7 +3116,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-084"
     },
     {
       "x": 76,
@@ -2782,7 +3125,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-085"
     },
     {
       "x": 53,
@@ -2790,7 +3134,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-086"
     },
     {
       "x": 31,
@@ -2798,7 +3143,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-087"
     },
     {
       "x": 167,
@@ -2806,7 +3152,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-088"
     },
     {
       "x": 64,
@@ -2814,7 +3161,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-089"
     },
     {
       "x": 43,
@@ -2822,7 +3170,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-090"
     },
     {
       "x": 156,
@@ -2830,7 +3179,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-091"
     },
     {
       "x": 22,
@@ -2838,7 +3188,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-092"
     },
     {
       "x": 177,
@@ -2846,7 +3197,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-093"
     },
     {
       "x": 76,
@@ -2854,7 +3206,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-094"
     },
     {
       "x": 53,
@@ -2862,7 +3215,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-095"
     },
     {
       "x": 144,
@@ -2870,7 +3224,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-096"
     },
     {
       "x": 34,
@@ -2878,7 +3233,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-097"
     },
     {
       "x": 167,
@@ -2886,7 +3242,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-098"
     },
     {
       "x": 64,
@@ -2894,7 +3251,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-099"
     },
     {
       "x": 133,
@@ -2902,7 +3260,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-100"
     },
     {
       "x": 44,
@@ -2910,7 +3269,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-101"
     },
     {
       "x": 156,
@@ -2918,7 +3278,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-102"
     },
     {
       "x": 22,
@@ -2926,7 +3287,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-103"
     },
     {
       "x": 177,
@@ -2934,7 +3296,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-104"
     },
     {
       "x": 76,
@@ -2942,7 +3305,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-105"
     },
     {
       "x": 121,
@@ -2950,7 +3314,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-106"
     },
     {
       "x": 55,
@@ -2958,7 +3323,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-107"
     },
     {
       "x": 144,
@@ -2966,7 +3332,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-108"
     },
     {
       "x": 34,
@@ -2974,7 +3341,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-109"
     },
     {
       "x": 167,
@@ -2982,7 +3350,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-110"
     },
     {
       "x": 90,
@@ -2990,7 +3359,8 @@
       "w": 14,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-111"
     },
     {
       "x": 116,
@@ -2998,7 +3368,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-112"
     },
     {
       "x": 67,
@@ -3006,7 +3377,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-113"
     },
     {
       "x": 133,
@@ -3014,7 +3386,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-114"
     },
     {
       "x": 44,
@@ -3022,7 +3395,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-115"
     },
     {
       "x": 156,
@@ -3030,7 +3404,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-116"
     },
     {
       "x": 22,
@@ -3038,7 +3413,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-117"
     },
     {
       "x": 177,
@@ -3046,7 +3422,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-118"
     },
     {
       "x": 78,
@@ -3054,7 +3431,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-119"
     },
     {
       "x": 121,
@@ -3062,7 +3440,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-120"
     },
     {
       "x": 55,
@@ -3070,7 +3449,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-121"
     },
     {
       "x": 144,
@@ -3078,7 +3458,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-122"
     },
     {
       "x": 34,
@@ -3086,7 +3467,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-123"
     },
     {
       "x": 167,
@@ -3094,7 +3476,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-124"
     },
     {
       "x": 90,
@@ -3102,7 +3485,8 @@
       "w": 14,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-125"
     },
     {
       "x": 116,
@@ -3110,7 +3494,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-126"
     },
     {
       "x": 67,
@@ -3118,7 +3503,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-127"
     },
     {
       "x": 133,
@@ -3126,7 +3512,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-128"
     },
     {
       "x": 44,
@@ -3134,7 +3521,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-129"
     },
     {
       "x": 156,
@@ -3142,7 +3530,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-130"
     },
     {
       "x": 78,
@@ -3150,7 +3539,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-131"
     },
     {
       "x": 121,
@@ -3158,7 +3548,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-132"
     },
     {
       "x": 55,
@@ -3166,7 +3557,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-133"
     },
     {
       "x": 144,
@@ -3174,7 +3566,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-134"
     },
     {
       "x": 90,
@@ -3182,7 +3575,8 @@
       "w": 14,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-135"
     },
     {
       "x": 116,
@@ -3190,7 +3584,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-136"
     },
     {
       "x": 141,
@@ -3198,7 +3593,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-137"
     },
     {
       "x": 67,
@@ -3206,7 +3602,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-138"
     },
     {
       "x": 133,
@@ -3214,7 +3611,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-139"
     },
     {
       "x": 23,
@@ -3222,7 +3620,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-140"
     },
     {
       "x": 176,
@@ -3230,7 +3629,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-141"
     },
     {
       "x": 78,
@@ -3238,7 +3638,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-142"
     },
     {
       "x": 121,
@@ -3246,7 +3647,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-143"
     },
     {
       "x": 35,
@@ -3254,7 +3656,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-144"
     },
     {
       "x": 166,
@@ -3262,7 +3665,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-145"
     },
     {
       "x": 90,
@@ -3270,7 +3674,8 @@
       "w": 14,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-146"
     },
     {
       "x": 116,
@@ -3278,7 +3683,8 @@
       "w": 7,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-147"
     },
     {
       "x": 141,
@@ -3286,7 +3692,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-148"
     },
     {
       "x": 45,
@@ -3294,7 +3701,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-149"
     },
     {
       "x": 155,
@@ -3302,7 +3710,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-150"
     },
     {
       "x": 23,
@@ -3310,7 +3719,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-151"
     },
     {
       "x": 176,
@@ -3318,7 +3728,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-152"
     },
     {
       "x": 35,
@@ -3326,7 +3737,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-153"
     },
     {
       "x": 166,
@@ -3334,7 +3746,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-154"
     },
     {
       "x": 62,
@@ -3342,7 +3755,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-155"
     },
     {
       "x": 141,
@@ -3350,7 +3764,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-156"
     },
     {
       "x": 45,
@@ -3358,7 +3773,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-157"
     },
     {
       "x": 155,
@@ -3366,7 +3782,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-158"
     },
     {
       "x": 23,
@@ -3374,7 +3791,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-159"
     },
     {
       "x": 74,
@@ -3382,7 +3800,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-160"
     },
     {
       "x": 176,
@@ -3390,7 +3809,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-161"
     },
     {
       "x": 84,
@@ -3398,7 +3818,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-162"
     },
     {
       "x": 35,
@@ -3406,7 +3827,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-163"
     },
     {
       "x": 166,
@@ -3414,7 +3836,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-164"
     },
     {
       "x": 62,
@@ -3422,7 +3845,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-165"
     },
     {
       "x": 141,
@@ -3430,7 +3854,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-166"
     },
     {
       "x": 45,
@@ -3438,7 +3863,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-167"
     },
     {
       "x": 155,
@@ -3446,7 +3872,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-168"
     },
     {
       "x": 23,
@@ -3454,7 +3881,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-169"
     },
     {
       "x": 74,
@@ -3462,7 +3890,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-170"
     },
     {
       "x": 176,
@@ -3470,7 +3899,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-171"
     },
     {
       "x": 84,
@@ -3478,7 +3908,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-172"
     },
     {
       "x": 35,
@@ -3486,7 +3917,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-173"
     },
     {
       "x": 166,
@@ -3494,7 +3926,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-174"
     },
     {
       "x": 62,
@@ -3502,7 +3935,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-175"
     },
     {
       "x": 45,
@@ -3510,7 +3944,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-176"
     },
     {
       "x": 155,
@@ -3518,7 +3953,8 @@
       "w": 14,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-177"
     },
     {
       "x": 74,
@@ -3526,7 +3962,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-178"
     },
     {
       "x": 84,
@@ -3534,7 +3971,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-179"
     },
     {
       "x": 62,
@@ -3542,7 +3980,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-180"
     },
     {
       "x": 74,
@@ -3550,7 +3989,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-181"
     },
     {
       "x": 84,
@@ -3558,7 +3998,8 @@
       "w": 13,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_3_master:win-182"
     }
   ],
   "office_building_4_master": [
@@ -3568,7 +4009,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-000"
     },
     {
       "x": 18,
@@ -3576,7 +4018,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-001"
     },
     {
       "x": 154,
@@ -3584,7 +4027,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-002"
     },
     {
       "x": 33,
@@ -3592,7 +4036,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-003"
     },
     {
       "x": 138,
@@ -3600,7 +4045,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-004"
     },
     {
       "x": 49,
@@ -3608,7 +4054,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-005"
     },
     {
       "x": 122,
@@ -3616,7 +4063,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-006"
     },
     {
       "x": 65,
@@ -3624,7 +4072,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-007"
     },
     {
       "x": 110,
@@ -3632,7 +4081,8 @@
       "w": 12,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-008"
     },
     {
       "x": 81,
@@ -3640,7 +4090,8 @@
       "w": 12,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-009"
     },
     {
       "x": 170,
@@ -3648,7 +4099,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-010"
     },
     {
       "x": 18,
@@ -3656,7 +4108,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-011"
     },
     {
       "x": 154,
@@ -3664,7 +4117,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-012"
     },
     {
       "x": 33,
@@ -3672,7 +4126,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-013"
     },
     {
       "x": 138,
@@ -3680,7 +4135,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-014"
     },
     {
       "x": 49,
@@ -3688,7 +4144,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-015"
     },
     {
       "x": 122,
@@ -3696,7 +4153,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-016"
     },
     {
       "x": 65,
@@ -3704,7 +4162,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-017"
     },
     {
       "x": 110,
@@ -3712,7 +4171,8 @@
       "w": 12,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-018"
     },
     {
       "x": 81,
@@ -3720,7 +4180,8 @@
       "w": 12,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-019"
     },
     {
       "x": 170,
@@ -3728,7 +4189,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-020"
     },
     {
       "x": 18,
@@ -3736,7 +4198,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-021"
     },
     {
       "x": 154,
@@ -3744,7 +4207,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-022"
     },
     {
       "x": 33,
@@ -3752,7 +4216,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-023"
     },
     {
       "x": 138,
@@ -3760,7 +4225,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-024"
     },
     {
       "x": 49,
@@ -3768,7 +4234,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-025"
     },
     {
       "x": 122,
@@ -3776,7 +4243,8 @@
       "w": 15,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-026"
     },
     {
       "x": 65,
@@ -3784,7 +4252,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-027"
     },
     {
       "x": 110,
@@ -3792,7 +4261,8 @@
       "w": 12,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-028"
     },
     {
       "x": 81,
@@ -3800,7 +4270,8 @@
       "w": 12,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-029"
     },
     {
       "x": 170,
@@ -3808,7 +4279,8 @@
       "w": 22,
       "h": 47,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_4_master:win-030"
     },
     {
       "x": 18,
@@ -3816,7 +4288,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-031"
     },
     {
       "x": 160,
@@ -3824,7 +4297,8 @@
       "w": 14,
       "h": 39,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_4_master:win-032"
     },
     {
       "x": 33,
@@ -3832,7 +4306,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-033"
     },
     {
       "x": 49,
@@ -3840,7 +4315,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-034"
     },
     {
       "x": 122,
@@ -3848,7 +4324,8 @@
       "w": 12,
       "h": 22,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-035"
     },
     {
       "x": 65,
@@ -3856,7 +4333,8 @@
       "w": 15,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-036"
     },
     {
       "x": 110,
@@ -3864,7 +4342,8 @@
       "w": 12,
       "h": 20,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-037"
     },
     {
       "x": 81,
@@ -3872,7 +4351,8 @@
       "w": 12,
       "h": 20,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_4_master:win-038"
     }
   ],
   "office_grandhotel_master": [
@@ -3882,7 +4362,8 @@
       "w": 20,
       "h": 32,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-000"
     },
     {
       "x": 199,
@@ -3890,7 +4371,8 @@
       "w": 13,
       "h": 82,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-001"
     },
     {
       "x": 184,
@@ -3898,7 +4380,8 @@
       "w": 10,
       "h": 82,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-002"
     },
     {
       "x": 94,
@@ -3906,7 +4389,8 @@
       "w": 21,
       "h": 33,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-003"
     },
     {
       "x": 170,
@@ -3914,7 +4398,8 @@
       "w": 10,
       "h": 82,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-004"
     },
     {
       "x": 114,
@@ -3922,7 +4407,8 @@
       "w": 21,
       "h": 34,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-005"
     },
     {
       "x": 156,
@@ -3930,7 +4416,8 @@
       "w": 10,
       "h": 82,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-006"
     },
     {
       "x": 55,
@@ -3938,7 +4425,8 @@
       "w": 21,
       "h": 37,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-007"
     },
     {
       "x": 76,
@@ -3946,7 +4434,8 @@
       "w": 21,
       "h": 37,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-008"
     },
     {
       "x": 97,
@@ -3954,7 +4443,8 @@
       "w": 21,
       "h": 36,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-009"
     },
     {
       "x": 199,
@@ -3962,7 +4452,8 @@
       "w": 13,
       "h": 75,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-010"
     },
     {
       "x": 184,
@@ -3970,7 +4461,8 @@
       "w": 10,
       "h": 75,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-011"
     },
     {
       "x": 170,
@@ -3978,7 +4470,8 @@
       "w": 10,
       "h": 75,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-012"
     },
     {
       "x": 156,
@@ -3986,7 +4479,8 @@
       "w": 10,
       "h": 75,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-013"
     },
     {
       "x": 32,
@@ -3994,7 +4488,8 @@
       "w": 15,
       "h": 22,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_grandhotel_master:win-014"
     },
     {
       "x": 47,
@@ -4002,7 +4497,8 @@
       "w": 18,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-015"
     },
     {
       "x": 65,
@@ -4010,7 +4506,8 @@
       "w": 16,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-016"
     },
     {
       "x": 120,
@@ -4018,7 +4515,8 @@
       "w": 16,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-017"
     },
     {
       "x": 81,
@@ -4026,7 +4524,8 @@
       "w": 18,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-018"
     },
     {
       "x": 199,
@@ -4034,7 +4533,8 @@
       "w": 13,
       "h": 75,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-019"
     },
     {
       "x": 184,
@@ -4042,7 +4542,8 @@
       "w": 10,
       "h": 75,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-020"
     },
     {
       "x": 170,
@@ -4050,7 +4551,8 @@
       "w": 10,
       "h": 75,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-021"
     },
     {
       "x": 156,
@@ -4058,7 +4560,8 @@
       "w": 10,
       "h": 75,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-022"
     },
     {
       "x": 32,
@@ -4066,7 +4569,8 @@
       "w": 15,
       "h": 22,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_grandhotel_master:win-023"
     },
     {
       "x": 47,
@@ -4074,7 +4578,8 @@
       "w": 18,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-024"
     },
     {
       "x": 65,
@@ -4082,7 +4587,8 @@
       "w": 16,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-025"
     },
     {
       "x": 120,
@@ -4090,7 +4596,8 @@
       "w": 16,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-026"
     },
     {
       "x": 81,
@@ -4098,7 +4605,8 @@
       "w": 18,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-027"
     },
     {
       "x": 199,
@@ -4106,7 +4614,8 @@
       "w": 13,
       "h": 52,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-028"
     },
     {
       "x": 184,
@@ -4114,7 +4623,8 @@
       "w": 10,
       "h": 52,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-029"
     },
     {
       "x": 170,
@@ -4122,7 +4632,8 @@
       "w": 10,
       "h": 52,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-030"
     },
     {
       "x": 156,
@@ -4130,7 +4641,8 @@
       "w": 10,
       "h": 52,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-031"
     },
     {
       "x": 32,
@@ -4138,7 +4650,8 @@
       "w": 15,
       "h": 22,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_grandhotel_master:win-032"
     },
     {
       "x": 47,
@@ -4146,7 +4659,8 @@
       "w": 18,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-033"
     },
     {
       "x": 65,
@@ -4154,7 +4668,8 @@
       "w": 16,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-034"
     },
     {
       "x": 120,
@@ -4162,7 +4677,8 @@
       "w": 16,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-035"
     },
     {
       "x": 81,
@@ -4170,7 +4686,8 @@
       "w": 18,
       "h": 29,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-036"
     },
     {
       "x": 18,
@@ -4178,7 +4695,8 @@
       "w": 15,
       "h": 68,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-037"
     },
     {
       "x": 202,
@@ -4186,7 +4704,8 @@
       "w": 16,
       "h": 53,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-038"
     },
     {
       "x": 33,
@@ -4194,7 +4713,8 @@
       "w": 18,
       "h": 67,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-039"
     },
     {
       "x": 184,
@@ -4202,7 +4722,8 @@
       "w": 18,
       "h": 53,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-040"
     },
     {
       "x": 51,
@@ -4210,7 +4731,8 @@
       "w": 17,
       "h": 65,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-041"
     },
     {
       "x": 166,
@@ -4218,7 +4740,8 @@
       "w": 19,
       "h": 50,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-042"
     },
     {
       "x": 67,
@@ -4226,7 +4749,8 @@
       "w": 16,
       "h": 62,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-043"
     },
     {
       "x": 150,
@@ -4234,7 +4758,8 @@
       "w": 18,
       "h": 47,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-044"
     },
     {
       "x": 136,
@@ -4242,7 +4767,8 @@
       "w": 15,
       "h": 44,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_grandhotel_master:win-045"
     }
   ],
   "littlecafe_master_1": [
@@ -4252,7 +4778,8 @@
       "w": 38,
       "h": 36,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "littlecafe_master_1:win-000"
     },
     {
       "x": 9,
@@ -4260,7 +4787,8 @@
       "w": 48,
       "h": 58,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "littlecafe_master_1:win-001"
     }
   ],
   "littlecafe_master_2": [
@@ -4270,7 +4798,8 @@
       "w": 19,
       "h": 22,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "littlecafe_master_2:win-000"
     },
     {
       "x": 9,
@@ -4278,7 +4807,8 @@
       "w": 48,
       "h": 68,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "littlecafe_master_2:win-001"
     },
     {
       "x": 99,
@@ -4286,7 +4816,8 @@
       "w": 19,
       "h": 22,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "littlecafe_master_2:win-002"
     },
     {
       "x": 129,
@@ -4294,7 +4825,8 @@
       "w": 19,
       "h": 22,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "littlecafe_master_2:win-003"
     },
     {
       "x": 67,
@@ -4302,7 +4834,8 @@
       "w": 19,
       "h": 22,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "littlecafe_master_2:win-004"
     },
     {
       "x": 99,
@@ -4310,7 +4843,8 @@
       "w": 19,
       "h": 22,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "littlecafe_master_2:win-005"
     },
     {
       "x": 67,
@@ -4318,7 +4852,8 @@
       "w": 19,
       "h": 22,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "littlecafe_master_2:win-006"
     },
     {
       "x": 97,
@@ -4326,7 +4861,8 @@
       "w": 38,
       "h": 36,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "littlecafe_master_2:win-007"
     },
     {
       "x": 9,
@@ -4334,7 +4870,8 @@
       "w": 48,
       "h": 58,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "littlecafe_master_2:win-008"
     }
   ],
   "motel_oasis_master": [
@@ -4344,7 +4881,8 @@
       "w": 27,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-000"
     },
     {
       "x": 306,
@@ -4352,7 +4890,8 @@
       "w": 27,
       "h": 35,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-001"
     },
     {
       "x": 195,
@@ -4360,7 +4899,8 @@
       "w": 27,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-002"
     },
     {
       "x": 374,
@@ -4368,7 +4908,8 @@
       "w": 27,
       "h": 35,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-003"
     },
     {
       "x": 123,
@@ -4376,7 +4917,8 @@
       "w": 27,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-004"
     },
     {
       "x": 446,
@@ -4384,7 +4926,8 @@
       "w": 27,
       "h": 35,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-005"
     },
     {
       "x": 205,
@@ -4392,7 +4935,8 @@
       "w": 27,
       "h": 25,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-006"
     },
     {
       "x": 364,
@@ -4400,7 +4944,8 @@
       "w": 27,
       "h": 25,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-007"
     },
     {
       "x": 145,
@@ -4408,7 +4953,8 @@
       "w": 27,
       "h": 25,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-008"
     },
     {
       "x": 424,
@@ -4416,7 +4962,8 @@
       "w": 27,
       "h": 25,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "motel_oasis_master:win-009"
     }
   ],
   "beige_shop_1": [
@@ -4426,7 +4973,8 @@
       "w": 24,
       "h": 47,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "beige_shop_1:win-000"
     },
     {
       "x": 55,
@@ -4434,7 +4982,8 @@
       "w": 25,
       "h": 35,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "beige_shop_1:win-001"
     }
   ],
   "beige_shop_2": [
@@ -4444,7 +4993,8 @@
       "w": 21,
       "h": 27,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_shop_2:win-000"
     },
     {
       "x": 56,
@@ -4452,7 +5002,8 @@
       "w": 26,
       "h": 30,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_shop_2:win-001"
     },
     {
       "x": 118,
@@ -4460,7 +5011,8 @@
       "w": 27,
       "h": 30,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_shop_2:win-002"
     },
     {
       "x": 165,
@@ -4468,7 +5020,8 @@
       "w": 21,
       "h": 27,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_shop_2:win-003"
     }
   ],
   "beige_shop_3": [
@@ -4478,7 +5031,8 @@
       "w": 24,
       "h": 30,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_shop_3:win-000"
     },
     {
       "x": 81,
@@ -4486,7 +5040,8 @@
       "w": 27,
       "h": 31,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_shop_3:win-001"
     },
     {
       "x": 125,
@@ -4494,7 +5049,8 @@
       "w": 28,
       "h": 31,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_shop_3:win-002"
     },
     {
       "x": 175,
@@ -4502,7 +5058,8 @@
       "w": 24,
       "h": 30,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "beige_shop_3:win-003"
     }
   ],
   "beige_shop_5": [],
@@ -4513,7 +5070,8 @@
       "w": 30,
       "h": 44,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_shop_1:win-000"
     },
     {
       "x": 59,
@@ -4521,7 +5079,8 @@
       "w": 26,
       "h": 43,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_shop_1:win-001"
     }
   ],
   "green_shop_2": [],
@@ -4532,7 +5091,8 @@
       "w": 25,
       "h": 39,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_shop_3:win-000"
     },
     {
       "x": 47,
@@ -4540,7 +5100,8 @@
       "w": 25,
       "h": 44,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_shop_3:win-001"
     },
     {
       "x": 80,
@@ -4548,7 +5109,8 @@
       "w": 26,
       "h": 39,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_shop_3:win-002"
     },
     {
       "x": 109,
@@ -4556,7 +5118,8 @@
       "w": 27,
       "h": 39,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_shop_3:win-003"
     },
     {
       "x": 145,
@@ -4564,7 +5127,8 @@
       "w": 27,
       "h": 44,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_shop_3:win-004"
     },
     {
       "x": 184,
@@ -4572,7 +5136,8 @@
       "w": 22,
       "h": 39,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "green_shop_3:win-005"
     }
   ],
   "brownold_shop_1": [],
@@ -4583,7 +5148,8 @@
       "w": 37,
       "h": 59,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "brownlight_shop_1:win-000"
     }
   ],
   "office_building_1_shop_1": [
@@ -4593,7 +5159,8 @@
       "w": 19,
       "h": 22,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_shop_1:win-000"
     },
     {
       "x": 20,
@@ -4601,7 +5168,8 @@
       "w": 18,
       "h": 22,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_shop_1:win-001"
     },
     {
       "x": 37,
@@ -4609,7 +5177,8 @@
       "w": 8,
       "h": 16,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_shop_1:win-002"
     },
     {
       "x": 125,
@@ -4617,7 +5186,8 @@
       "w": 20,
       "h": 48,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_1_shop_1:win-003"
     },
     {
       "x": 144,
@@ -4625,7 +5195,8 @@
       "w": 18,
       "h": 23,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_shop_1:win-004"
     },
     {
       "x": 160,
@@ -4633,7 +5204,8 @@
       "w": 14,
       "h": 22,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_1_shop_1:win-005"
     }
   ],
   "office_building_2_shop_1": [
@@ -4643,7 +5215,8 @@
       "w": 25,
       "h": 43,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_shop_1:win-000"
     },
     {
       "x": 49,
@@ -4651,7 +5224,8 @@
       "w": 26,
       "h": 43,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_shop_1:win-001"
     },
     {
       "x": 108,
@@ -4659,7 +5233,8 @@
       "w": 12,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_shop_1:win-002"
     },
     {
       "x": 119,
@@ -4667,7 +5242,8 @@
       "w": 15,
       "h": 29,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_2_shop_1:win-003"
     },
     {
       "x": 129,
@@ -4675,7 +5251,8 @@
       "w": 17,
       "h": 52,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_shop_1:win-004"
     },
     {
       "x": 146,
@@ -4683,7 +5260,8 @@
       "w": 18,
       "h": 52,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_shop_1:win-005"
     },
     {
       "x": 172,
@@ -4691,7 +5269,8 @@
       "w": 11,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "office_building_2_shop_1:win-006"
     },
     {
       "x": 185,
@@ -4699,7 +5278,8 @@
       "w": 7,
       "h": 17,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "office_building_2_shop_1:win-007"
     }
   ],
   "grandhotel_shop_1": [
@@ -4709,7 +5289,8 @@
       "w": 16,
       "h": 60,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-000"
     },
     {
       "x": 34,
@@ -4717,7 +5298,8 @@
       "w": 18,
       "h": 59,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-001"
     },
     {
       "x": 52,
@@ -4725,7 +5307,8 @@
       "w": 17,
       "h": 59,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-002"
     },
     {
       "x": 69,
@@ -4733,7 +5316,8 @@
       "w": 16,
       "h": 58,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-003"
     },
     {
       "x": 113,
@@ -4741,7 +5325,8 @@
       "w": 21,
       "h": 48,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-004"
     },
     {
       "x": 132,
@@ -4749,7 +5334,8 @@
       "w": 19,
       "h": 47,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-005"
     },
     {
       "x": 150,
@@ -4757,7 +5343,8 @@
       "w": 19,
       "h": 45,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-006"
     },
     {
       "x": 168,
@@ -4765,7 +5352,8 @@
       "w": 18,
       "h": 44,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-007"
     },
     {
       "x": 185,
@@ -4773,7 +5361,8 @@
       "w": 18,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-008"
     },
     {
       "x": 202,
@@ -4781,7 +5370,8 @@
       "w": 17,
       "h": 43,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "grandhotel_shop_1:win-009"
     },
     {
       "x": 121,
@@ -4789,7 +5379,8 @@
       "w": 22,
       "h": 26,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "grandhotel_shop_1:win-010"
     }
   ],
   "oldpinkhotel_shop_1": [
@@ -4799,7 +5390,8 @@
       "w": 25,
       "h": 35,
       "shear": 0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "oldpinkhotel_shop_1:win-000"
     },
     {
       "x": 205,
@@ -4807,7 +5399,8 @@
       "w": 26,
       "h": 40,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_shop_1:win-001"
     },
     {
       "x": 228,
@@ -4815,7 +5408,8 @@
       "w": 27,
       "h": 40,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "oldpinkhotel_shop_1:win-002"
     }
   ],
   "pink_hotel_shop_1": [
@@ -4825,7 +5419,8 @@
       "w": 27,
       "h": 41,
       "shear": 0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pink_hotel_shop_1:win-000"
     },
     {
       "x": 181,
@@ -4833,7 +5428,8 @@
       "w": 20,
       "h": 36,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pink_hotel_shop_1:win-001"
     },
     {
       "x": 218,
@@ -4841,7 +5437,8 @@
       "w": 19,
       "h": 40,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pink_hotel_shop_1:win-002"
     },
     {
       "x": 237,
@@ -4849,7 +5446,8 @@
       "w": 19,
       "h": 40,
       "shear": -0.5,
-      "occupiable": true
+      "occupiable": true,
+      "id": "pink_hotel_shop_1:win-003"
     },
     {
       "x": 280,
@@ -4857,7 +5455,8 @@
       "w": 19,
       "h": 24,
       "shear": -0.5,
-      "occupiable": false
+      "occupiable": false,
+      "id": "pink_hotel_shop_1:win-004"
     }
   ],
   "motel_oasis_shop_2": []

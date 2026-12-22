@@ -59,6 +59,13 @@ WINDOW_SLOTS = {}
 if os.path.exists("tools/window_slots.json"):
     with open("tools/window_slots.json") as f:
         WINDOW_SLOTS = json.load(f)
+DOOR_SLOTS = {}
+if os.path.exists("tools/door_slots.json"):
+    with open("tools/door_slots.json") as f:
+        DOOR_SLOTS = json.load(f)
+
+def doors_for(out):
+    return DOOR_SLOTS.get(out, [])
 
 def windows_for(out, im, legacy_limit=None):
     if out in WINDOW_SLOTS:
@@ -127,7 +134,7 @@ for name in BUILDINGS:
     out = name.replace("PHC_", "").lower()
     im.save(f"{OUT}/city/{out}.png")
     manifest["buildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height,
-                                  "windows": windows_for(out, im)})
+                                  "windows": windows_for(out, im), "doors": doors_for(out)})
 
 
 # ---- 2b. Low-rise shop buildings ("Base" series are whole small buildings) ----
@@ -147,7 +154,7 @@ for name in SMALLS:
     out = name.replace("PHC_", "").replace("_Building_Base", "_Shop").replace("_Base", "_Shop").lower()
     im.save(f"{OUT}/city/{out}.png")
     manifest["smallBuildings"].append({"file": f"assets/city/{out}.png", "w": im.width, "h": im.height,
-                                  "windows": windows_for(out, im, legacy_limit=2)})
+                                  "windows": windows_for(out, im, legacy_limit=2), "doors": doors_for(out)})
 
 # ---- 3. Props: small standalone sprites (trim only) ----
 PROPS = ["Tree_1", "Street_Light_1", "Street_Light_2", "Hydrant_1", "Bench_Wooden",

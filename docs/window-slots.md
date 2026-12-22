@@ -4,7 +4,7 @@
 37 building sprites: 599 visible windows, of which 226 are large enough to hold
 a person. Empty lists are intentional for windowless assets.
 
-Each slot stores `x`, `y`, `w`, `h`, `shear`, and `occupiable`. The coordinates
+Each slot stores a stable `id`, `x`, `y`, `w`, `h`, `shear`, and `occupiable`. The coordinates
 are the axis-aligned bounds of the actual window in the trimmed source PNG.
 `tools/prep_assets.py` copies them into `js/assets-manifest.js`; do not hand-edit
 the generated manifest.

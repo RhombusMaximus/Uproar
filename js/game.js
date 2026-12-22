@@ -345,8 +345,9 @@
             for (let col = 0; col < colsPerFace; col++)
               windows.push({ face, row, col, floors, occ: Math.random() < 0.42, eaten: false });
       }
+      const doors = (info.doors || []).map(sl => window.UproarWindows.fromSource(sl, img, s, Math.random));
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
-        fallT: 0, roofH, windows,
+        fallT: 0, roofH, windows, doors,
         // canonical anchor: the bottom/front vertex (SE corner) — same point the
         // draw/rubble/occlusion systems already use. Keeping cx/cy here means
         // hit math, particle spawn, rubble ellipse, and culling all line up
@@ -390,9 +391,10 @@
     }
   }
 
-  function spawnPed(anywhere) {
+  function spawnPed(anywhere, at) {
     let i, j, t = 0;
-    do { i = Math.random() * GRID_W; j = Math.random() * GRID_H; }
+    if (at) { i = at.i; j = at.j; }
+    else do { i = Math.random() * GRID_W; j = Math.random() * GRID_H; }
     while (insideBuilding(i, j) && ++t < 30);
     const useVariant = PED_VARIANTS.length && Math.random() < 0.65;
     peds.push({ i, j, dir: (Math.random() * 8) | 0, animT: 0, state: 'wander',
@@ -1250,6 +1252,32 @@
   function windowScreenPos(b, w, facePx, camx, camy) {
     return window.UproarWindows.screenPos(b, w, camx, camy, iso);
   }
+  function drawDoors(b, bx, by) {
+    for (const d of b.doors || []) {
+      const ww = d.w, hh = d.h;
+      ctx.save();
+      ctx.translate(bx + d.dx, by + d.dy);
+      ctx.transform(1, d.shear, 0, 1, 0, 0);
+      ctx.beginPath();ctx.rect(-ww / 2, -hh / 2, ww, hh);ctx.clip();
+      ctx.fillStyle = '#10151b';
+      ctx.fillRect(-ww / 2, -hh / 2, ww, hh);
+      const leaf = window.UproarWindows.doorLeafBox(d);
+      ctx.fillStyle = window.UproarWindows.hashId(d.id) % 2 ? '#4c392b' : '#354d58';
+      ctx.fillRect(leaf.x, leaf.y, leaf.w, leaf.h);
+      ctx.strokeStyle = 'rgba(190,205,190,0.65)';
+      ctx.strokeRect(leaf.x, leaf.y, leaf.w, leaf.h);
+      ctx.fillStyle = '#d7c36a';
+      ctx.fillRect(leaf.x + leaf.w * 0.72, leaf.y + leaf.h * 0.5, 1.5, 1.5);
+      ctx.restore();
+      ctx.save();
+      ctx.translate(bx + d.dx, by + d.dy);
+      ctx.transform(1, d.shear, 0, 1, 0, 0);
+      ctx.strokeStyle = 'rgba(15,13,18,0.85)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(-ww / 2, -hh / 2, ww, hh);
+      ctx.restore();
+    }
+  }
 
 
   function drawBuilding(b) {
@@ -1277,8 +1305,8 @@
       const artSlots = b.windows.length && b.windows[0].dx !== undefined;
       for (const [wi, w] of b.windows.entries()) {
         if (w.none) continue;
-        const pixIndex = WINDOW_PEDS.length ?
-          Math.abs((b.imgIndex * 13 + wi * 7 + (w.face === 'E' ? 1 : 0)) % WINDOW_PEDS.length) : -1;
+        const stableHash = window.UproarWindows.hashId(w.id || b.imgIndex + ':' + wi);
+        const pixIndex = WINDOW_PEDS.length ? stableHash % WINDOW_PEDS.length : -1;
         const pixPed = pixIndex >= 0 ? AssetLib.images[WINDOW_PEDS[pixIndex]] : null;
         const ped = pixPed && pixPed.width > 0 ? pixPed : AssetLib.images['ch_Idle_0_0'];
         const p = artSlots ? { x: bx + w.dx, y: by + w.dy } : windowScreenPos(b, w, 64, cam.x, cam.y);
@@ -1286,7 +1314,7 @@
         const ww = artSlots ? (w.w || 14) : 12 * sc;
         const hh = artSlots ? (w.h || 15) : 14 * sc;
         const damage = 1 - b.hp / b.maxHp;
-        const fire = damage > 0.3 && wi % 3 === 0;
+        const fire = damage > 0.3 && stableHash % 3 === 0;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.transform(1, artSlots ? w.shear : w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
@@ -1313,7 +1341,7 @@
         ctx.lineTo(ww * 0.15, sashY + sashH * 0.55);
         ctx.stroke();
         if (fire) {
-          ctx.fillStyle = `rgba(255,105,35,${0.5 + Math.sin(state.time * 11 + wi) * 0.18})`;
+          ctx.fillStyle = `rgba(255,105,35,${0.5 + Math.sin(state.time * 11 + stableHash % 100) * 0.18})`;
           ctx.fillRect(-ww / 2, -hh / 2, ww, hh);
         }
         ctx.restore();
@@ -1326,6 +1354,7 @@
         ctx.restore();
       }
     }
+    drawDoors(b, bx, by);
     // crackage overlay
     if (!b.dead && b.hp < b.maxHp * 0.7) {
       const dmg = 1 - b.hp / b.maxHp;
@@ -1487,6 +1516,21 @@
         }
         window.UproarWindows.setWindowOpen(w, open);
         window.UproarWindows.advanceWindow(w, dt);
+      }
+      for (const d of b.doors || []) {
+        const at = window.UproarWindows.doorApproach(b, d);
+        const nearMonster = m && (d.street ? Math.hypot(m.i - at.i, m.j - at.j) < 1.15
+          : m.b === b && (m.on === 'roof' || m.on === 'climb'));
+        const nearPed = d.street && peds.some(p => p.state !== 'dead' && Math.hypot(p.i - at.i, p.j - at.j) < 0.55);
+        window.UproarWindows.setWindowOpen(d, nearMonster || nearPed);
+        window.UproarWindows.advanceWindow(d, dt);
+        d.cycleT -= dt;
+        if (d.street && d.cycleT <= 0) {
+          const entering = peds.findIndex(p => p.state !== 'dead' && Math.hypot(p.i - at.i, p.j - at.j) < 0.5);
+          if (entering >= 0) { peds.splice(entering, 1); d.entered++; } // enter through the open doorway
+          else if (peds.length < 24) { spawnPed(false, at); d.exited++; } // step back out
+          d.cycleT = 6 + window.UproarWindows.hashId(d.id) % 180 / 60;
+        }
       }
     }
   }

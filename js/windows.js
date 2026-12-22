@@ -10,9 +10,11 @@
     const dy = custom ? (sl.y + sl.h / 2 - img.height) * scale : -(1 - sl.ny) * img.height * scale;
     const occupiable = custom ? !!sl.occupiable && h >= 8 : true;
     const openable = custom ? (sl.openable !== undefined ? !!sl.openable : !!sl.occupiable) : true;
-    return { id: sl.id || null, dx, dy, v: Math.abs(dy), w, h,
+    return { id: sl.id || null, kind: sl.kind || 'window', street: sl.street !== false, dx, dy, v: Math.abs(dy), w, h,
       shear: custom ? sl.shear : dx < 0 ? 0.5 : -0.5,
       occupiable, openable, openAmount: 0, targetOpen: 0,
+      cycleT: sl.kind === 'door' ? 2 + hashId(sl.id) % 180 / 60 : 0,
+      entered: 0, exited: 0,
       occ: occupiable && random() < 0.45, eaten: false };
   }
 
@@ -53,5 +55,22 @@
     return w.openAmount;
   }
 
-  window.UproarWindows = { fromSource, occupantBox, screenPos, setWindowOpen, advanceWindow };
+  function doorLeafBox(w) {
+    return { x: -w.w / 2 - (w.openAmount || 0) * w.w * 0.8,
+      y: -w.h / 2, w: w.w, h: w.h };
+  }
+
+  function hashId(id) {
+    let h = 2166136261;
+    for (const ch of String(id || '')) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+    return h >>> 0;
+  }
+
+  function doorApproach(b, d) {
+    const along = Math.abs(d.dx) / 64;
+    if (d.shear > 0) return { i: b.bx + b.fw - along, j: b.by + b.fh + 0.45 };
+    return { i: b.bx + b.fw + 0.45, j: b.by + b.fh - along };
+  }
+
+  window.UproarWindows = { fromSource, occupantBox, screenPos, setWindowOpen, advanceWindow, doorLeafBox, hashId, doorApproach };
 })();

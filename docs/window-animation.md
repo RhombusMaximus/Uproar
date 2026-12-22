@@ -11,7 +11,8 @@ runtime slice uses in-plane sliding sashes rather than hinged projection.
   windows and procedural fallback windows. Fixed small panes stay closed.
 - `openAmount`: continuous 0..1 sash travel.
 - `targetOpen`: requested endpoint, independent of occupancy, damage and fire.
-- `id`: optional stable source identity for later saved-state/reference work.
+- `id`: stable stored source identity used for occupant choice, fire selection,
+  reference fixtures and reorder-safe behavior.
 
 `setWindowOpen` rejects fixed panes. `advanceWindow` runs on simulation time,
 never render time: opening takes 18 ticks and closing 24 ticks at 60 Hz.
