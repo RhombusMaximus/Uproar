@@ -43,6 +43,8 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - `tools/verify_frames.py` — prints measured frame grids of source sheets
 - `tools/test_iso.js` — dependency-free isometric math regression checks (`node tools/test_iso.js`)
 - `tools/test_geometry.js` — building-placement and civilian-animation invariants (`node tools/test_geometry.js`)
+- `tools/test_windows.js` — all 604 per-asset window transforms, occupancy gates and occupant fit (`node tools/test_windows.js`)
+- `tools/window_slots.json` — hand-reviewed source-pixel window rectangles; see `docs/window-slots.md`
 
 ## Known simplifications (next iteration backlog)
 

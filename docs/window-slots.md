@@ -9,7 +9,8 @@ are the axis-aligned bounds of the actual window in the trimmed source PNG.
 `tools/prep_assets.py` copies them into `js/assets-manifest.js`; do not hand-edit
 the generated manifest.
 
-At runtime, the placeholder center is the source rectangle center. The drawn
+At runtime, `js/windows.js` owns source-slot conversion, shared screen positions,
+and occupant fitting. The placeholder center is the source rectangle center. The drawn
 rectangle's vertical size subtracts `abs(shear) * width` before applying the
 canvas shear, so the resulting parallelogram has the source artwork's original
 axis-aligned bounds instead of becoming taller than the real window.

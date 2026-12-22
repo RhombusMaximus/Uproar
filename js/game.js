@@ -335,15 +335,7 @@
       const windows = [];
       if (info.windows && info.windows.length) {
         for (const sl of info.windows) {
-          const custom = sl.x !== undefined;
-          const sw = custom ? sl.w * s : 14;
-          const sh = custom ? Math.max(2, sl.h - Math.abs(sl.shear) * sl.w) * s : 15;
-          const dx = custom ? (sl.x + sl.w / 2 - img.width / 2) * s : (sl.nx - 0.5) * img.width * s;
-          const dy = custom ? (sl.y + sl.h / 2 - img.height) * s : -(1 - sl.ny) * img.height * s;
-          const occupiable = custom ? !!sl.occupiable && sh >= 8 : true;
-          windows.push({ dx, dy, v: Math.abs(dy), w: sw, h: sh,
-            shear: custom ? sl.shear : dx < 0 ? 0.5 : -0.5,
-            occupiable, occ: occupiable && Math.random() < 0.45, eaten: false });
+          windows.push(window.UproarWindows.fromSource(sl, img, s, Math.random));
         }
       } else if (!small) {
         const floors = Math.max(1, Math.min(6, Math.round((img.height * s * 0.6) / 44)));
@@ -1254,24 +1246,9 @@
     ctx.restore();
   }
 
-  // iso window geometry: window center, screen height v for climb-eat, per face
+  // Shared screen geometry for rendering, climb-eating, and punch-smashing.
   function windowScreenPos(b, w, facePx, camx, camy) {
-    // base: the drawn south corner vertex of the footprint
-    const sx = isoX(b.bx + b.fw, b.by + b.fh) - camx;
-    const sy = isoY(b.bx + b.fw, b.by + b.fh) - camy;
-    if (w.dx !== undefined) { // per-asset art slot: stored offset from vertex
-      return { x: sx + w.dx, y: sy + w.dy, v: w.v, rowH: w.h || 20 };
-    }
-    // face length = the actual footprint edge in screen px, so windows never
-    // walk past the corner into the street
-    const faceLen = (w.face === 'S' ? b.fw : b.fh) * 64 * 0.8;
-    const step = faceLen / Math.max(1, w.cols || 4);
-    const along = (w.col + 0.5) * step;
-    const dirX = w.face === 'S' ? -1 : 1;
-    const rowH = Math.max(26, (b.roofH * 0.55) / Math.max(1, w.floors));
-    const wx = sx + dirX * along;
-    const wy = sy - Math.abs(dirX * along) * 0.5 - (rowH * (w.row + 0.75));
-    return { x: wx, y: wy, v: rowH * (w.row + 0.75), rowH };
+    return window.UproarWindows.screenPos(b, w, camx, camy, iso);
   }
 
 
@@ -1320,10 +1297,8 @@
         ctx.lineWidth = 1;
         ctx.strokeRect(-ww / 2, -hh / 2, ww, hh);
         if (w.occ && !w.eaten && ped) {
-          const ph = Math.min(WINDOW_PED_HEIGHT * sc, hh * 0.75,
-            ww * 0.65 * ped.height / ped.width);
-          const pw = ph * ped.width / ped.height;
-          ctx.drawImage(ped, -pw / 2, hh / 2 - ph - sc, pw, ph);
+          const box = window.UproarWindows.occupantBox(w, ped, WINDOW_PED_HEIGHT, sc);
+          ctx.drawImage(ped, box.x, box.y, box.w, box.h);
         }
         ctx.restore();
       }
