@@ -143,8 +143,8 @@
     for (let bi = 0; bi * 4 + 2 < GRID_W; bi++) {
       for (let bj = 0; bj * 4 + 2 < GRID_H; bj++) {
         const bx = bi * 4, by = bj * 4;
-        if (Math.random() < 0.15) {
-          // buildingless lot = city park: all grass, some with a pond
+        if (Math.random() < 0.05) {
+          // Rare park break in an otherwise tall, dense downtown.
           const pond = Math.random() < 0.45 && !!window.AssetLib.images['tile_water_0'];
           for (let pi = bx; pi < bx + 3 && pi < GRID_W; pi++) {
             for (let pj = by; pj < by + 3 && pj < GRID_H; pj++) {
@@ -161,8 +161,8 @@
         }
         const b = placeBuilding(bx, by, 2, 2);
         if (b) buildings.push(b);
-        // corner shop on the lot's free tile (1x1, low-rise shop art)
-        if (Math.random() < 0.45) {
+        // Occasional corner shop, not a low-rise in every other lot.
+        if (Math.random() < 0.15) {
           const b2 = placeBuilding(bx + 2, by + 2, 1, 1, [b], true);
           if (b2) buildings.push(b2);
         }
@@ -310,7 +310,7 @@
     const list = small ? (M.smallBuildings || []) : M.buildings;
     if (!list.length) return null;
     const key = small ? 'sbld_' : 'bld_';
-    const idx = (Math.random() * list.length) | 0;
+    const idx = small ? ((Math.random() * list.length) | 0) : iso.weightedBuildingIndex(list, Math.random);
     for (let t = 0; t < 6; t++) {
       const cand = (idx + t) % list.length;
       let ok = true;

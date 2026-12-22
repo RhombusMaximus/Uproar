@@ -94,6 +94,19 @@
     return b.cy - img.height * b.s + (rear + (b.roofFrontY - rear) * t) * b.s;
   }
 
+  function weightedBuildingIndex(list, random) {
+    const weights = list.map(info => {
+      const wall = info.roofFrontY === undefined ? info.h * 0.4 : info.h - info.roofFrontY;
+      return Math.pow(Math.max(0.03, (wall - 60) / 462), 1.5);
+    });
+    let pick = random() * weights.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < weights.length; i++) {
+      pick -= weights[i];
+      if (pick <= 0) return i;
+    }
+    return weights.length - 1;
+  }
+
   window.UproarIso = {
     TILE_W: TILE_W, TILE_H: TILE_H, HALF_W: HALF_W, HALF_H: HALF_H,
     DIRS: DIRS,
@@ -102,6 +115,7 @@
     clampRoofPoint: clampRoofPoint,
     buildingImageKey: buildingImageKey,
     roofSurfaceY: roofSurfaceY,
+    weightedBuildingIndex: weightedBuildingIndex,
     dirFromVec: dirFromVec, screenDirToWorld: screenDirToWorld
   };
 })();
