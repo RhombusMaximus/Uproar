@@ -34,7 +34,8 @@
   const screenToIso = iso.screenToIso, worldStep = iso.worldStep;
   const dirFromVec = iso.dirFromVec;
   const GRID_W = 20, GRID_H = 14;
-  const PED_SCALE = 1.2;                    // humans are small next to a kaiju
+  const PED_SCALE = 0.55;                   // door-scale humans; variant height is 18px
+  const WINDOW_PED_HEIGHT = 8;              // occupants fit wholly inside tiny windows
   const CAR_SCALE = 0.45;                   // car frames are 100..128 px
   const BLD_SCALE = 0.7;                    // 1.4x the old 0.5 — buildings dwarf GROM
   const SMALL_BLD_SCALE = 0.62;             // low-rise corner shops (256-cell art)
@@ -1310,12 +1311,8 @@
           ctx.fillStyle = w.occ && !w.eaten ? 'rgba(255,208,110,0.5)' : 'rgba(22,20,26,0.85)';
           ctx.fillRect(-7, -13, 14, 15);
           if (w.occ && !w.eaten && ped) {
-            if (pixReady) {
-              const ph = 12, pw = ph * ped.width / ped.height;
-              ctx.drawImage(ped, -pw / 2, 1 - ph, pw, ph);
-            } else {
-              ctx.drawImage(ped, -6, -20, ped.width * 0.4, ped.height * 0.4);
-            }
+            const ph = WINDOW_PED_HEIGHT, pw = ph * ped.width / ped.height;
+            ctx.drawImage(ped, -pw / 2, 1 - ph, pw, ph);
           }
           ctx.restore();
         } else {
@@ -1330,12 +1327,8 @@
           ctx.lineWidth = 1.4;
           ctx.strokeRect(-6 * sc, -13 * sc, 12 * sc, 14 * sc);
           if (w.occ && !w.eaten && ped) {
-            if (pixReady) {
-              const ph = 12 * sc, pw = ph * ped.width / ped.height;
-              ctx.drawImage(ped, -pw / 2, sc - ph, pw, ph);
-            } else {
-              ctx.drawImage(ped, -5 * sc, -19 * sc, ped.width * 0.32 * sc, ped.height * 0.32 * sc);
-            }
+            const ph = WINDOW_PED_HEIGHT * sc, pw = ph * ped.width / ped.height;
+            ctx.drawImage(ped, -pw / 2, sc - ph, pw, ph);
           }
           ctx.restore();
         }
@@ -1688,8 +1681,8 @@ const bw = img.width * b.s, bh = img.height * b.s;
     AssetLib.load(list, () => {});
   });
 
-  // PixelLab's native 32×48 civilians: half-height on the street and explicit
-  // 12px occupants inside facade windows, rather than oversized portrait art.
+  // PixelLab civilians share the same door-scale 18px street height as every
+  // other variant and use explicit 8px occupants inside facade windows.
   safeFetch('assets/civilians/pixellab/manifest.json', (t) => {
     const files = JSON.parse(t);
     const list = {};

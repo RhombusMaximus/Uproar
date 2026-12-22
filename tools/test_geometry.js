@@ -232,6 +232,7 @@ console.log('# multi-world corpus check');
 // ---- 4. civanim: phase + offset change with animT ----------
 console.log('# civanim phase + offset');
 {
+  check('all variant civilians use 18px door-scale height', civanim.constants.PED_HEIGHT === 18);
   // 2-phase alternation
   const px = (p) => civanim.phaseFor(p);
   const off = (phase) => civanim.legOffsetPx(phase);

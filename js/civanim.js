@@ -26,12 +26,14 @@
   // Pixel offset the legs swing by. Kept small — the cut sprites are stylized
   // and a big offset reads as "broken", not "walking".
   const LEG_OFFSET_PX = 1.6;
+  // Door/window-scale pedestrians: every cut or generated variant uses the
+  // same final height, regardless of its source canvas size.
+  const PED_HEIGHT = 18;
 
   function drawVariantPed(ctx, p, img, cam, iso) {
     const sx = iso.isoX(p.i, p.j) - cam.x;
     const sy = iso.isoY(p.i, p.j) - cam.y;
-    const compact = p.vimg && p.vimg.startsWith('pix_');
-    const h = compact ? 32 : 48;
+    const h = PED_HEIGHT;
     const legOffset = LEG_OFFSET_PX * h / 48;
     ctx.save();
     // translate BEFORE drawing the shadow ellipse — fix for the previous
@@ -55,7 +57,7 @@
 
     const walking = (p.state === 'wander' || p.state === 'flee');
     // vertical bob (preserved from the original)
-    const bob = walking ? Math.abs(Math.sin(p.animT * 3)) * 3 : 0;
+    const bob = walking ? Math.abs(Math.sin(p.animT * 3)) * 3 * h / 48 : 0;
 
     const s2 = h / img.height;
     // split sprite into body + legs
@@ -107,6 +109,6 @@
     drawVariantPed: drawVariantPed,
     phaseFor: phaseFor,
     legOffsetPx: legOffsetPx,
-    constants: { LEG_HZ: LEG_HZ, LEG_FRAC: LEG_FRAC, LEG_OFFSET_PX: LEG_OFFSET_PX }
+    constants: { LEG_HZ: LEG_HZ, LEG_FRAC: LEG_FRAC, LEG_OFFSET_PX: LEG_OFFSET_PX, PED_HEIGHT: PED_HEIGHT }
   };
 })();
