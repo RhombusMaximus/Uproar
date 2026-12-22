@@ -5,10 +5,22 @@ loop: false
 channels:
   Leg L1:
     harmonics:
-      - {amp: 0.95, k: 1, phase: 0.0}
+      - {amp: 1.2, k: 1, phase: 0.0}
+    x:
+      harmonics:
+        - {amp: -32.0, k: 1, phase: 0.0}
+    y:
+      harmonics:
+        - {amp: -10.0, k: 1, phase: 0.0}
   Arm L:
     harmonics:
-      - {amp: 0.45, k: 1, phase: 0.0}
+      - {amp: -0.55, k: 1, phase: 0.0}
+  Arm R:
+    harmonics:
+      - {amp: 0.25, k: 1, phase: 0.0}
+  Tail 1:
+    harmonics:
+      - {amp: -0.25, k: 1, phase: 0.0}
   Jaw:
     harmonics:
       - {amp: 0.1, k: 3, phase: 0.0}

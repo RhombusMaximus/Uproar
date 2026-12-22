@@ -1,9 +1,10 @@
 {
-  "version": 14,
+  "version": 15,
   "width": 320,
   "height": 320,
   "draw_order": [
     "backing",
+    "tail",
     "leg_back",
     "arm_back",
     "torso",
@@ -17,6 +18,15 @@
       "file": "assets/monsters/parts/backing.png",
       "bone": null,
       "pivot": null
+    },
+    {
+      "name": "tail",
+      "file": "assets/monsters/parts/tail.png",
+      "bone": "Tail 1",
+      "pivot": [
+        214,
+        224
+      ]
     },
     {
       "name": "leg_back",
@@ -74,5 +84,6 @@
     }
   ],
   "neutral_source": "grom_cleaned_v2.png",
-  "astra_verdict": "PASS (docs/grom-part-cut.md)"
+  "tail_source": "tail_source.png (candidate 3)",
+  "base_astra_verdict": "PASS for v14 body cut (docs/grom-part-cut.md)"
 }

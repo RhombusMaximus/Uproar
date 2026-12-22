@@ -12,6 +12,7 @@
   const GMROM_CLIPS = {};
   const GROM_PARTS = [
     { name: 'backing', bone: null, pivot: null },
+    { name: 'tail', bone: 'Tail 1', pivot: [214, 224] },
     { name: 'leg_back', bone: 'Leg R1', pivot: [238, 230] },
     { name: 'arm_back', bone: 'Arm R', pivot: [235, 165] },
     { name: 'torso', bone: 'Root', pivot: [175, 170] },
@@ -1142,7 +1143,7 @@
       const img = AssetLib.images['grom_part_' + p.name];
       return img && img.width === 320 && img.height === 320;
     });
-    if (m.state !== 'climb' && gromAnim && partsReady) {
+    if (gromAnim && partsReady) {
       // Local attack clocks always begin at anticipation; damage is emitted by
       // updateAttack on the matching extension/contact frame.
       const GH = 205, gs = GH / 320;
@@ -1152,7 +1153,18 @@
       const boneFor = p => p.bone;
       const entryFor = p => {
         const track = gromAnim.animations[clipName].bones[boneFor(p)] || [];
-        return track[Math.round(gf / 2)] || track[0] || { rot: 0, x: 0, y: 0 };
+        const sampled = track.find(e => e.frame === gf) || track[Math.round(gf / 2)];
+        const base = sampled || track[0] || { rot: 0, x: 0, y: 0 };
+        if (m.on === 'climb' && !m.attack) {
+          const swing = Math.sin(m.animT * 1.5);
+          const climbRot = {
+            arm_front: 0.55 * swing, arm_back: -0.55 * swing,
+            leg_front: -0.3 * swing, leg_back: 0.3 * swing,
+            tail: 0.18 * Math.sin(m.animT * 0.7),
+          }[p.name] || 0;
+          return { rot: base.rot + climbRot, x: base.x, y: base.y };
+        }
+        return base;
       };
       // Anchor the painted soles, not the transparent bottom of the 320px
       // canvas. The lowest rotated sole is planted on the ground each frame.

@@ -19,8 +19,9 @@ Fixes:
 - Kick drives the visible `Leg L1` forward with an opposing `Arm L` swing.
 - The lowest transformed painted sole anchors the rig to the ground each frame;
   walking no longer adds a whole-body vertical bob.
-- Climbing intentionally uses the legacy climb sprite. Missing clips now emit
-  explicit diagnostics and use the whole-sprite fallback.
+- V15 binds a visible swinging tail and uses articulated layers during climbing
+  and falling. Legacy climb/whole-sprite images are loading fallbacks only.
+- Missing clips now emit explicit diagnostics and use the whole-sprite fallback.
 
 Verification:
 
@@ -33,6 +34,17 @@ Verification:
 - Original no-teleport/no-restart regression passed: walk, punch, kick, real
   collapse, two-axis movement afterward, destruction accounting stable after
   eight seconds, and zero console/page errors.
+
+V15 follow-up:
+
+- Punch now extends the visible front arm horizontally with a slight shoulder
+  turn; kick raises and extends the visible front leg while the arms counter-swing.
+- Forty real-input attack triggers again passed across both facings and varied
+  world-clock offsets, with contact and recovery intact.
+- A natural no-teleport walk → facade climb → jump-off sequence drew all eight
+  articulated layers in climb and fall, including the tail, with zero errors.
+- The original natural-input collapse and two-axis rubble traversal regression
+  also passed, with stable destruction accounting and zero browser errors.
 
 Non-blocking polish: the kick remains compact; a stronger toe-out silhouette
 would improve readability. Stationary idle breathing still has a small root
