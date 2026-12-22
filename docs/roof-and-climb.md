@@ -12,6 +12,9 @@ the walkable plane. `tools/test_roofs.js` verifies every landmark and conversion
 
 `UproarIso.clampRoofPoint` centers roof entry on small footprints so GROM's body
 does not start half-off the roof. Normal roof movement can still walk off edges.
+`UproarIso.roofSurfaceY` then interpolates between the rear and front roof
+landmarks using the footprint's normalized depth, rather than subtracting the
+same wall height from every ground-plane Y coordinate.
 
 Climbing uses `assets/monsters/grom_back.png`, a purpose-generated matching back
 view with GROM's chest toward the wall. It is despeckled by `tools/prep_assets.py`

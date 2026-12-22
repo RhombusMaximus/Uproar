@@ -1125,7 +1125,15 @@
     ctx.beginPath();
     ctx.ellipse(0, 0, 50, 18, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.translate(0, -m.z); // body lifted by elevation
+    let lift = m.z;
+    if (m.on === 'roof' && m.b) {
+      const roofImg = AssetLib.images[iso.buildingImageKey(m.b)];
+      if (roofImg) {
+        const roofY = iso.roofSurfaceY(m.b, isoY(m.i, m.j), roofImg) - cam.y;
+        lift = sy - roofY;
+      }
+    }
+    ctx.translate(0, -lift); // body planted on ground, facade, or roof plane
     const bob = -bounce;
     const swing = Math.sin(m.animT) * 8;
     ctx.scale(flip, 1);

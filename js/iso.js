@@ -87,6 +87,13 @@
     return (b.small ? 'sbld_' : 'bld_') + b.imgIndex;
   }
 
+  function roofSurfaceY(b, groundY, img) {
+    const depth = (b.fw + b.fh) * HALF_H;
+    const t = Math.max(0, Math.min(1, (b.cy - groundY) / depth));
+    const rear = Math.max(0, b.roofFrontY - img.width / 2);
+    return b.cy - img.height * b.s + (rear + (b.roofFrontY - rear) * t) * b.s;
+  }
+
   window.UproarIso = {
     TILE_W: TILE_W, TILE_H: TILE_H, HALF_W: HALF_W, HALF_H: HALF_H,
     DIRS: DIRS,
@@ -94,6 +101,7 @@
     screenToIso: screenToIso, worldStep: worldStep,
     clampRoofPoint: clampRoofPoint,
     buildingImageKey: buildingImageKey,
+    roofSurfaceY: roofSurfaceY,
     dirFromVec: dirFromVec, screenDirToWorld: screenDirToWorld
   };
 })();

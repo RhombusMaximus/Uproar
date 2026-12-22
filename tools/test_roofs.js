@@ -20,4 +20,7 @@ vm.runInContext(fs.readFileSync(path.join(ROOT,'js','iso.js'),'utf8'),context);
 const clamped=fakeWindow.UproarIso.clampRoofPoint({bx:8,by:4,fw:2,fh:2},8.93,5.73);
 if(clamped.i!==9||clamped.j!==5)throw new Error('Roof entry does not center GROM on a small roof');
 if(fakeWindow.UproarIso.buildingImageKey({small:true,imgIndex:3})!=='sbld_3'||fakeWindow.UproarIso.buildingImageKey({small:false,imgIndex:2})!=='bld_2')throw new Error('Small-building render key mismatch');
+const rb={bx:8,by:4,fw:2,fh:2,cy:512,s:.7,roofFrontY:91},ri={width:196,height:273};
+const rearY=fakeWindow.UproarIso.roofSurfaceY(rb,512,ri),frontY=fakeWindow.UproarIso.roofSurfaceY(rb,384,ri);
+if(Math.abs(rearY-320.9)>.001||Math.abs(frontY-384.6)>.001)throw new Error('Roof plane interpolation mismatch '+rearY+'/'+frontY);
 console.log('PASS 37 roof-front landmarks and wall-height conversions');
