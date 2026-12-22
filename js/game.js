@@ -1291,7 +1291,7 @@
 
 
   function drawBuilding(b) {
-    const img = AssetLib.images['bld_' + b.imgIndex];
+    const img = AssetLib.images[iso.buildingImageKey(b)];
     if (!img) return;
     const sx = b.cx - cam.x, sy = b.cy - cam.y;
     const s = b.s;
@@ -1652,7 +1652,7 @@
     // that overlap him on screen must draw BEFORE him (no floating read)
     for (const b of buildings) {
       if (b.dead || b.roofH > 150) continue;
-      const img = AssetLib.images['bld_' + b.imgIndex];
+      const img = AssetLib.images[iso.buildingImageKey(b)];
       if (!img) continue;
       const bx2 = isoX(b.bx + b.fw, b.by + b.fh) - cam.x, by2 = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
       const sx = isoX(monster.i, monster.j) - cam.x, sy = isoY(monster.i, monster.j) - cam.y;
@@ -1688,7 +1688,7 @@
     const mw = 130, mhTop = 210;
     for (const b of buildings) {
       if (b.dead || b.roofH > 150 || (b.bx + b.fw + b.by + b.fh) * 32 <= md) continue;
-      const img = AssetLib.images['bld_' + b.imgIndex];
+      const img = AssetLib.images[iso.buildingImageKey(b)];
       if (!img) continue;
       const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
       const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;

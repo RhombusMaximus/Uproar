@@ -83,12 +83,17 @@
     };
   }
 
+  function buildingImageKey(b) {
+    return (b.small ? 'sbld_' : 'bld_') + b.imgIndex;
+  }
+
   window.UproarIso = {
     TILE_W: TILE_W, TILE_H: TILE_H, HALF_W: HALF_W, HALF_H: HALF_H,
     DIRS: DIRS,
     isoX: isoX, isoY: isoY,
     screenToIso: screenToIso, worldStep: worldStep,
     clampRoofPoint: clampRoofPoint,
+    buildingImageKey: buildingImageKey,
     dirFromVec: dirFromVec, screenDirToWorld: screenDirToWorld
   };
 })();

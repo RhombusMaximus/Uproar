@@ -18,5 +18,9 @@ view with GROM's chest toward the wall. It is despeckled by `tools/prep_assets.p
 from `assets-src/pixellab/grom/back.png`; ground, roof and falling retain the
 articulated rig. The back pose has a small simulation-driven rocking motion.
 
+`UproarIso.buildingImageKey` also fixes small buildings rendering a same-index
+large-building asset; the renderer and occlusion checks now use the correct
+`sbld_`/`bld_` key.
+
 Browser verification covers natural climb, measured roof contact, jump-off,
 attacks, collapse and rubble traversal with zero console/page errors.
