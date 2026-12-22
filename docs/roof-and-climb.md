@@ -1,0 +1,22 @@
+# Roof contact and climbing orientation
+
+`tools/roof_fronts.json` stores the measured source-PNG Y coordinate of each
+building's front roof/facade corner for all 37 assets. Runtime wall height is:
+
+```text
+roofH = (image.height - roofFrontY) * buildingScale
+```
+
+Using full image height incorrectly included roof depth and made GROM hover over
+the walkable plane. `tools/test_roofs.js` verifies every landmark and conversion.
+
+`UproarIso.clampRoofPoint` centers roof entry on small footprints so GROM's body
+does not start half-off the roof. Normal roof movement can still walk off edges.
+
+Climbing uses `assets/monsters/grom_back.png`, a purpose-generated matching back
+view with GROM's chest toward the wall. It is despeckled by `tools/prep_assets.py`
+from `assets-src/pixellab/grom/back.png`; ground, roof and falling retain the
+articulated rig. The back pose has a small simulation-driven rocking motion.
+
+Browser verification covers natural climb, measured roof contact, jump-off,
+attacks, collapse and rubble traversal with zero console/page errors.

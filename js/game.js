@@ -325,7 +325,10 @@
       // otherwise tall/wide art spills over the block edge into the road
       const fitW = (fw + fh) * 64 * 0.92 / img.width;
       const s = Math.min(base, fitW);
-      const roofH = img ? img.height * s * 0.97 : 120;
+      // Walkable height is the vertical wall height at the roof's measured
+      // front corner; image height alone incorrectly includes roof depth.
+      const roofH = img && info.roofFrontY !== undefined
+        ? (img.height - info.roofFrontY) * s : img ? img.height * s * 0.97 : 120;
       // placement guard: reject if the sprite's bottom edge would visually
       // overlap a road tile (the footprint is already road-free; this catches
       // the case where the sprite is wider than the diamond at the SE anchor).
@@ -503,9 +506,9 @@
   }
 
   function clampToRoof(m) {
-    const b = m.b;
-    m.i = Math.max(b.bx + 0.2, Math.min(b.bx + b.fw - 0.2, m.i));
-    m.j = Math.max(b.by + 0.2, Math.min(b.by + b.fh - 0.2, m.j));
+    const p = iso.clampRoofPoint(m.b, m.i, m.j);
+    m.i = p.i;
+    m.j = p.j;
   }
 
   // roof at same height adjacent to the current one, reachable from tile (ni, nj)?
@@ -1140,7 +1143,14 @@
       const img = AssetLib.images['grom_part_' + p.name];
       return img && img.width === 320 && img.height === 320;
     });
-    if (gromAnim && partsReady) {
+    const climbBack = AssetLib.images['grom_back'];
+    if (m.on === 'climb' && climbBack && climbBack.width > 0) {
+      // Purpose-made back view: chest faces the wall instead of the camera.
+      const GH = 205, gs = GH / climbBack.height;
+      ctx.rotate(Math.sin(m.animT * 1.5) * 0.045);
+      ctx.drawImage(climbBack, -120 * gs, -226 * gs + bob * 0.25,
+        climbBack.width * gs, GH);
+    } else if (gromAnim && partsReady) {
       // Local attack clocks always begin at anticipation; damage is emitted by
       // updateAttack on the matching extension/contact frame.
       const GH = 205, gs = GH / 320;

@@ -73,11 +73,22 @@
     };
   }
 
+  // Clamp a kaiju's roof-entry point toward the center so its body does not
+  // begin half-off a small roof. Later movement can still walk off the edge.
+  function clampRoofPoint(b, i, j) {
+    const mi = Math.min(1, b.fw / 2), mj = Math.min(1, b.fh / 2);
+    return {
+      i: Math.max(b.bx + mi, Math.min(b.bx + b.fw - mi, i)),
+      j: Math.max(b.by + mj, Math.min(b.by + b.fh - mj, j))
+    };
+  }
+
   window.UproarIso = {
     TILE_W: TILE_W, TILE_H: TILE_H, HALF_W: HALF_W, HALF_H: HALF_H,
     DIRS: DIRS,
     isoX: isoX, isoY: isoY,
     screenToIso: screenToIso, worldStep: worldStep,
+    clampRoofPoint: clampRoofPoint,
     dirFromVec: dirFromVec, screenDirToWorld: screenDirToWorld
   };
 })();

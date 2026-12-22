@@ -46,6 +46,7 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - `tools/test_windows.js` — all 599 per-asset window transforms, duplicate detection, occupancy gates and occupant fit (`node tools/test_windows.js`)
 - `tools/test_window_mutations.js` — deliberate facade-flip, drift, duplicate and removal defects (`node tools/test_window_mutations.js`)
 - `tools/test_doors.js` — all 55 door mappings, approach projection and open/close motion (`node tools/test_doors.js`)
+- `tools/test_roofs.js` — all 37 measured roof-front landmarks and kaiju roof-entry clamping (`node tools/test_roofs.js`)
 - `tools/window_slots.json` — hand-reviewed source-pixel window rectangles; see `docs/window-slots.md`
 
 ## Known simplifications (next iteration backlog)

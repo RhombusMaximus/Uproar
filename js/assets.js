@@ -28,7 +28,7 @@ window.AssetLib = (function () {
 
   function buildImageList() {
     const m = window.ASSET_MANIFEST;
-    const list = { grom: 'assets/monsters/gator.png' };
+    const list = { grom: 'assets/monsters/gator.png', grom_back: 'assets/monsters/grom_back.png' };
     ['idle', 'walk1', 'walk2', 'punch', 'kick', 'climb'].forEach((t) => { list['grom_' + t] = 'assets/monsters/anim_' + t + '.png'; });
     ['backing', 'tail', 'leg_back', 'arm_back', 'torso', 'leg_front', 'arm_front', 'head_jaw'].forEach((n) => {
       list['grom_part_' + n] = 'assets/monsters/parts/' + n + '.png';

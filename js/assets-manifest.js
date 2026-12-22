@@ -92,7 +92,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "beige_master:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 105
   },
   {
    "file": "assets/city/green_master.png",
@@ -231,7 +232,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "green_master:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 123
   },
   {
    "file": "assets/city/green_master_2.png",
@@ -413,7 +415,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "green_master_2:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 107
   },
   {
    "file": "assets/city/brownlight_master_1.png",
@@ -453,7 +456,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "brownlight_master_1:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 95
   },
   {
    "file": "assets/city/brownlight_master_2.png",
@@ -511,7 +515,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "brownlight_master_2:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 97
   },
   {
    "file": "assets/city/brownlight_master_3.png",
@@ -587,7 +592,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "brownlight_master_3:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 97
   },
   {
    "file": "assets/city/brownold_master_1.png",
@@ -643,7 +649,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "brownold_master_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 91
   },
   {
    "file": "assets/city/brownold_master_2.png",
@@ -735,7 +742,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "brownold_master_2:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 90
   },
   {
    "file": "assets/city/brownold_master_3.png",
@@ -863,7 +871,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "brownold_master_3:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 90
   },
   {
    "file": "assets/city/oldpinkhotel_master_1.png",
@@ -948,7 +957,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "oldpinkhotel_master_1:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 147
   },
   {
    "file": "assets/city/oldpinkhotel_master_2.png",
@@ -1060,7 +1070,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "oldpinkhotel_master_2:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 148
   },
   {
    "file": "assets/city/oldpinkhotel_master_3.png",
@@ -1280,7 +1291,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "oldpinkhotel_master_3:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 138
   },
   {
    "file": "assets/city/pinkhotel_master.png",
@@ -1493,7 +1505,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "pinkhotel_master:door-002"
     }
-   ]
+   ],
+   "roofFrontY": 157
   },
   {
    "file": "assets/city/office_building_1_master.png",
@@ -2334,7 +2347,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "office_building_1_master:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 106
   },
   {
    "file": "assets/city/office_building_2_master_1.png",
@@ -2525,7 +2539,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "office_building_2_master_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 141
   },
   {
    "file": "assets/city/office_building_2_master_2.png",
@@ -2752,7 +2767,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "office_building_2_master_2:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 74
   },
   {
    "file": "assets/city/office_building_3_master.png",
@@ -4419,7 +4435,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "office_building_3_master:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 75
   },
   {
    "file": "assets/city/office_building_4_master.png",
@@ -4790,7 +4807,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "office_building_4_master:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 152
   },
   {
    "file": "assets/city/office_grandhotel_master.png",
@@ -5224,7 +5242,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "office_grandhotel_master:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 155
   },
   {
    "file": "assets/city/littlecafe_master_1.png",
@@ -5262,7 +5281,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "littlecafe_master_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 70
   },
   {
    "file": "assets/city/littlecafe_master_2.png",
@@ -5363,7 +5383,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "littlecafe_master_2:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 75
   },
   {
    "file": "assets/city/motel_oasis_master.png",
@@ -5605,7 +5626,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "motel_oasis_master:door-012"
     }
-   ]
+   ],
+   "roofFrontY": 73
   }
  ],
  "props": [
@@ -6120,7 +6142,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "beige_shop_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 93
   },
   {
    "file": "assets/city/beige_shop_2.png",
@@ -6164,7 +6187,8 @@ window.ASSET_MANIFEST = {
      "id": "beige_shop_2:win-003"
     }
    ],
-   "doors": []
+   "doors": [],
+   "roofFrontY": 94
   },
   {
    "file": "assets/city/beige_shop_3.png",
@@ -6208,14 +6232,16 @@ window.ASSET_MANIFEST = {
      "id": "beige_shop_3:win-003"
     }
    ],
-   "doors": []
+   "doors": [],
+   "roofFrontY": 94
   },
   {
    "file": "assets/city/beige_shop_5.png",
    "w": 218,
    "h": 165,
    "windows": [],
-   "doors": []
+   "doors": [],
+   "roofFrontY": 94
   },
   {
    "file": "assets/city/green_shop_1.png",
@@ -6253,14 +6279,16 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "green_shop_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 96
   },
   {
    "file": "assets/city/green_shop_2.png",
    "w": 236,
    "h": 173,
    "windows": [],
-   "doors": []
+   "doors": [],
+   "roofFrontY": 94
   },
   {
    "file": "assets/city/green_shop_3.png",
@@ -6322,7 +6350,8 @@ window.ASSET_MANIFEST = {
      "id": "green_shop_3:win-005"
     }
    ],
-   "doors": []
+   "doors": [],
+   "roofFrontY": 94
   },
   {
    "file": "assets/city/brownold_shop_1.png",
@@ -6341,7 +6370,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "brownold_shop_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 95
   },
   {
    "file": "assets/city/brownlight_shop_1.png",
@@ -6370,7 +6400,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "brownlight_shop_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 65
   },
   {
    "file": "assets/city/office_building_1_shop_1.png",
@@ -6455,7 +6486,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "office_building_1_shop_1:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 86
   },
   {
    "file": "assets/city/office_building_2_shop_1.png",
@@ -6547,7 +6579,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "office_building_2_shop_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 95
   },
   {
    "file": "assets/city/grandhotel_shop_1.png",
@@ -6666,7 +6699,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "grandhotel_shop_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 108
   },
   {
    "file": "assets/city/oldpinkhotel_shop_1.png",
@@ -6724,7 +6758,8 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "oldpinkhotel_shop_1:door-001"
     }
-   ]
+   ],
+   "roofFrontY": 110
   },
   {
    "file": "assets/city/pink_hotel_shop_1.png",
@@ -6789,14 +6824,16 @@ window.ASSET_MANIFEST = {
      "street": true,
      "id": "pink_hotel_shop_1:door-000"
     }
-   ]
+   ],
+   "roofFrontY": 138
   },
   {
    "file": "assets/city/motel_oasis_shop_2.png",
    "w": 151,
    "h": 183,
    "windows": [],
-   "doors": []
+   "doors": [],
+   "roofFrontY": 72
   }
  ]
 };
