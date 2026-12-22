@@ -9,16 +9,19 @@
     const dx = custom ? (sl.x + sl.w / 2 - img.width / 2) * scale : (sl.nx - 0.5) * img.width * scale;
     const dy = custom ? (sl.y + sl.h / 2 - img.height) * scale : -(1 - sl.ny) * img.height * scale;
     const occupiable = custom ? !!sl.occupiable && h >= 8 : true;
-    return { dx, dy, v: Math.abs(dy), w, h,
+    const openable = custom ? (sl.openable !== undefined ? !!sl.openable : !!sl.occupiable) : true;
+    return { id: sl.id || null, dx, dy, v: Math.abs(dy), w, h,
       shear: custom ? sl.shear : dx < 0 ? 0.5 : -0.5,
-      occupiable, occ: occupiable && random() < 0.45, eaten: false };
+      occupiable, openable, openAmount: 0, targetOpen: 0,
+      occ: occupiable && random() < 0.45, eaten: false };
   }
 
   function occupantBox(w, ped, baseHeight, scale) {
-    const h = Math.min(baseHeight * scale, w.h * 0.75,
+    const inset = Math.min(scale, w.w * 0.05, w.h * 0.05);
+    const h = Math.min(baseHeight * scale, w.h * 0.75, w.h - 2 * inset,
       w.w * 0.65 * ped.height / ped.width);
     const width = h * ped.width / ped.height;
-    return { x: -width / 2, y: w.h / 2 - h - scale, w: width, h };
+    return { x: -width / 2, y: w.h / 2 - h - inset, w: width, h };
   }
 
   function screenPos(b, w, camx, camy, iso) {
@@ -35,5 +38,20 @@
       v: rowH * (w.row + 0.75), rowH };
   }
 
-  window.UproarWindows = { fromSource, occupantBox, screenPos };
+  function setWindowOpen(w, open) {
+    if (!w.openable) { w.targetOpen = 0; return false; }
+    w.targetOpen = open ? 1 : 0;
+    return true;
+  }
+
+  function advanceWindow(w, dt) {
+    if (!w.openable) { w.openAmount = 0; w.targetOpen = 0; return 0; }
+    const duration = w.targetOpen ? 18 / 60 : 24 / 60;
+    const delta = dt / duration * (w.targetOpen ? 1 : -1);
+    w.openAmount = Math.max(0, Math.min(1, w.openAmount + delta));
+    if (Math.abs(w.openAmount - w.targetOpen) < 1e-6) w.openAmount = w.targetOpen;
+    return w.openAmount;
+  }
+
+  window.UproarWindows = { fromSource, occupantBox, screenPos, setWindowOpen, advanceWindow };
 })();

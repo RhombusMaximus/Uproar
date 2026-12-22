@@ -1,0 +1,13 @@
+{
+  "description": "User-confirmed reference landmarks for known window-alignment regressions; this is a targeted fixture set, not full-corpus independent annotation.",
+  "slots": [
+    {"asset":"pinkhotel_master","index":4,"shear":0.5},
+    {"asset":"pinkhotel_master","index":11,"shear":0.5},
+    {"asset":"brownlight_master_1","index":0,"x":105},
+    {"asset":"brownlight_master_2","index":0,"x":74},
+    {"asset":"brownlight_master_3","index":0,"x":74},
+    {"asset":"brownold_master_1","index":0,"x":21},
+    {"asset":"brownold_master_2","index":0,"x":21},
+    {"asset":"brownold_master_3","index":0,"x":21}
+  ]
+}

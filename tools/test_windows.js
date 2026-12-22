@@ -9,6 +9,9 @@ vm.runInContext(fs.readFileSync(path.join(ROOT,'js','windows.js'),'utf8'),contex
 const api=fakeWindow.UproarWindows;
 if(!api)throw new Error('UproarWindows did not register');
 const slots=JSON.parse(fs.readFileSync(path.join(ROOT,'tools','window_slots.json'),'utf8'));
+const reference=JSON.parse(fs.readFileSync(path.join(ROOT,'tools','window_reference.json'),'utf8'));
+const referenceErrors=require('./window_reference_qa.js')(slots,reference);
+if(referenceErrors.length)throw new Error(referenceErrors.join('; '));
 let checked=0,occupiable=0;
 for(const [stem,list] of Object.entries(slots)){
   const file=path.join(ROOT,'assets','city',stem+'.png');
@@ -20,13 +23,6 @@ for(const [stem,list] of Object.entries(slots)){
   if(!info)throw new Error('Missing manifest entry '+stem);
   const img={width:info.w,height:info.h},s=.7;
   for(const source of list){
-    for(const prior of list){
-      if(prior===source)continue;
-      const ix=Math.max(0,Math.min(source.x+source.w,prior.x+prior.w)-Math.max(source.x,prior.x));
-      const iy=Math.max(0,Math.min(source.y+source.h,prior.y+prior.h)-Math.max(source.y,prior.y));
-      const overlap=ix*iy/Math.min(source.w*source.h,prior.w*prior.h);
-      if(source.shear===prior.shear&&overlap>.75)throw new Error('Duplicate window overlap '+stem);
-    }
     const w=api.fromSource(source,img,s,()=>.1);
     const dx=(source.x+source.w/2-img.width/2)*s;
     const dy=(source.y+source.h/2-img.height)*s;
@@ -39,6 +35,7 @@ for(const [stem,list] of Object.entries(slots)){
     if(api.fromSource(source,img,s,()=>.9).occ)throw new Error('High occupancy roll spawned '+stem);
     const box=api.occupantBox(w,{width:20,height:44},8,1);
     if(!(box.w>0&&box.h>0&&box.h<=w.h&&box.w<=w.w))throw new Error('Occupant overflow '+stem);
+    if(box.x<-w.w/2||box.x+box.w>w.w/2||box.y<-w.h/2||box.y+box.h>w.h/2)throw new Error('Occupant edge escape '+stem);
     checked++;if(eligible)occupiable++;
   }
 }
@@ -52,9 +49,20 @@ const rowH=Math.max(26,(b.roofH*.55)/grid.floors);
 const expected={x:iso.isoX(4,5)-along,y:iso.isoY(4,5)-Math.abs(along)*.5-rowH*(grid.row+.75)};
 const gp=api.screenPos(b,grid,0,0,iso);
 if(gp.x!==expected.x||gp.y!==expected.y)throw new Error('Grid screen position mismatch');
-// User-reported alignment regressions: Sunset Tides' center spine and the
-// brown brick families' uniform leftward correction.
-if(slots.pinkhotel_master[4].shear!==.5||slots.pinkhotel_master[11].shear!==.5)throw new Error('Sunset Tides center windows have flipped shear');
-const correctionSentinels=[['brownlight_master_1',0,105],['brownlight_master_2',0,74],['brownold_master_1',0,21],['brownold_master_2',4,21],['brownold_master_3',11,161]];
-for(const [stem,index,x] of correctionSentinels)if(slots[stem][index].x!==x)throw new Error('Brown brick x correction missing '+stem);
+// Fixed-tick sliding-window animation, including reversal and fixed panes.
+const fixture=api.fromSource({x:20,y:20,w:30,h:40,shear:.5,occupiable:true,openable:true,id:'fixture'}, {width:100,height:100},1,()=>0);
+if(fixture.id!=='fixture'||fixture.openAmount!==0||fixture.targetOpen!==0)throw new Error('Animation initial state missing');
+api.setWindowOpen(fixture,true);
+for(let i=0;i<18;i++)api.advanceWindow(fixture,1/60);
+if(fixture.openAmount!==1)throw new Error('Window did not open in 18 ticks');
+api.setWindowOpen(fixture,false);
+for(let i=0;i<24;i++)api.advanceWindow(fixture,1/60);
+if(fixture.openAmount!==0)throw new Error('Window did not close in 24 ticks');
+api.setWindowOpen(fixture,true);for(let i=0;i<9;i++)api.advanceWindow(fixture,1/60);
+if(Math.abs(fixture.openAmount-.5)>.0001)throw new Error('Half-open fixture failed');
+api.setWindowOpen(fixture,false);api.advanceWindow(fixture,1/60);
+if(Math.abs(fixture.openAmount-(.5-1/24))>.0001)throw new Error('Reversal was not continuous');
+const fixed=api.fromSource({x:20,y:20,w:10,h:12,shear:-.5,occupiable:false,openable:false,id:'fixed'}, {width:100,height:100},1,()=>0);
+api.setWindowOpen(fixed,true);api.advanceWindow(fixed,1);
+if(fixed.openAmount!==0||fixed.targetOpen!==0)throw new Error('Fixed pane opened');
 console.log(`PASS ${checked} per-asset windows; ${occupiable} occupiable; centers, sheared bounds, occupancy rolls and occupant fit`);

@@ -1290,16 +1290,39 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.transform(1, artSlots ? w.shear : w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
-        ctx.fillStyle = fire ? `rgba(255,105,35,${0.5 + Math.sin(state.time * 11 + wi) * 0.18})`
-          : w.occ && !w.eaten ? 'rgba(255,208,110,0.42)' : 'rgba(22,20,26,0.48)';
+        // Opaque recess hides the baked-in closed glass; all moving content is
+        // clipped to the aperture, and the fixed frame is restored last.
+        ctx.beginPath();ctx.rect(-ww / 2, -hh / 2, ww, hh);ctx.clip();
+        ctx.fillStyle = w.occ && !w.eaten ? '#3b3227' : '#141a22';
         ctx.fillRect(-ww / 2, -hh / 2, ww, hh);
-        ctx.strokeStyle = 'rgba(15,13,18,0.65)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(-ww / 2, -hh / 2, ww, hh);
         if (w.occ && !w.eaten && ped) {
           const box = window.UproarWindows.occupantBox(w, ped, WINDOW_PED_HEIGHT, sc);
           ctx.drawImage(ped, box.x, box.y, box.w, box.h);
         }
+        const sashH = hh * 0.56;
+        const openAmount = w.openAmount || 0;
+        const sashY = hh / 2 - sashH - openAmount * hh * 0.5;
+        ctx.fillStyle = 'rgba(100,158,180,0.28)';
+        ctx.fillRect(-ww / 2, -hh / 2, ww, hh - sashH);
+        ctx.fillStyle = 'rgba(100,158,180,0.42)';
+        ctx.fillRect(-ww / 2, sashY, ww, sashH);
+        ctx.strokeStyle = 'rgba(190,220,220,0.55)';
+        ctx.strokeRect(-ww / 2, sashY, ww, sashH);
+        ctx.beginPath();
+        ctx.moveTo(-ww * 0.3, sashY + sashH * 0.2);
+        ctx.lineTo(ww * 0.15, sashY + sashH * 0.55);
+        ctx.stroke();
+        if (fire) {
+          ctx.fillStyle = `rgba(255,105,35,${0.5 + Math.sin(state.time * 11 + wi) * 0.18})`;
+          ctx.fillRect(-ww / 2, -hh / 2, ww, hh);
+        }
+        ctx.restore();
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.transform(1, artSlots ? w.shear : w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
+        ctx.strokeStyle = 'rgba(15,13,18,0.8)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-ww / 2, -hh / 2, ww, hh);
         ctx.restore();
       }
     }
@@ -1450,6 +1473,24 @@
     ctx.restore();
   }
 
+  // Window motion advances on simulation time for every building, including
+  // offscreen windows. Nearby occupied facade windows open as GROM climbs past.
+  function updateWindows(dt) {
+    const m = monster;
+    for (const b of buildings) {
+      if (b.dead || !b.windows) continue;
+      for (const w of b.windows) {
+        let open = false;
+        if (m && m.on === 'climb' && m.b === b && w.occ && !w.eaten) {
+          const p = windowScreenPos(b, w, 64, 0, 0);
+          open = Math.abs(m.z - p.v) < 50;
+        }
+        window.UproarWindows.setWindowOpen(w, open);
+        window.UproarWindows.advanceWindow(w, dt);
+      }
+    }
+  }
+
   // ---------- main loop ----------
   let lastT = performance.now();
   function frame(now) {
@@ -1467,6 +1508,7 @@
         if (state.blockT <= 0) blockCleared(true);
         else if (state.killedBlock >= state.quota) blockCleared(false);
         updateMonster(dt);
+        updateWindows(dt);
         updatePeds(dt);
         if (!riggedPed && rigLoadedCiv) riggedPed = { i: 9.0, j: 5.0, dir: 0, animT: 0, state: 'walk', speed: 0.4 };
         if (riggedPed) {
