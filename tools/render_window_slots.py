@@ -29,7 +29,11 @@ for n, (stem, windows) in enumerate(items):
         # Canvas transform(1, sh, 0, 1): y' = y + sh*x. Do not shear x here.
         poly = [(cx-w/2, cy-h/2-sh*w/2), (cx+w/2, cy-h/2+sh*w/2),
                 (cx+w/2, cy+h/2+sh*w/2), (cx-w/2, cy+h/2-sh*w/2)]
-        draw.polygon(poly, outline=(255, 170, 45) if s["occupiable"] else (45, 220, 255), width=1)
+        color = (255, 242, 0) if s["occupiable"] else (0, 255, 255)
+        draw.polygon(poly, outline=color, width=2)
+        # High-contrast center cross makes sub-window offsets visible.
+        draw.line((cx-3, cy, cx+3, cy), fill=(255, 0, 220), width=1)
+        draw.line((cx, cy-3, cx, cy+3), fill=(255, 0, 220), width=1)
 OUT.parent.mkdir(parents=True, exist_ok=True)
 sheet.save(OUT)
 print(OUT)
