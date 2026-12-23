@@ -6,7 +6,7 @@ module.exports=function auditWindowSlots(data,reference){
  for(const ref of reference.slots){
   const slot=(data[ref.asset]||[]).find(s=>s.id===ref.id);
   if(!slot){errors.push(`${ref.asset} ${ref.id} missing reference window`);continue;}
-  for(const key of ['x','y','shear'])if(ref[key]!==undefined&&slot[key]!==ref[key])errors.push(`${ref.asset} ${ref.id} ${key}: ${slot[key]} != ${ref[key]}`);
+  for(const key of ['x','y','w','h','shear'])if(ref[key]!==undefined&&slot[key]!==ref[key])errors.push(`${ref.asset} ${ref.id} ${key}: ${slot[key]} != ${ref[key]}`);
  }
  for(const [asset,slots] of Object.entries(data)){
   for(let i=0;i<slots.length;i++)for(let j=i+1;j<slots.length;j++){

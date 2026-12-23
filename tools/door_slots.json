@@ -62,10 +62,10 @@
       "id": "brownlight_master_1:door-000"
     },
     {
-      "x": 73,
+      "x": 70,
       "y": 127,
       "w": 30,
-      "h": 48,
+      "h": 55,
       "shear": 0.5,
       "kind": "door",
       "openable": true,
@@ -86,10 +86,10 @@
       "id": "brownlight_master_2:door-000"
     },
     {
-      "x": 73,
+      "x": 70,
       "y": 202,
       "w": 30,
-      "h": 48,
+      "h": 55,
       "shear": 0.5,
       "kind": "door",
       "openable": true,
@@ -110,10 +110,10 @@
       "id": "brownlight_master_3:door-000"
     },
     {
-      "x": 73,
+      "x": 70,
       "y": 277,
       "w": 30,
-      "h": 48,
+      "h": 55,
       "shear": 0.5,
       "kind": "door",
       "openable": true,

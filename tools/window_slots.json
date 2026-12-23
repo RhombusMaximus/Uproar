@@ -349,10 +349,10 @@
   ],
   "brownlight_master_1": [
     {
-      "x": 105,
-      "y": 127,
+      "x": 110,
+      "y": 101,
       "w": 34,
-      "h": 37,
+      "h": 52,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_1:win-000"
@@ -361,15 +361,15 @@
   "brownlight_master_2": [
     {
       "x": 74,
-      "y": 122,
-      "w": 33,
-      "h": 52,
+      "y": 121,
+      "w": 25,
+      "h": 44,
       "shear": 0.5,
       "occupiable": true,
       "id": "brownlight_master_2:win-000"
     },
     {
-      "x": 114,
+      "x": 119,
       "y": 96,
       "w": 33,
       "h": 56,
@@ -378,10 +378,10 @@
       "id": "brownlight_master_2:win-001"
     },
     {
-      "x": 105,
-      "y": 202,
+      "x": 110,
+      "y": 177,
       "w": 34,
-      "h": 37,
+      "h": 52,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_2:win-002"
@@ -390,15 +390,15 @@
   "brownlight_master_3": [
     {
       "x": 74,
-      "y": 122,
-      "w": 33,
-      "h": 52,
+      "y": 121,
+      "w": 25,
+      "h": 44,
       "shear": 0.5,
       "occupiable": true,
       "id": "brownlight_master_3:win-000"
     },
     {
-      "x": 114,
+      "x": 119,
       "y": 96,
       "w": 33,
       "h": 56,
@@ -408,15 +408,15 @@
     },
     {
       "x": 74,
-      "y": 197,
-      "w": 33,
-      "h": 52,
+      "y": 196,
+      "w": 25,
+      "h": 44,
       "shear": 0.5,
       "occupiable": true,
       "id": "brownlight_master_3:win-002"
     },
     {
-      "x": 114,
+      "x": 119,
       "y": 171,
       "w": 33,
       "h": 56,
@@ -425,10 +425,10 @@
       "id": "brownlight_master_3:win-003"
     },
     {
-      "x": 105,
-      "y": 277,
+      "x": 110,
+      "y": 250,
       "w": 34,
-      "h": 37,
+      "h": 52,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_3:win-004"

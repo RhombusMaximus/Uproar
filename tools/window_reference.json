@@ -13,18 +13,17 @@
     },
     {
       "asset": "brownlight_master_1",
-      "x": 105,
+      "x": 110,
       "id": "brownlight_master_1:win-000"
     },
     {
       "asset": "brownlight_master_2",
+      "id": "brownlight_master_2:win-000",
       "x": 74,
-      "id": "brownlight_master_2:win-000"
-    },
-    {
-      "asset": "brownlight_master_3",
-      "x": 74,
-      "id": "brownlight_master_3:win-000"
+      "y": 121,
+      "w": 25,
+      "h": 44,
+      "shear": 0.5
     },
     {
       "asset": "brownold_master_1",
@@ -40,6 +39,15 @@
       "asset": "brownold_master_3",
       "x": 21,
       "id": "brownold_master_3:win-000"
+    },
+    {
+      "asset": "brownlight_master_3",
+      "id": "brownlight_master_3:win-000",
+      "x": 74,
+      "y": 121,
+      "w": 25,
+      "h": 44,
+      "shear": 0.5
     }
   ]
 }

@@ -22,5 +22,6 @@ expectFailure('Sunset Tides facade flip',d=>{d.pinkhotel_master[4].shear=-.5;});
 expectFailure('brown-brick collective six-pixel drift',d=>{for(const n of Object.keys(d))if(n.startsWith('brownlight_master_')||n.startsWith('brownold_master_'))for(const s of d[n])s.x+=6;});
 expectFailure('exact duplicate',d=>{d.office_building_3_master.push(JSON.parse(JSON.stringify(d.office_building_3_master[0])));});
 expectFailure('opposite-shear near-duplicate',d=>{const s=JSON.parse(JSON.stringify(d.office_building_3_master[0]));s.shear=-s.shear;d.office_building_3_master.push(s);});
+expectFailure('brownlight left-window width drift',d=>{d.brownlight_master_3[0].w+=8;});
 expectFailure('removed reference window',d=>{d.brownold_master_1.shift();});
 console.log('PASS mutation suite catches all five known failure classes');

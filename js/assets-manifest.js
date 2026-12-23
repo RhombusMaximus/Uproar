@@ -424,10 +424,10 @@ window.ASSET_MANIFEST = {
    "h": 191,
    "windows": [
     {
-     "x": 105,
-     "y": 127,
+     "x": 110,
+     "y": 101,
      "w": 34,
-     "h": 37,
+     "h": 52,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_1:win-000"
@@ -446,10 +446,10 @@ window.ASSET_MANIFEST = {
      "id": "brownlight_master_1:door-000"
     },
     {
-     "x": 73,
+     "x": 70,
      "y": 127,
      "w": 30,
-     "h": 48,
+     "h": 55,
      "shear": 0.5,
      "kind": "door",
      "openable": true,
@@ -466,15 +466,15 @@ window.ASSET_MANIFEST = {
    "windows": [
     {
      "x": 74,
-     "y": 122,
-     "w": 33,
-     "h": 52,
+     "y": 121,
+     "w": 25,
+     "h": 44,
      "shear": 0.5,
      "occupiable": true,
      "id": "brownlight_master_2:win-000"
     },
     {
-     "x": 114,
+     "x": 119,
      "y": 96,
      "w": 33,
      "h": 56,
@@ -483,10 +483,10 @@ window.ASSET_MANIFEST = {
      "id": "brownlight_master_2:win-001"
     },
     {
-     "x": 105,
-     "y": 202,
+     "x": 110,
+     "y": 177,
      "w": 34,
-     "h": 37,
+     "h": 52,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_2:win-002"
@@ -505,10 +505,10 @@ window.ASSET_MANIFEST = {
      "id": "brownlight_master_2:door-000"
     },
     {
-     "x": 73,
+     "x": 70,
      "y": 202,
      "w": 30,
-     "h": 48,
+     "h": 55,
      "shear": 0.5,
      "kind": "door",
      "openable": true,
@@ -525,15 +525,15 @@ window.ASSET_MANIFEST = {
    "windows": [
     {
      "x": 74,
-     "y": 122,
-     "w": 33,
-     "h": 52,
+     "y": 121,
+     "w": 25,
+     "h": 44,
      "shear": 0.5,
      "occupiable": true,
      "id": "brownlight_master_3:win-000"
     },
     {
-     "x": 114,
+     "x": 119,
      "y": 96,
      "w": 33,
      "h": 56,
@@ -543,15 +543,15 @@ window.ASSET_MANIFEST = {
     },
     {
      "x": 74,
-     "y": 197,
-     "w": 33,
-     "h": 52,
+     "y": 196,
+     "w": 25,
+     "h": 44,
      "shear": 0.5,
      "occupiable": true,
      "id": "brownlight_master_3:win-002"
     },
     {
-     "x": 114,
+     "x": 119,
      "y": 171,
      "w": 33,
      "h": 56,
@@ -560,10 +560,10 @@ window.ASSET_MANIFEST = {
      "id": "brownlight_master_3:win-003"
     },
     {
-     "x": 105,
-     "y": 277,
+     "x": 110,
+     "y": 250,
      "w": 34,
-     "h": 37,
+     "h": 52,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_3:win-004"
@@ -582,10 +582,10 @@ window.ASSET_MANIFEST = {
      "id": "brownlight_master_3:door-000"
     },
     {
-     "x": 73,
+     "x": 70,
      "y": 277,
      "w": 30,
-     "h": 48,
+     "h": 55,
      "shear": 0.5,
      "kind": "door",
      "openable": true,
