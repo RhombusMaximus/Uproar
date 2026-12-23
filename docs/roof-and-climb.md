@@ -19,8 +19,10 @@ same wall height from every ground-plane Y coordinate.
 Climbing renders `assets/monsters/grom_back.png` — the purpose-made back view
 that puts GROM's chest against the wall (his back to the camera) — for both the
 climb state (reach-cycle sway + whole-body bob, phased by `m.animT`) and the
-top-out hoist (crouch dip). The articulated side-view rig takes over only for
-punch/kick attacks while on the wall. `startClimb` points the 8-way facing at
+top-out hoist (crouch dip). Wall attacks (punch/kick while climbing) also render
+the back view: GROM lunges INTO the facade on the contact frame instead of
+snapping to the articulated side-view rig, which would turn him to face the
+camera and break the chest-to-wall read. `startClimb` points the 8-way facing at
 the building center so reads stay consistent.
 
 Reaching the roof lip no longer snaps: `startTopOut` runs a 0.42 s smoothstep

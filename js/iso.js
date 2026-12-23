@@ -107,6 +107,54 @@
     return weights.length - 1;
   }
 
+  // Thrown-car vs facade contact. A flying car is a chest-height projectile
+  // (thrown at z=60): it hits a building whenever its elevation is below the
+  // target's roofline — the old fixed "z < 30" gate let point-blank throws
+  // sail clean over adjacent tall buildings (the car crossed the footprint
+  // at z≈56 before falling). Low targets keep the 30px ground-band gate so
+  // a car lofted over a corner shop still arcs past it.
+  function thrownCarHits(z, b) {
+    return z < Math.max(30, b.roofH);
+  }
+
+  // Roof-landing check for a falling kaiju. The fall must CROSS the roof
+  // plane from above (zPrev >= roofH >= z); the old "z <= roofH" gate was
+  // instantly true for any fall that STARTED below the roofline — jumping
+  // off a facade mid-climb teleported GROM onto the roof from 3 stories up.
+  function roofLandingHit(z, zPrev, roofH) {
+    return zPrev >= roofH && z <= roofH;
+  }
+
+  // Drift vector for SPACE-off-a-roof. A roof jump must leave the roof: if
+  // GROM faces into (or along) the building, the drift is replaced with the
+  // outward direction (building center -> monster), so the hop always
+  // carries him over the nearest edge instead of re-landing on the origin
+  // roof or sinking through the footprint to the ground inside the walls.
+  function roofJumpDrift(fi, fj, i, j, b) {
+    let outI = i - (b.bx + b.fw / 2), outJ = j - (b.by + b.fh / 2);
+    let ol = Math.hypot(outI, outJ);
+    if (ol < 0.25) { outI = 1; outJ = 1; ol = Math.SQRT2; }  // centered: hop toward the SE vertex
+    const fl = Math.hypot(fi, fj) || 1;
+    const dot = (fi * outI + fj * outJ) / (ol * fl);
+    if (dot >= 0.2) return { i: fi / fl, j: fj / fl, outward: false };
+    return { i: outI / ol, j: outJ / ol, outward: true };
+  }
+
+  // Best-fit sprite row (of the 16-direction car sheets) for a WORLD-space
+  // travel direction. Rows face 22.5° steps clockwise from screen-up (row 0
+  // = up, 4 = right, 8 = down, 12 = left — verified from the sheets'
+  // taillight/symmetry pixels). Iso roads run 26.6° off the screen cardinals,
+  // so the old fixed rows 12/4 made every car crab a full 22.5° step
+  // sideways against its motion; the exact rows (5/13 for world ±i, 11/3 for
+  // world ±j) track the road strip to within ~4°.
+  function carRowForWorldDir(di, dj) {
+    const dx = (di - dj) * HALF_W;
+    const dy = (di + dj) * HALF_H;
+    if (dx === 0 && dy === 0) return 4;             // no heading: default right
+    const ang = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360; // cw from up
+    return Math.round(ang / 22.5) % 16;
+  }
+
   window.UproarIso = {
     TILE_W: TILE_W, TILE_H: TILE_H, HALF_W: HALF_W, HALF_H: HALF_H,
     DIRS: DIRS,
@@ -116,6 +164,9 @@
     buildingImageKey: buildingImageKey,
     roofSurfaceY: roofSurfaceY,
     weightedBuildingIndex: weightedBuildingIndex,
-    dirFromVec: dirFromVec, screenDirToWorld: screenDirToWorld
+    dirFromVec: dirFromVec, screenDirToWorld: screenDirToWorld,
+    thrownCarHits: thrownCarHits,
+    roofLandingHit: roofLandingHit, roofJumpDrift: roofJumpDrift,
+    carRowForWorldDir: carRowForWorldDir
   };
 })();

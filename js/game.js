@@ -593,6 +593,11 @@
 
   function startFall(vz, wvx, wvy) {
     const m = monster;
+    // remember the roof a fall starts from: the origin roof can never be
+    // re-landed on until GROM has left its footprint (prevents a hop
+    // "off" the roof from boomeranging straight back onto it)
+    m.fallFromB = (m.on === 'roof' && m.b) ? m.b : null;
+    m.leftFallOrigin = !m.fallFromB;
     m.on = 'fall';
     m.vz = vz;
     m.wvx = wvx; m.wvy = wvy;
@@ -727,6 +732,7 @@
     }
 
     if (m.on === 'fall') {
+      const zPrev = m.z;             // fall must CROSS the roof plane from above
       m.vz -= 950 * dt;
       m.z += m.vz * dt;
       m.i += m.wvx * dt; m.j += m.wvy * dt;
@@ -735,9 +741,11 @@
       m.i = Math.max(0.2, Math.min(GRID_W - 0.2, m.i));
       m.j = Math.max(0.2, Math.min(GRID_H - 0.2, m.j));
       if (m.vz < 0) {
-        // landing on another rooftop?
+        // landing on another rooftop? (crossing check + origin-roof guard)
         const b = buildingAt(Math.floor(m.i), Math.floor(m.j));
-        if (b && !b.dead && m.z <= b.roofH) {
+        if (m.fallFromB && b !== m.fallFromB) m.leftFallOrigin = true;
+        if (b && !b.dead && iso.roofLandingHit(m.z, zPrev, b.roofH) &&
+            (b !== m.fallFromB || m.leftFallOrigin)) {
           m.on = 'roof'; m.b = b; m.z = b.roofH; clampToRoof(m);
           puff(isoX(m.i, m.j), isoY(m.i, m.j) - 10, 6, '#8a8f98');
           state.shake = 4;
@@ -789,11 +797,13 @@
           else { startFall(0, w.wi / dt, w.wj / dt); return; } // walked off the edge
         }
       }
-      // SPACE on roof: jump off (facing drift carries you over the edge)
+      // SPACE on roof: jump off — the hop always leaves the roof (facing
+      // into/along the building drifts outward over the nearest edge)
       if (keys.Space) {
         keys.Space = false;
         const fw = facingWorld();
-        startFall(210, fw.i * 3.4, fw.j * 3.4); // small hop outward
+        const dr = iso.roofJumpDrift(fw.i, fw.j, m.i, m.j, m.b);
+        startFall(210, dr.i * 3.4, dr.j * 3.4); // small hop outward
       }
       if (keys.KeyZ || keys.KeyJ) startAttack('punch');
       else if (keys.KeyX || keys.KeyK) startAttack('kick');
@@ -1337,10 +1347,12 @@
       if (c.flying) {
         c.i += c.vx * dt; c.j += c.vy * dt;
         c.z -= 140 * dt;
-        // building hit
+        // building hit: contact whenever the car is inside the footprint and
+        // below the target's roofline (thrownCarHits — point-blank throws
+        // connect immediately instead of sailing over tall facades)
         const b = buildingAt(Math.floor(c.i), Math.floor(c.j));
-        if (b && !b.dead && c.z < 30) {
-          damageBuilding(b, 130, isoX(c.i, c.j), isoY(c.i, c.j) - 20);
+        if (b && !b.dead && iso.thrownCarHits(c.z, b)) {
+          damageBuilding(b, 130, isoX(c.i, c.j), isoY(c.i, c.j) - Math.max(20, c.z));
           c.flying = false; c.z = 0;
           state.shake = 8;
           addFloater(isoX(c.i, c.j), isoY(c.i, c.j) - 40, 'CRUNCH!', '#ff5f5f');
@@ -1655,17 +1667,28 @@
       return img && img.width === 320 && img.height === 320;
     });
     const climbBack = AssetLib.images['grom_back'];
-    if ((m.on === 'climb' || m.on === 'topout') && !m.attack && climbBack && climbBack.width > 0) {
+    if ((m.on === 'climb' || m.on === 'topout') && climbBack && climbBack.width > 0) {
       // Purpose-made back view: GROM's chest faces the wall (back to the
-      // camera) while climbing and hoisting over the roof lip — the
-      // articulated side-view rig is only used for wall attacks. This
-      // restores the orientation fix from 1b0db80 that the articulated
-      // climb rework regressed.
+      // camera) while climbing, hoisting over the roof lip, AND attacking
+      // the facade. Wall attacks render as a lunge INTO the wall from the
+      // back view — the articulated side-view rig would snap him around to
+      // face the camera mid-climb, breaking the chest-to-wall read.
       const GH = 205, gs = GH / climbBack.height;
       if (m.on === 'climb') {
-        // reach-cycle sway + whole-body bob synced to the arm alternation
-        ctx.rotate(Math.sin(m.animT * 1.5) * 0.045);
-        ctx.translate(0, -Math.abs(Math.sin(m.animT * 1.5)) * 8 * gs);
+        if (m.attack) {
+          // wall-smash lunge: ramp up to the contact frame, recoil after
+          const cf = m.attack.contact / m.attack.duration;
+          const u = Math.min(1, m.attack.t / m.attack.duration);
+          const p = u < cf ? u / cf : Math.max(0, 1 - (u - cf) / (1 - cf));
+          const mag = (m.attack.kind === 'kick' ? 16 : 10) * p;
+          const d = DIRS[m.dir] || [0, 1];   // facing points at the facade
+          ctx.translate(d[0] * mag * flip, d[1] * mag * 0.55);
+          ctx.rotate(p * 0.06 * flip);
+        } else {
+          // reach-cycle sway + whole-body bob synced to the arm alternation
+          ctx.rotate(Math.sin(m.animT * 1.5) * 0.045);
+          ctx.translate(0, -Math.abs(Math.sin(m.animT * 1.5)) * 8 * gs);
+        }
       } else {
         // top-out: crouch dip through the hoist, easing back to standing
         const tt = Math.min(1, (m.toT || 0) / (m.toDur || 0.42));
@@ -1770,21 +1793,24 @@
 
   function drawCarSprite(c, sx, sy, zoff) {
     const cell = c.info.cell;
-    let frame = c.vert ? 12 : 4; // rough heading choice from the 16-row sheet
-    let flip = false;
+    let frame;               // sheet row = travel heading (see carRowForWorldDir)
     if (c.driving) {
-      // moving cars pick the row from their travel axis and mirror for the
-      // reverse direction, so they read as driving where they're going
-      const vert = Math.abs(c.dj) > Math.abs(c.di);
-      frame = vert ? 12 : 4;
-      flip = vert ? c.dj < 0 : c.di < 0;
+      // driving cars pick the exact 16-direction row for their travel axis
+      frame = iso.carRowForWorldDir(c.di, c.dj);
+    } else if (c === police && police.dir !== undefined) {
+      // police walks the 8-way DIRS grid — convert its screen heading
+      const d = DIRS[police.dir];
+      const w = iso.screenDirToWorld(d[0], d[1]);
+      frame = iso.carRowForWorldDir(w.i, w.j);
+    } else {
+      // parked cars align with the road strip they sit on
+      frame = c.vert ? 11 : 5;
     }
     const f = frame % 16;
     const img = c.dead ? null : c.img;
     if (!img) return;
     ctx.save();
     ctx.translate(sx, sy - zoff);
-    if (flip) ctx.scale(-1, 1);
     const s = CAR_SCALE;
     ctx.drawImage(img, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
     if (c === police && !police.dead) {
