@@ -349,10 +349,10 @@
   ],
   "brownlight_master_1": [
     {
-      "x": 110,
-      "y": 101,
-      "w": 34,
-      "h": 52,
+      "x": 108,
+      "y": 122,
+      "w": 23,
+      "h": 32,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_1:win-000"
@@ -360,28 +360,28 @@
   ],
   "brownlight_master_2": [
     {
-      "x": 74,
-      "y": 121,
-      "w": 25,
-      "h": 44,
-      "shear": 0.5,
+      "x": 77,
+      "y": 131,
+      "w": 20,
+      "h": 35,
+      "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_2:win-000"
     },
     {
       "x": 119,
-      "y": 96,
-      "w": 33,
-      "h": 56,
+      "y": 110,
+      "w": 20,
+      "h": 36,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_2:win-001"
     },
     {
-      "x": 110,
-      "y": 177,
-      "w": 34,
-      "h": 52,
+      "x": 108,
+      "y": 197,
+      "w": 23,
+      "h": 32,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_2:win-002"
@@ -389,46 +389,46 @@
   ],
   "brownlight_master_3": [
     {
-      "x": 74,
-      "y": 121,
-      "w": 25,
-      "h": 44,
-      "shear": 0.5,
+      "x": 77,
+      "y": 131,
+      "w": 20,
+      "h": 35,
+      "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_3:win-000"
     },
     {
       "x": 119,
-      "y": 96,
-      "w": 33,
-      "h": 56,
+      "y": 110,
+      "w": 20,
+      "h": 36,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_3:win-001"
     },
     {
-      "x": 74,
-      "y": 196,
-      "w": 25,
-      "h": 44,
-      "shear": 0.5,
+      "x": 77,
+      "y": 206,
+      "w": 20,
+      "h": 35,
+      "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_3:win-002"
     },
     {
       "x": 119,
-      "y": 171,
-      "w": 33,
-      "h": 56,
+      "y": 185,
+      "w": 20,
+      "h": 36,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_3:win-003"
     },
     {
-      "x": 110,
-      "y": 250,
-      "w": 34,
-      "h": 52,
+      "x": 108,
+      "y": 271,
+      "w": 23,
+      "h": 32,
       "shear": -0.5,
       "occupiable": true,
       "id": "brownlight_master_3:win-004"
