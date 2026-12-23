@@ -49,4 +49,4 @@ returns to zero openness with zero browser errors.
 
 The next QA phase is independent image-backed references for the full corpus;
 the current reference file is intentionally only the known-regression fixture
-set, not a claim of independent approval for all 599 slots.
+set, not a claim of independent approval for all 595 current slots.

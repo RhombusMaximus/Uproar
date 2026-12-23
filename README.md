@@ -43,7 +43,7 @@ destruction damage per hit · collapse +500 · punch-smash pedestrians +150 · s
 - `tools/verify_frames.py` — prints measured frame grids of source sheets
 - `tools/test_iso.js` — dependency-free isometric math regression checks (`node tools/test_iso.js`)
 - `tools/test_geometry.js` — building-placement and civilian-animation invariants (`node tools/test_geometry.js`)
-- `tools/test_windows.js` — all 599 per-asset window transforms, duplicate detection, occupancy gates and occupant fit (`node tools/test_windows.js`)
+- `tools/test_windows.js` — all 595 per-asset window transforms, duplicate detection, occupancy gates and occupant fit (`node tools/test_windows.js`)
 - `tools/test_window_mutations.js` — deliberate facade-flip, drift, duplicate and removal defects (`node tools/test_window_mutations.js`)
 - `tools/test_doors.js` — all 55 door mappings, approach projection and open/close motion (`node tools/test_doors.js`)
 - `tools/test_roofs.js` — all 37 measured roof-front landmarks and kaiju roof-entry clamping (`node tools/test_roofs.js`)
