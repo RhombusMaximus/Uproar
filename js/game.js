@@ -1655,7 +1655,27 @@
       return img && img.width === 320 && img.height === 320;
     });
     const climbBack = AssetLib.images['grom_back'];
-    if (gromAnim && partsReady) {
+    if ((m.on === 'climb' || m.on === 'topout') && !m.attack && climbBack && climbBack.width > 0) {
+      // Purpose-made back view: GROM's chest faces the wall (back to the
+      // camera) while climbing and hoisting over the roof lip — the
+      // articulated side-view rig is only used for wall attacks. This
+      // restores the orientation fix from 1b0db80 that the articulated
+      // climb rework regressed.
+      const GH = 205, gs = GH / climbBack.height;
+      if (m.on === 'climb') {
+        // reach-cycle sway + whole-body bob synced to the arm alternation
+        ctx.rotate(Math.sin(m.animT * 1.5) * 0.045);
+        ctx.translate(0, -Math.abs(Math.sin(m.animT * 1.5)) * 8 * gs);
+      } else {
+        // top-out: crouch dip through the hoist, easing back to standing
+        const tt = Math.min(1, (m.toT || 0) / (m.toDur || 0.42));
+        const crouch = tt < 0.55 ? Math.sin(tt / 0.55 * Math.PI / 2)
+          : Math.cos((tt - 0.55) / 0.45 * Math.PI / 2);
+        ctx.translate(0, crouch * 6);
+      }
+      ctx.drawImage(climbBack, -120 * gs, -226 * gs + bob * 0.25,
+        climbBack.width * gs, GH);
+    } else if (gromAnim && partsReady) {
       // Local attack clocks always begin at anticipation; damage is emitted by
       // updateAttack on the matching extension/contact frame.
       const GH = 205, gs = GH / 320;
@@ -1737,8 +1757,14 @@
     }
     // pose frame already conveys punch/kick/climb (no rect overlays needed)
     ctx.restore();
-    // held car hovers over head (drawn outside the flip transform)
-    if (m.held) drawCarSprite(m.held, sx, sy - m.z - 220, 0);
+    // held car rides at GROM's grip: claw height, slightly in front of his
+    // facing (drawn outside the flip transform so it never mirrors)
+    if (m.held) {
+      const d = DIRS[m.dir] || [0, -1];
+      drawCarSprite(m.held,
+        sx + d[0] * 34,
+        sy - m.z - 148 + d[1] * 17 + Math.abs(Math.sin(m.animT)) * 4, 0);
+    }
   }
 
 
@@ -1922,7 +1948,22 @@
 
   // climb-punch facade holes on any context
   function drawHoles(b, ax, ay, c2) {
-    for (const h of (b.holes || [])) {
+    const holes = b.holes || [];
+    if (!holes.length) return;
+    // Holes live ONLY on their building's facade: clip to the sprite rect so
+    // craters near the roof lip or facade edge can never spill onto the sky,
+    // rubble, or a neighboring building. (ax, ay) is the sprite's
+    // bottom-center anchor in both the live renderer and the collapse
+    // snapshot, and the snapshot canvas already has 8 px of padding.
+    const img = AssetLib.images[iso.buildingImageKey(b)];
+    if (!img) return;
+    const s = b.s;
+    const cw = img.width * s, ch = img.height * s;
+    c2.save();
+    c2.beginPath();
+    c2.rect(ax - cw / 2, ay - ch, cw, ch);
+    c2.clip();
+    for (const h of holes) {
       c2.save();
       c2.translate(ax + h.x, ay + h.y);
       c2.beginPath();
@@ -1946,6 +1987,7 @@
       }
       c2.restore();
     }
+    c2.restore();   // facade clip off
   }
 
   function drawBuilding(b) {
@@ -2172,7 +2214,7 @@
     if (monster.held) {
       ctx.fillStyle = '#7dff5a';
       ctx.font = 'bold 16px monospace';
-      ctx.fillText('CAR OVERHEAD — PRESS E TO THROW!', canvas.width / 2 - 130, canvas.height - 20);
+      ctx.fillText('CAR IN HAND — PRESS E TO THROW!', canvas.width / 2 - 130, canvas.height - 20);
     }
     ctx.restore();
   }

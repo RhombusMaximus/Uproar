@@ -16,12 +16,12 @@ does not start half-off the roof. Normal roof movement can still walk off edges.
 landmarks using the footprint's normalized depth, rather than subtracting the
 same wall height from every ground-plane Y coordinate.
 
-Climbing uses the articulated GROM rig (idle/walk/punch/kick bone clips) with a
-procedural climb pose layered on the idle clip: alternating overhead arm
-reaches phased by `m.animT` (which only advances while actually climbing),
-opposing leg pumps, a tail sway and a small whole-body bob. `startClimb` points
-the 8-way facing at the building center so the pose reads chest-to-the-wall.
-`assets/monsters/grom_back.png` is a loading fallback only.
+Climbing renders `assets/monsters/grom_back.png` — the purpose-made back view
+that puts GROM's chest against the wall (his back to the camera) — for both the
+climb state (reach-cycle sway + whole-body bob, phased by `m.animT`) and the
+top-out hoist (crouch dip). The articulated side-view rig takes over only for
+punch/kick attacks while on the wall. `startClimb` points the 8-way facing at
+the building center so reads stay consistent.
 
 Reaching the roof lip no longer snaps: `startTopOut` runs a 0.42 s smoothstep
 hoist from the facade grip onto `clampRoofPoint`'s roof-plane target, with a
