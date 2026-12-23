@@ -78,6 +78,15 @@ window.ASSET_MANIFEST = {
      "shear": -0.5,
      "occupiable": false,
      "id": "beige_master:win-007"
+    },
+    {
+     "x": 82,
+     "y": 219,
+     "w": 25,
+     "h": 32,
+     "shear": 0.5,
+     "occupiable": false,
+     "id": "beige_master:win-008"
     }
    ],
    "doors": [
@@ -207,6 +216,33 @@ window.ASSET_MANIFEST = {
      "shear": -0.5,
      "occupiable": false,
      "id": "green_master:win-011"
+    },
+    {
+     "x": 41,
+     "y": 251,
+     "w": 24,
+     "h": 53,
+     "shear": 0.5,
+     "occupiable": true,
+     "id": "green_master:win-012"
+    },
+    {
+     "x": 69,
+     "y": 270,
+     "w": 31,
+     "h": 58,
+     "shear": 0.5,
+     "occupiable": true,
+     "id": "green_master:win-013"
+    },
+    {
+     "x": 103,
+     "y": 282,
+     "w": 28,
+     "h": 48,
+     "shear": 0.5,
+     "occupiable": true,
+     "id": "green_master:win-014"
     }
    ],
    "doors": [
@@ -401,6 +437,33 @@ window.ASSET_MANIFEST = {
      "shear": -0.5,
      "occupiable": false,
      "id": "green_master_2:win-017"
+    },
+    {
+     "x": 41,
+     "y": 308,
+     "w": 24,
+     "h": 51,
+     "shear": 0.5,
+     "occupiable": true,
+     "id": "green_master_2:win-018"
+    },
+    {
+     "x": 69,
+     "y": 330,
+     "w": 31,
+     "h": 49,
+     "shear": 0.5,
+     "occupiable": true,
+     "id": "green_master_2:win-019"
+    },
+    {
+     "x": 103,
+     "y": 342,
+     "w": 28,
+     "h": 43,
+     "shear": 0.5,
+     "occupiable": true,
+     "id": "green_master_2:win-020"
     }
    ],
    "doors": [
@@ -424,10 +487,10 @@ window.ASSET_MANIFEST = {
    "h": 191,
    "windows": [
     {
-     "x": 108,
-     "y": 122,
-     "w": 23,
-     "h": 32,
+     "x": 111,
+     "y": 127,
+     "w": 34,
+     "h": 37,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_1:win-000"
@@ -465,28 +528,28 @@ window.ASSET_MANIFEST = {
    "h": 266,
    "windows": [
     {
-     "x": 77,
-     "y": 131,
-     "w": 20,
-     "h": 35,
-     "shear": -0.5,
+     "x": 80,
+     "y": 122,
+     "w": 33,
+     "h": 52,
+     "shear": 0.5,
      "occupiable": true,
      "id": "brownlight_master_2:win-000"
     },
     {
-     "x": 119,
-     "y": 110,
-     "w": 20,
-     "h": 36,
+     "x": 120,
+     "y": 96,
+     "w": 33,
+     "h": 56,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_2:win-001"
     },
     {
-     "x": 108,
-     "y": 197,
-     "w": 23,
-     "h": 32,
+     "x": 111,
+     "y": 202,
+     "w": 34,
+     "h": 37,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_2:win-002"
@@ -524,46 +587,46 @@ window.ASSET_MANIFEST = {
    "h": 340,
    "windows": [
     {
-     "x": 77,
-     "y": 131,
-     "w": 20,
-     "h": 35,
-     "shear": -0.5,
+     "x": 80,
+     "y": 122,
+     "w": 33,
+     "h": 52,
+     "shear": 0.5,
      "occupiable": true,
      "id": "brownlight_master_3:win-000"
     },
     {
-     "x": 119,
-     "y": 110,
-     "w": 20,
-     "h": 36,
+     "x": 120,
+     "y": 96,
+     "w": 33,
+     "h": 56,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_3:win-001"
     },
     {
-     "x": 77,
-     "y": 206,
-     "w": 20,
-     "h": 35,
-     "shear": -0.5,
+     "x": 80,
+     "y": 197,
+     "w": 33,
+     "h": 52,
+     "shear": 0.5,
      "occupiable": true,
      "id": "brownlight_master_3:win-002"
     },
     {
-     "x": 119,
-     "y": 185,
-     "w": 20,
-     "h": 36,
+     "x": 120,
+     "y": 171,
+     "w": 33,
+     "h": 56,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_3:win-003"
     },
     {
-     "x": 108,
-     "y": 271,
-     "w": 23,
-     "h": 32,
+     "x": 111,
+     "y": 277,
+     "w": 34,
+     "h": 37,
      "shear": -0.5,
      "occupiable": true,
      "id": "brownlight_master_3:win-004"
@@ -601,7 +664,7 @@ window.ASSET_MANIFEST = {
    "h": 273,
    "windows": [
     {
-     "x": 21,
+     "x": 27,
      "y": 94,
      "w": 27,
      "h": 54,
@@ -610,7 +673,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_1:win-000"
     },
     {
-     "x": 61,
+     "x": 67,
      "y": 115,
      "w": 27,
      "h": 54,
@@ -619,7 +682,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_1:win-001"
     },
     {
-     "x": 121,
+     "x": 127,
      "y": 109,
      "w": 28,
      "h": 58,
@@ -628,7 +691,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_1:win-002"
     },
     {
-     "x": 161,
+     "x": 167,
      "y": 93,
      "w": 28,
      "h": 58,
@@ -658,7 +721,7 @@ window.ASSET_MANIFEST = {
    "h": 353,
    "windows": [
     {
-     "x": 21,
+     "x": 27,
      "y": 94,
      "w": 27,
      "h": 54,
@@ -667,7 +730,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_2:win-000"
     },
     {
-     "x": 61,
+     "x": 67,
      "y": 115,
      "w": 27,
      "h": 54,
@@ -676,7 +739,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_2:win-001"
     },
     {
-     "x": 121,
+     "x": 127,
      "y": 109,
      "w": 28,
      "h": 58,
@@ -685,7 +748,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_2:win-002"
     },
     {
-     "x": 161,
+     "x": 167,
      "y": 93,
      "w": 28,
      "h": 58,
@@ -694,7 +757,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_2:win-003"
     },
     {
-     "x": 21,
+     "x": 27,
      "y": 174,
      "w": 27,
      "h": 54,
@@ -703,7 +766,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_2:win-004"
     },
     {
-     "x": 61,
+     "x": 67,
      "y": 195,
      "w": 27,
      "h": 54,
@@ -712,7 +775,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_2:win-005"
     },
     {
-     "x": 121,
+     "x": 127,
      "y": 189,
      "w": 28,
      "h": 58,
@@ -721,7 +784,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_2:win-006"
     },
     {
-     "x": 161,
+     "x": 167,
      "y": 173,
      "w": 28,
      "h": 58,
@@ -751,7 +814,7 @@ window.ASSET_MANIFEST = {
    "h": 434,
    "windows": [
     {
-     "x": 21,
+     "x": 27,
      "y": 94,
      "w": 27,
      "h": 54,
@@ -760,7 +823,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-000"
     },
     {
-     "x": 61,
+     "x": 67,
      "y": 115,
      "w": 27,
      "h": 54,
@@ -769,7 +832,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-001"
     },
     {
-     "x": 121,
+     "x": 127,
      "y": 109,
      "w": 28,
      "h": 58,
@@ -778,7 +841,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-002"
     },
     {
-     "x": 161,
+     "x": 167,
      "y": 93,
      "w": 28,
      "h": 58,
@@ -787,7 +850,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-003"
     },
     {
-     "x": 21,
+     "x": 27,
      "y": 174,
      "w": 27,
      "h": 54,
@@ -796,7 +859,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-004"
     },
     {
-     "x": 61,
+     "x": 67,
      "y": 195,
      "w": 27,
      "h": 54,
@@ -805,7 +868,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-005"
     },
     {
-     "x": 121,
+     "x": 127,
      "y": 189,
      "w": 28,
      "h": 58,
@@ -814,7 +877,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-006"
     },
     {
-     "x": 161,
+     "x": 167,
      "y": 173,
      "w": 28,
      "h": 58,
@@ -823,7 +886,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-007"
     },
     {
-     "x": 21,
+     "x": 27,
      "y": 254,
      "w": 27,
      "h": 54,
@@ -832,7 +895,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-008"
     },
     {
-     "x": 61,
+     "x": 67,
      "y": 275,
      "w": 27,
      "h": 54,
@@ -841,7 +904,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-009"
     },
     {
-     "x": 121,
+     "x": 127,
      "y": 269,
      "w": 28,
      "h": 58,
@@ -850,7 +913,7 @@ window.ASSET_MANIFEST = {
      "id": "brownold_master_3:win-010"
     },
     {
-     "x": 161,
+     "x": 167,
      "y": 253,
      "w": 28,
      "h": 58,
@@ -1301,135 +1364,180 @@ window.ASSET_MANIFEST = {
    "windows": [
     {
      "x": 271,
-     "y": 125,
-     "w": 22,
-     "h": 28,
+     "y": 126,
+     "w": 21,
+     "h": 27,
      "shear": -0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-000"
     },
     {
-     "x": 22,
-     "y": 163,
-     "w": 22,
+     "x": 13,
+     "y": 161,
+     "w": 10,
      "h": 28,
      "shear": 0.5,
      "occupiable": false,
      "id": "pinkhotel_master:win-001"
     },
     {
-     "x": 48,
-     "y": 174,
-     "w": 22,
-     "h": 28,
+     "x": 32,
+     "y": 173,
+     "w": 17,
+     "h": 30,
      "shear": 0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-002"
     },
     {
      "x": 271,
-     "y": 172,
-     "w": 22,
-     "h": 28,
+     "y": 173,
+     "w": 21,
+     "h": 27,
      "shear": -0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-003"
     },
     {
-     "x": 74,
+     "x": 147,
      "y": 185,
-     "w": 22,
-     "h": 28,
+     "w": 12,
+     "h": 29,
+     "shear": -0.5,
+     "occupiable": false,
+     "id": "pinkhotel_master:win-004"
+    },
+    {
+     "x": 58,
+     "y": 187,
+     "w": 18,
+     "h": 30,
      "shear": 0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-005"
     },
     {
-     "x": 99,
-     "y": 196,
-     "w": 22,
-     "h": 28,
+     "x": 85,
+     "y": 200,
+     "w": 18,
+     "h": 30,
      "shear": 0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-006"
     },
     {
-     "x": 122,
-     "y": 198,
-     "w": 22,
-     "h": 27,
-     "shear": -0.5,
+     "x": 120,
+     "y": 201,
+     "w": 19,
+     "h": 30,
+     "shear": 0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-007"
     },
     {
-     "x": 22,
-     "y": 210,
-     "w": 22,
+     "x": 13,
+     "y": 208,
+     "w": 10,
      "h": 28,
      "shear": 0.5,
      "occupiable": false,
      "id": "pinkhotel_master:win-008"
     },
     {
-     "x": 274,
-     "y": 212,
-     "w": 18,
-     "h": 24,
+     "x": 267,
+     "y": 214,
+     "w": 25,
+     "h": 29,
      "shear": -0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-009"
     },
     {
-     "x": 48,
-     "y": 221,
-     "w": 22,
-     "h": 28,
+     "x": 31,
+     "y": 220,
+     "w": 17,
+     "h": 30,
      "shear": 0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-010"
     },
     {
-     "x": 74,
+     "x": 147,
      "y": 232,
-     "w": 22,
-     "h": 28,
+     "w": 12,
+     "h": 29,
+     "shear": -0.5,
+     "occupiable": false,
+     "id": "pinkhotel_master:win-011"
+    },
+    {
+     "x": 58,
+     "y": 234,
+     "w": 18,
+     "h": 30,
      "shear": 0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-012"
     },
     {
-     "x": 99,
-     "y": 243,
-     "w": 22,
-     "h": 28,
+     "x": 85,
+     "y": 247,
+     "w": 18,
+     "h": 30,
      "shear": 0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-013"
     },
     {
-     "x": 122,
-     "y": 245,
-     "w": 22,
-     "h": 27,
-     "shear": -0.5,
+     "x": 120,
+     "y": 248,
+     "w": 19,
+     "h": 30,
+     "shear": 0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-014"
     },
     {
-     "x": 230,
-     "y": 247,
-     "w": 33,
-     "h": 40,
+     "x": 231,
+     "y": 249,
+     "w": 27,
+     "h": 37,
      "shear": -0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-015"
     },
     {
-     "x": 124,
-     "y": 286,
+     "x": 174,
+     "y": 270,
+     "w": 24,
+     "h": 38,
+     "shear": -0.5,
+     "occupiable": true,
+     "id": "pinkhotel_master:win-016"
+    },
+    {
+     "x": 68,
+     "y": 271,
      "w": 20,
-     "h": 27,
+     "h": 29,
+     "shear": 0.5,
+     "occupiable": false,
+     "id": "pinkhotel_master:win-017"
+    },
+    {
+     "x": 87,
+     "y": 279,
+     "w": 21,
+     "h": 26,
+     "shear": 0.5,
+     "occupiable": false,
+     "id": "pinkhotel_master:win-018"
+    },
+    {
+     "x": 123,
+     "y": 280,
+     "w": 23,
+     "h": 32,
      "shear": -0.5,
      "occupiable": true,
      "id": "pinkhotel_master:win-019"

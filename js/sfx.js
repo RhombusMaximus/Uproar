@@ -58,6 +58,7 @@ window.SFX = (function () {
     siren: () => { if (muted.v) return; const c = ensure(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.setValueAtTime(600, c.currentTime); o.frequency.linearRampToValueAtTime(900, c.currentTime + 0.4); o.frequency.linearRampToValueAtTime(600, c.currentTime + 0.8); g.gain.value = 0.05; g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.85); o.connect(g); g.connect(master); o.start(); o.stop(c.currentTime + 0.9); },
     roar: () => { noise(0.7, 0.08, 0.4, 220, 0.6); tone(120, 'sawtooth', 0.05, 0.6, 0.3, 60); setTimeout(() => tone(180, 'sawtooth', 0.05, 0.5, 0.2, 80), 140); },
     hurt: () => { tone(280, 'square', 0.005, 0.12, 0.2, 120); },
+    honk: () => { tone(370, 'square', 0.01, 0.11, 0.2); setTimeout(() => tone(300, 'square', 0.01, 0.14, 0.2), 130); },
     // title start fanfare
     start: () => { [262, 330, 392, 523].forEach((f, i) => setTimeout(() => tone(f, 'square', 0.01, 0.15, 0.15), i * 110)); },
     win: () => { [392, 494, 587, 784, 659, 784].forEach((f, i) => setTimeout(() => tone(f, 'square', 0.01, 0.2, 0.15), i * 150)); },

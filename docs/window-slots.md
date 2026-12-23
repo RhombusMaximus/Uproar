@@ -1,7 +1,7 @@
 # Per-asset window placeholders
 
 `tools/window_slots.json` contains hand-reviewed source-pixel rectangles for all
-37 building sprites: 595 visible windows, of which 226 are large enough to hold
+37 building sprites: 607 visible windows, of which 232 are large enough to hold
 a person. Empty lists are intentional for windowless assets.
 
 Each slot stores a stable `id`, `x`, `y`, `w`, `h`, `shear`, and `occupiable`. The coordinates

@@ -100,6 +100,14 @@
 
   function isRoad(i, j) { return (i % 4 === 3) || (j % 4 === 3); }
 
+  // ---------- ambient traffic constants ----------
+  const TRAFFIC_TARGET = 9;        // driving cars maintained on the road grid
+  const TRAFFIC_HARD_CAP = 12;     // never let driving cars exceed this
+  const TRAFFIC_GARAGE_CAP = 40;   // total cars[] ceiling (parked + traffic + wrecks)
+  const TRAFFIC_SPEED = 1.7;        // cruising speed, tiles/s
+  const TRAFFIC_FLEE_SPEED = 3.4;   // when GROM is near
+  let trafficSpawnCd = 0;           // seconds until the next edge spawn attempt
+
   function genWorld() {
     tiles = [];
     for (let j = 0; j < GRID_H; j++) {
@@ -238,6 +246,9 @@
     // parked cars along road strips (14 cars placed on road tiles)
     cars = [];
     for (let n = 0; n < 14; n++) placeParkedCar();
+    // ambient traffic: cars driving the road grid, replenished at map edges
+    trafficSpawnCd = 0;
+    for (let n = 0; n < TRAFFIC_TARGET; n++) spawnTrafficCar();
 
     // pedestrians on roads/sidewalks
     peds = [];
@@ -350,7 +361,7 @@
       }
       const doors = (info.doors || []).map(sl => window.UproarWindows.fromSource(sl, img, s, Math.random));
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
-        fallT: 0, roofH, windows, doors,
+        fallT: 0, roofH, roofFrontY: info.roofFrontY, windows, doors,
         // canonical anchor: the bottom/front vertex (SE corner) — same point the
         // draw/rubble/occlusion systems already use. Keeping cx/cy here means
         // hit math, particle spawn, rubble ellipse, and culling all line up
@@ -372,7 +383,10 @@
   }
   function buildingAt(i, j) {
     for (const b of buildings) {
-      if (b.dead) continue; // rubble is walkable
+      // dead buildings collapse to WALKABLE rubble — but while the pancake
+      // collapse is still crushing (age < 0.70 s) the footprint keeps blocking
+      // ordinary ground movement (docs/collapse-pancake.md).
+      if (b.dead && !window.UproarCollapse.footprintBlocking(b.collapseAge || 0)) continue;
       if (i >= b.bx && i < b.bx + b.fw && j >= b.by && j < b.by + b.fh) return b;
     }
     return null;
@@ -392,6 +406,66 @@
         vert: dirVert, held: false, flying: false, vx: 0, vy: 0, z: 0, dead: false });
       return;
     }
+  }
+
+  // ---------- ambient traffic: civilian cars driving on the road grid ----------
+  // Edge spawn: a car appears on a border road tile heading into the map.
+  // Vertical strips (i%4===3) run north-south, horizontal strips (j%4===3)
+  // run east-west — same axis convention as placeParkedCar's vert flag.
+  function spawnTrafficCar() {
+    if (cars.filter(c => c.driving).length >= TRAFFIC_HARD_CAP) return false;
+    if (cars.length >= TRAFFIC_GARAGE_CAP) return false;
+    const name = CIVILIAN_CARS[(Math.random() * CIVILIAN_CARS.length) | 0];
+    const info = M.cars[name], img = AssetLib.images['car_' + name];
+    if (!info || !img) return false;
+    for (let t = 0; t < 20; t++) {
+      const vert = Math.random() < 0.5;
+      let i, j, di, dj;
+      if (vert) {
+        i = 3 + 4 * ((Math.random() * 5) | 0);           // 3,7,11,15,19
+        if (i >= GRID_W) continue;
+        const south = Math.random() < 0.5;
+        j = south ? 0 : GRID_H - 1; dj = south ? 1 : -1; di = 0;
+      } else {
+        j = 3 + 4 * ((Math.random() * 3) | 0);           // 3,7,11
+        if (j >= GRID_H) continue;
+        const east = Math.random() < 0.5;
+        i = east ? 0 : GRID_W - 1; di = east ? 1 : -1; dj = 0;
+      }
+      if (!isRoad(i, j)) continue;
+      const pi = i + 0.5, pj = j + 0.5;
+      let crowded = false;
+      for (const c of cars) if (Math.hypot(c.i - pi, c.j - pj) < 1.0) { crowded = true; break; }
+      if (crowded) continue;
+      const c = { name, info, img, i: pi, j: pj, vert, held: false, flying: false, vx: 0, vy: 0, z: 0, dead: false,
+        driving: true, traffic: true, di, dj, ti: i, tj: j, fleeT: 0, panicT: 0, honkT: 0 };
+      trafficPickNext(c);
+      if (c.despawn) continue;                 // inbound straight already off-map (shouldn't happen)
+      cars.push(c);
+      return true;
+    }
+    return false;
+  }
+
+  // Choose the car's next target tile: prefer straight (65%), otherwise turn at
+  // intersections. Turns only succeed where the perpendicular tile is road, i.e.
+  // at the grid's (i%4===3, j%4===3) crossings. No candidates -> map edge -> despawn.
+  function trafficPickNext(c) {
+    const cands = [];
+    const dirs = [{ di: c.di, dj: c.dj }, { di: c.dj, dj: c.di }, { di: -c.dj, dj: -c.di }];
+    for (const d of dirs) {
+      const ni = c.ti + d.di, nj = c.tj + d.dj;
+      if (ni < 0 || nj < 0 || ni >= GRID_W || nj >= GRID_H) continue;
+      if (!isRoad(ni, nj)) continue;
+      cands.push(d);
+    }
+    if (!cands.length) { c.despawn = true; return; }
+    let pick;
+    const straightOk = cands.some(d => d.di === c.di && d.dj === c.dj);
+    if (straightOk && Math.random() < 0.65) pick = cands[0];
+    else pick = cands[(Math.random() * cands.length) | 0];
+    c.di = pick.di; c.dj = pick.dj;
+    c.ti += pick.di; c.tj += pick.dj;
   }
 
   function spawnPed(anywhere, at) {
@@ -468,7 +542,8 @@
     for (const di of [-r, r]) for (const dj of [-r, r]) {
       if (ni + di < 0.2 || nj + dj < 0.2 || ni + di > GRID_W - 0.2 || nj + dj > GRID_H - 0.2) return true;
       const b = buildingAt(Math.floor(ni + di), Math.floor(nj + dj));
-      if (b && !b.dead) return true;
+      // alive buildings and mid-collapse footprints both obstruct movement
+      if (b && (!b.dead || window.UproarCollapse.footprintBlocking(b.collapseAge || 0))) return true;
     }
     return false;
   }
@@ -494,7 +569,26 @@
     m.clU = Math.max(0, Math.min(1, proj));
     m.i = e1.i + (e2.i - e1.i) * m.clU;
     m.j = e1.j + (e2.j - e1.j) * m.clU;
+    // face the facade we are gripping: 8-way facing toward the building center
+    // so the articulated climb pose reads as chest-to-the-wall.
+    const bc = buildingCenter(b);
+    m.dir = dirFromVec(bc.x - isoX(m.i, m.j), bc.y - isoY(m.i, m.j));
     keys.Space = false;
+  }
+
+  // scripted hoist over the roof lip — replaces the old instant roof snap
+  function startTopOut() {
+    const m = monster;
+    m.on = 'topout';
+    m.state = 'topout';
+    m.toT = 0;
+    m.toDur = 0.42;
+    m.toFrom = { i: m.i, j: m.j };
+    const inward = facingWorld(); // monster.dir points at the facade
+    const fl = Math.hypot(inward.i, inward.j) || 1;
+    const tgt = iso.clampRoofPoint(m.b, m.i + inward.i / fl * 0.6, m.j + inward.j / fl * 0.6);
+    m.toI = tgt.i;
+    m.toJ = tgt.j;
   }
 
   function startFall(vz, wvx, wvy) {
@@ -552,6 +646,41 @@
     const m = monster;
     updateAttack(dt);
 
+    if (m.on === 'topout') {
+      // smoothstep hoist from the facade onto the roof plane, with a crouch
+      // landing (see the topout pose in drawMonster) — no teleport feel.
+      m.state = 'topout';
+      m.toT += dt;
+      const t = Math.min(1, m.toT / m.toDur);
+      const e = t * t * (3 - 2 * t);
+      m.i = m.toFrom.i + (m.toI - m.toFrom.i) * e;
+      m.j = m.toFrom.j + (m.toJ - m.toFrom.j) * e;
+      m.z = m.b.roofH + Math.sin(t * Math.PI) * 14; // small arc over the lip
+      if (t >= 1) {
+        m.on = 'roof';
+        m.state = 'idle';
+        clampToRoof(m);
+        // match the drawn roof plane exactly so the hand-off has no pop
+        const roofImg = AssetLib.images[iso.buildingImageKey(m.b)];
+        m.z = roofImg ? isoY(m.i, m.j) - iso.roofSurfaceY(m.b, isoY(m.i, m.j), roofImg)
+          : m.b.roofH;
+        SFX.play('stomp');
+        state.shake = 4;
+        puff(isoX(m.i, m.j), isoY(m.i, m.j) - m.z, 7, '#8a8f98');
+        addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 60, 'ON THE ROOF!', '#7dff5a');
+      }
+      return;
+    }
+
+    if (m.on === 'ride') {
+      // riding the pancake collapse down: support height is advanced by
+      // updateCollapse (band-stack displacement); SPACE jumps away early.
+      m.state = 'idle';
+      m.animT += dt * 3;
+      if (keys.Space) { keys.Space = false; m.rideB = null; startFall(160, 0, 0); return; }
+      return;
+    }
+
     if (m.on === 'climb') {
       // manual facade climbing: W/S climb, A/D shuffle, SPACE jumps off
       m.state = 'climb';
@@ -592,7 +721,7 @@
           }
         }
       }
-      if (m.z >= m.b.roofH - 0.01) { m.on = 'roof'; clampToRoof(m); addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 60, 'ON THE ROOF!', '#7dff5a'); }
+      if (m.z >= m.b.roofH - 0.01) startTopOut();
       if (m.z <= 0 && !keys.KeyW) { m.on = 'ground'; m.b = null; }
       return;
     }
@@ -749,7 +878,11 @@
       const b = m.b;
       if (b && !b.dead) {
         SFX.play('hit');
-        damageBuilding(b, Math.round(dmg * 0.9), isoX(m.i, m.j), isoY(m.i, m.j) - m.z + 20);
+        // impact point at hand (punch) / foot (kick) height on the facade
+        const hx = isoX(m.i, m.j);
+        const hy = isoY(m.i, m.j) - m.z - (kind === 'kick' ? 60 : 130);
+        damageBuilding(b, Math.round(dmg * 0.9), hx, hy);
+        punchFacadeHole(b, hx, hy, kind === 'kick' ? 26 : 18);
         // smash an occupied window at his hands if one is in reach
         if (b.windows) {
           const hxs = isoX(m.i, m.j) - cam.x, hys = isoY(m.i, m.j) - cam.y - m.z;
@@ -809,6 +942,25 @@
     if (bestB) {
       damageBuilding(bestB, dmg, isoX(hx, hy), isoY(hx, hy) + 20);
       hit = true;
+    } else {
+      // punching a mid-collapse building: the animation connects (a few chips
+      // and a hit accent) but there is no HP, score or full particle burst —
+      // collapse is committed (docs/collapse-pancake.md interaction rules).
+      for (const b of buildings) {
+        if (!b.dead || !b.collapsing) continue;
+        const center = buildingCenter(b);
+        const dx = center.x - isoX(hx, hy), dy = center.y + 30 - isoY(hx, hy);
+        const d = Math.hypot(dx / (TILE_W / 2), dy / (TILE_H / 2));
+        const tol = kind === 'kick' ? 1.9 : 1.55;
+        if (d < tol) {
+          SFX.play('hit');
+          const px2 = isoX(hx, hy), py2 = isoY(hx, hy) + 20;
+          for (let n = 0; n < 3 + ((Math.random() * 3) | 0); n++)
+            emitChip(b, px2 + rnd(-14, 14), py2 - rnd(0, 30), false);
+          puff(px2, py2, 2, '#ffffff');
+          break;
+        }
+      }
     }
     // police
     if (police && !police.dead) {
@@ -825,7 +977,27 @@
     if (hit) addFloater(isoX(hx, hy), isoY(hx, hy) - 30, kind === 'kick' ? 'KICK!' : 'SMASH!', '#ff5f5f');
   }
 
+  // ---------- climb-punch facade holes ----------
+  // A punch/kick mid-climb craters the wall at the impact point. Holes are
+  // stored in facade-local screen px (offset from the building's SE anchor)
+  // so they persist across camera moves and accumulate until collapse.
+  function punchFacadeHole(b, px, py, r) {
+    b.holes = b.holes || [];
+    if (b.holes.length >= 48) return;
+    b.holes.push({
+      x: px - isoX(b.bx + b.fw, b.by + b.fh),
+      y: py - isoY(b.bx + b.fw, b.by + b.fh),
+      r, seed: (b.holes.length * 137 + 13) % 997
+    });
+    for (let n = 0; n < 12; n++) {
+      debris(px + rnd(-r * 0.6, r * 0.6), py + rnd(-r * 0.6, r * 0.6),
+        ['#8a8f98', '#6e7278', '#c9a17b', '#4d4037'][(Math.random() * 4) | 0]);
+    }
+    SFX.play('crack');
+  }
+
   function damageBuilding(b, dmg, px, py) {
+    if (b.dead) return;   // collapse committed: no further damage or score
     b.hp -= dmg;
     state.score += dmg * (state.bonus || 1);
     state.killedBlock = (state.killedBlock || 0);
@@ -836,29 +1008,264 @@
     if (b.hp <= 0 && !b.dead) collapseBuilding(b);
   }
 
+  // ---------- pancake collapse (docs/collapse-pancake.md) ----------
+  // standing -> collapsing (0.00-1.30 s real time) -> rubble. The +500 is
+  // awarded once at trigger; damage/score on the building is disabled from
+  // then on. The footprint keeps blocking movement until 0.70 s, then it is
+  // walkable rubble.
+  const DUST_CAP = 160;      // live dust puffs (global)
+  const FRAG_CAP = 120;      // live solid fragments (global)
+  let dustLive = 0, fragLive = 0;
+
   function collapseBuilding(b) {
+    if (b.dead) return;                       // collapse is committed once
+    const m = monster;
     b.dead = true;
+    b.collapsing = true;
+    b.collapseAge = 0;
     b.fallT = 0;
     state.score += 500 * (state.bonus || 1);
     state.killedBlock = (state.killedBlock || 0) + 1;
-    state.shake = 12;
+    state.shake = 3;                          // small onset jolt (2-3 px)
     SFX.play('collapse'); SFX.play('roar');
+    buildCollapseSnapshot(b);                 // cache appearance once
+    genCollapseRubble(b);                     // rubble exists from the start
     const center = buildingCenter(b);
-    for (let n = 0; n < 40; n++) {
-      debris(center.x + rnd(-60, 60), center.y + rnd(-40, 40), ['#8a8f98', '#6e7278', '#c9a17b', '#4d4037'][(Math.random() * 4) | 0]);
-    }
     addFloater(center.x, center.y - 80, '+500 CRUNCH!', '#ffd166');
-    // kill everything under the rubble
-    for (const p of peds) {
-      if (p.state !== 'dead' && p.i > b.bx - 0.3 && p.i < b.bx + b.fw + 0.3 && p.j > b.by - 0.3 && p.j < b.by + b.fh + 0.3) squishPed(p, true);
-    }
-    // monster rides the collapse down
-    const m = monster;
-    if ((m.on === 'roof' && m.b === b) || (m.on === 'climb' && m.b === b)) {
+    // monster rides the collapse down (roof riders only; climbers are already
+    // on the moving facade and drop with it). Preserve the attachment offset;
+    // support height then follows the same band-stack displacement as the roof.
+    if (m.on === 'roof' && m.b === b) {
+      const roofImg = AssetLib.images[iso.buildingImageKey(b)];
+      m.rideZ0 = roofImg ? isoY(m.i, m.j) - iso.roofSurfaceY(b, isoY(m.i, m.j), roofImg)
+        : m.b.roofH;
+      m.on = 'ride';
+      m.rideB = b;
+      addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.rideZ0 - 40, 'RIDE IT DOWN!', '#ffd166');
+    } else if ((m.on === 'climb' || m.on === 'topout') && m.b === b) {
       m.b = null;
       startFall(60, 0, 0);
       addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 40, 'RIDE IT DOWN!', '#ffd166');
     }
+  }
+
+  // Cache the building's current damaged appearance (base sprite + cracks +
+  // holes + frozen windows/doors) into a tightly bounded offscreen canvas,
+  // ONCE per collapse. No monster, hit flashes, health bar or ground shadow.
+  function buildCollapseSnapshot(b) {
+    const img = AssetLib.images[iso.buildingImageKey(b)];
+    const s = b.s;
+    const w = Math.ceil(img.width * s) + 16, h = Math.ceil(img.height * s) + 16;
+    const snap = document.createElement('canvas');
+    snap.width = w; snap.height = h;
+    const c2 = snap.getContext('2d');
+    c2.imageSmoothingEnabled = false;
+    const ay = h - 8;                          // bottom-center anchor
+    const ax = w / 2;
+    c2.drawImage(img, ax - img.width * s / 2, ay - img.height * s, img.width * s, img.height * s);
+    if (b.windows) drawWindowSet(b, ax, ay, c2, true);   // frozen (baked-in)
+    drawDoors(b, ax, ay, c2);
+    if (b.hp < b.maxHp * 0.7) drawCracks(b, ax, ay, c2);
+    if (b.holes && b.holes.length) drawHoles(b, ax, ay, c2);
+    // per-type roof geometry: the cap is everything above the measured front
+    // roof corner, so band 0 never cuts through the roof silhouette.
+    const capH = Math.max(8, Math.round((b.roofFrontY !== undefined ? b.roofFrontY : img.height * 0.3) * s));
+    const facadeH = Math.max(12, Math.round(img.height * s - capH));
+    const bandCount = Math.max(3, Math.min(6, Math.round(facadeH / 16)));
+    const plan = window.UproarCollapse.planBands(facadeH, bandCount);
+    // rubble crest (8-14 px): the cap must pass below it by 0.70 s
+    const rubbleCrest = 8 + rndSeed(b.bx * 17 + b.by * 31, 0, 6);
+    const capTop52 = plan.totalH + capH;       // cap top above ground at burial start
+    const burialDist = Math.max(4, capTop52 - rubbleCrest * 0.6);
+    // facade/roof palette sampled from the snapshot pixels (chips/rubble colors)
+    const px = c2.getImageData(0, 0, w, h).data;
+    const sample = (sx2, sy2) => {
+      const xi = Math.max(0, Math.min(w - 1, Math.round(sx2))), yi = Math.max(0, Math.min(h - 1, Math.round(sy2)));
+      const o = (yi * w + xi) * 4;
+      return 'rgb(' + px[o] + ',' + px[o + 1] + ',' + px[o + 2] + ')';
+    };
+    const shade = (cstr, k) => {
+      const v = cstr.match(/\d+/g).map(Number);
+      return 'rgb(' + v.map(x => Math.max(0, Math.min(255, Math.round(x + k)))).join(',') + ')';
+    };
+    const facadeC = sample(w / 2, ay - facadeH * 0.5);
+    const roofC = sample(w / 2, ay - img.height * s + capH * 0.5);
+    b.col = {
+      snap, ay, capH, plan, rubbleCrest, burialDist,
+      capSrcY: ay - img.height * s,
+      pal: [facadeC, shade(facadeC, -30), shade(facadeC, 22), roofC, shade(roofC, -24), '#3f4550'],
+      em: { b1: [], b2: [], roofFrags: 0, gritDone: false, impactDone: false, skirtT: 0 }
+    };
+  }
+
+  // Rubble silhouette: generated ONCE, deterministic (seeded), 12-20 angular
+  // chunks over the projected footprint diamond, facade/roof palette, 8-14 px
+  // high, dark front contact edge. Revealed from ~0.18 s as material fails.
+  function genCollapseRubble(b) {
+    const em = b.col.pal;
+    const chunks = [];
+    const n = 12 + Math.floor(rndSeed(b.bx * 31 + b.by * 17 + 7, 0, 9));   // 12-20
+    let k = 0, tries = 0;
+    while (k < n && tries++ < 200) {
+      const u = rndSeed(b.bx * 3 + k * 61 + tries, 0.05, 0.95);
+      const v = rndSeed(b.by * 5 + k * 47 - tries, 0.05, 0.95);
+      if (u + v > 1) continue;                  // stay inside the front diamond
+      const x = (v * b.fh - u * b.fw) * HALF_W * 0.92;
+      const y = -(u * b.fw + v * b.fh) * HALF_H * 0.92;
+      const w2 = 6 + Math.floor(rndSeed(k * 13 + b.bx, 0, 9));
+      const h2 = 4 + Math.floor(rndSeed(k * 29 + b.by, 0, 6));   // 8-14 px silhouette
+      chunks.push({ x, y, w: w2, h: h2,
+        color: em[(k * 7 + b.bx) % 5 === 0 ? 3 : (k * 3 + b.by) % 3] });
+      k++;
+    }
+    chunks.sort((a, c) => a.y - c.y);           // rear first
+    b.col.rubble = { chunks };
+  }
+
+  // pre-rendered dust stamps: stepped 3px pixel clusters, 3 flat shades,
+  // no gradients/blur — made once at boot.
+  const DUST_STAMPS = [];
+  function makeDustStamps() {
+    const shades = ['#b9b4a6', '#98938a', '#767268']; // light edge, midtone, dark core
+    for (let s = 0; s < 5; s++) {
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = 24;
+      const c2 = cv.getContext('2d');
+      for (let n = 0; n < 40; n++) {
+        const a = rndSeed(s * 101 + n * 7, 0, Math.PI * 2);
+        const d = Math.sqrt(rndSeed(s * 53 + n * 13, 0, 1)) * 10;
+        const bx = 12 + Math.cos(a) * d, by = 12 + Math.sin(a) * d;
+        c2.fillStyle = shades[d < 4.5 ? 2 : d < 8 ? 1 : 0];
+        c2.fillRect(Math.round(bx / 3) * 3, Math.round(by / 3) * 3, 3, 3);
+      }
+      DUST_STAMPS.push(cv);
+    }
+  }
+  makeDustStamps();
+
+  // one dust puff at absolute screen (x, y); gy = ground depth for the painter queue
+  function emitDust(x, y, gy, big) {
+    if (dustLive >= DUST_CAP) return;          // saturated: suppress cosmetic
+    dustLive++;
+    const life = rnd(0.35, 0.65);
+    particles.push({
+      kind: 'dust', stamp: DUST_STAMPS[(Math.random() * DUST_STAMPS.length) | 0],
+      x, y, gy, t: 0, life,
+      w0: big ? rnd(10, 14) : rnd(6, 10), w1: big ? rnd(22, 28) : rnd(16, 28),
+      vx: (18 + Math.random() * 27) * (Math.random() < 0.5 ? -1 : 1),   // 18-45 px/s lateral
+      vy: -rnd(10, 25),                                                 // apparent rise
+      alpha: rnd(0.55, 0.75)
+    });
+  }
+
+  // one ballistic debris chip: 2x2 grit / 3x4 wall chip / 5x3 roof fragment,
+  // palette colors, iso-projected ground plane + separate elevation.
+  function emitChip(b, gx, gy, roofFrag) {
+    if (fragLive >= FRAG_CAP) return;
+    fragLive++;
+    const pal = b.col ? b.col.pal : ['#8a8f98', '#c9a17b', '#4d4037'];
+    particles.push({
+      kind: 'chip',
+      gx, gy,
+      z: rnd(2, 10),
+      vx: rnd(-65, 65), vy: -rnd(0, 30),        // ground-plane speed 25-65 px/s
+      vz: rnd(45, 90), g: rnd(300, 450),
+      w: roofFrag ? 5 : (Math.random() < 0.5 ? 2 : 3),
+      h: roofFrag ? 3 : (Math.random() < 0.5 ? 2 : 4),
+      color: roofFrag ? pal[3] : pal[(Math.random() * 3) | 0],
+      shadow: !!roofFrag, bounced: false, life: rnd(1.0, 1.8)
+    });
+  }
+
+  // per-frame collapse advance: emissions, hazards, shake events.
+  function updateCollapse(b, dt) {
+    const col = b.col;
+    if (!col) { b.collapsing = false; return; }
+    const TL = window.UproarCollapse.TL;
+    b.collapseAge += dt;
+    const age = b.collapseAge;
+    const em = col.em;
+    const bx = isoX(b.bx + b.fw, b.by + b.fh), by = isoY(b.bx + b.fw, b.by + b.fh);
+    const halfW = col.snap.width / 2;
+    const fr = window.UproarCollapse.bandFrames(col.plan, age);
+
+    // 0.00-0.10 anticipation: grit at the base + a small jolt
+    if (!em.gritDone && age > 0.04) {
+      em.gritDone = true;
+      state.shake = Math.max(state.shake, 2);
+      for (let n = 0; n < 4; n++) emitChip(b, bx + rnd(-halfW * 0.7, halfW * 0.7), by - rnd(0, 6), false);
+    }
+    // band crush: dust at the active crush front + a few wall chips per band
+    for (const f of fr.bands) {
+      if (f.srcH <= 0) continue;
+      if (!em.b1[f.i] && f.u > 0.12) {
+        em.b1[f.i] = true;
+        const frontY = by - (f.bottomR + Math.max(1, f.topR - f.bottomR));
+        for (let n = 0; n < 2; n++)
+          emitDust(bx + rnd(-halfW * 0.8, halfW * 0.8), frontY + rnd(-3, 3), by, false);
+      }
+      if (!em.b2[f.i] && f.u > 0.55) {
+        em.b2[f.i] = true;
+        const frontY = by - (f.bottomR + Math.max(1, f.topR - f.bottomR));
+        emitDust(bx + rnd(-halfW * 0.8, halfW * 0.8), frontY, by, false);
+        for (let n = 0; n < 2; n++) emitChip(b, bx + rnd(-halfW * 0.6, halfW * 0.6), frontY, false);
+      }
+    }
+    // ground skirt puffs around the footprint's two visible front edges
+    em.skirtT -= dt;
+    if (age > 0.10 && age < TL.impactEnd && em.skirtT <= 0) {
+      em.skirtT = 0.09;
+      const t = rnd(0.25, 0.9);
+      const side = Math.random() < 0.5;
+      const ex = side ? bx - b.fw * HALF_W * t : bx + b.fh * HALF_W * t;
+      const ey = side ? by - b.fw * HALF_H * t : by - b.fh * HALF_H * t;
+      emitDust(ex, ey - rnd(2, 8), ey, false);
+    }
+    // roof burial: 4-8 small roof-colored fragments detach
+    if (age >= TL.burialStart && age < TL.impactEnd &&
+        em.roofFrags < 6 && Math.random() < dt * 16) {
+      em.roofFrags++;
+      const drop = window.UproarCollapse.roofDrop(col.burialDist, age);
+      emitChip(b, bx + rnd(-halfW * 0.5, halfW * 0.5), by - fr.stackH - col.capH + drop, true);
+    }
+    // final impact: strongest dust burst + chips + 5-7 px shake decaying ~0.2 s
+    if (!em.impactDone && age >= 0.62) {
+      em.impactDone = true;
+      state.shake = 6;
+      SFX.play('stomp');
+      for (let n = 0; n < 9; n++) {
+        const t = rnd(0.15, 1.0);
+        const side = Math.random() < 0.5;
+        const ex = side ? bx - b.fw * HALF_W * t : bx + b.fh * HALF_W * t;
+        const ey = by - (side ? b.fw : b.fh) * HALF_H * t;
+        emitDust(ex + rnd(-8, 8), ey - rnd(0, 10), ey, true);
+      }
+      for (let n = 0; n < 4; n++) emitChip(b, bx + rnd(-halfW * 0.7, halfW * 0.7), by - rnd(0, 8), false);
+    }
+    // crush hazard 0.18-0.70: world-space footprint intersection, once each
+    if (window.UproarCollapse.crushHazardActive(age)) {
+      for (const p of peds) {
+        if (p.state === 'dead' || p.state === 'eaten') continue;
+        if (p.i >= b.bx && p.i < b.bx + b.fw && p.j >= b.by && p.j < b.by + b.fh) squishPed(p, true);
+      }
+      for (const c of cars) {
+        if (c.dead || c.held || c.flying) continue;
+        if (c.i >= b.bx && c.i < b.bx + b.fw && c.j >= b.by && c.j < b.by + b.fh) {
+          c.dead = true;
+          SFX.play('splat');
+          state.score += 100;
+          addFloater(isoX(c.i, c.j), isoY(c.i, c.j) - 20, 'FLAT +100', '#ff9e00');
+          puff(isoX(c.i, c.j), isoY(c.i, c.j), 6, '#8a8f98');
+        }
+      }
+    }
+    // monster riding: support follows the band-stack displacement; released at 0.52
+    const m = monster;
+    if (m.on === 'ride' && m.rideB === b) {
+      if (age >= TL.burialStart) { m.rideB = null; startFall(0, 0, 0); }
+      else m.z = Math.min(m.rideZ0, Math.max(fr.stackH, m.rideZ0 - fr.lost));
+    }
+    if (age >= TL.dustEnd) b.collapsing = false;
   }
 
   function destroyPolice() {
@@ -884,6 +1291,7 @@
     }
     if (best) {
       best.held = true;
+      best.driving = false; // grabbed out of traffic; it lands as a wreck when thrown
       m.held = best;
       SFX.play('grab');
       addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 130, 'GRABBED!', '#7dff5a');
@@ -913,6 +1321,7 @@
     const c = m.held;
     if (!c) return;
     c.held = false;
+    c.driving = false; // stays a thrown projectile / wreck — never resumes driving
     m.held = null;
     c.flying = true;
     SFX.play('whoosh');
@@ -946,7 +1355,74 @@
         }
         c.i = Math.max(0.2, Math.min(GRID_W - 0.2, c.i));
         c.j = Math.max(0.2, Math.min(GRID_H - 0.2, c.j));
+      } else if (c.driving && !c.held) {
+        // ambient traffic: drive tile-to-tile along the road grid
+        const dm = Math.hypot(monster.i - c.i, monster.j - c.j);
+        // GROM nearby: flee (speed up) and honk
+        if (dm < 2.6) {
+          c.fleeT = Math.max(c.fleeT, 1.2);
+          if (c.honkT <= 0) {
+            c.honkT = 2.5;
+            SFX.play('honk');
+            addFloater(isoX(c.i, c.j), isoY(c.i, c.j) - 30, 'HONK!', '#ffd166');
+          }
+        }
+        // GROM body-blocks the car: stop, panic, then U-turn/flee
+        if (dm < 0.85 && c.panicT <= 0 && monster.z < 60) {
+          c.panicT = 1.0;
+          SFX.play('honk');
+          addFloater(isoX(c.i, c.j), isoY(c.i, c.j) - 40, 'SCREECH!', '#ff9e00');
+        }
+        c.honkT -= dt; c.fleeT -= dt;
+        if (c.panicT > 0) {
+          c.panicT -= dt;
+          if (c.panicT <= 0) {
+            // U-turn if the road behind is clear, otherwise any road option
+            const ri = -c.di, rj = -c.dj;
+            const bi = c.ti + ri * 2, bj = c.tj + rj * 2; // one tile back from the current target
+            if (bi >= 0 && bj >= 0 && bi < GRID_W && bj < GRID_H && isRoad(bi, bj)) {
+              c.di = ri; c.dj = rj; c.ti = bi; c.tj = bj;
+            } else trafficPickNext(c);
+            c.fleeT = 2.5;
+          }
+          continue;
+        }
+        const sp = c.fleeT > 0 ? TRAFFIC_FLEE_SPEED : TRAFFIC_SPEED;
+        const tx = c.ti + 0.5 + c.dj * 0.18;   // right-hand lane offset
+        const ty = c.tj + 0.5 - c.di * 0.18;
+        const dx = tx - c.i, dy = ty - c.j, dist = Math.hypot(dx, dy);
+        const step = sp * dt;
+        if (dist <= step || dist < 0.001) {
+          c.i = tx; c.j = ty;
+          c.vert = Math.abs(c.dj) > Math.abs(c.di); // keep draw orientation in sync
+          trafficPickNext(c);
+        } else {
+          c.i += dx / dist * step; c.j += dy / dist * step;
+        }
       }
+    }
+    // despawn edge cars (never while held/flying) and keep the fleet at target
+    if (cars.some(c => c.despawn)) {
+      const heldRef = monster.held;
+      cars = cars.filter(c => !(c.despawn && !c.held && !c.flying && c !== heldRef));
+      for (const c of cars) c.despawn = false;
+    }
+    trafficSpawnCd -= dt;
+    if (trafficSpawnCd <= 0) {
+      const driving = cars.reduce((n, c) => n + (c.driving ? 1 : 0), 0);
+      if (driving < TRAFFIC_TARGET && cars.length < TRAFFIC_GARAGE_CAP) {
+        trafficSpawnCd = spawnTrafficCar() ? 0.8 : 0.4;
+      } else if (cars.length >= TRAFFIC_GARAGE_CAP) {
+        // garage full: recycle the traffic wreck farthest from GROM (bounded array)
+        let far = null, fd = -1;
+        for (const c of cars) {
+          if (!c.traffic || c.driving || c.held || c.flying || c === monster.held) continue;
+          const d = Math.hypot(c.i - monster.i, c.j - monster.j);
+          if (d > fd) { fd = d; far = c; }
+        }
+        if (far) cars.splice(cars.indexOf(far), 1);
+        trafficSpawnCd = 1.0;
+      } else trafficSpawnCd = 1.0;
     }
   }
 
@@ -1096,12 +1572,39 @@
   }
   function updateParticles(dt) {
     for (const p of particles) {
-      p.life -= dt;
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      p.vz -= 500 * dt; p.z += p.vz * dt;
-      if (p.z < 0) { p.z = 0; p.vz *= -0.4; p.vx *= 0.6; }
+      if (p.kind === 'dust') {
+        // collapse dust: lateral drift + apparent rise, no ballistic z
+        p.t += dt;
+        p.life -= dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+      } else if (p.kind === 'chip') {
+        // ballistic debris chip: iso ground plane + separate elevation,
+        // one weak bounce, then it settles on the ground
+        p.life -= dt;
+        if (!p.grounded) {
+          p.gx += p.vx * dt; p.gy += p.vy * dt;
+          p.vz -= p.g * dt;
+          p.z += p.vz * dt;
+          if (p.z <= 0) {
+            p.z = 0;
+            if (!p.bounced) { p.bounced = true; p.vz *= -0.3; p.vx *= 0.6; p.vy *= 0.6; }
+            else { p.vz = 0; p.vx = 0; p.vy = 0; p.grounded = true; p.life = Math.min(p.life, 0.5); }
+          }
+        }
+      } else {
+        p.life -= dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vz -= 500 * dt; p.z += p.vz * dt;
+        if (p.z < 0) { p.z = 0; p.vz *= -0.4; p.vx *= 0.6; }
+      }
     }
-    particles = particles.filter((p) => p.life > 0);
+    particles = particles.filter((p) => {
+      if (p.life > 0) return true;
+      if (p.kind === 'dust') dustLive = Math.max(0, dustLive - 1);
+      else if (p.kind === 'chip') fragLive = Math.max(0, fragLive - 1);
+      return false;
+    });
     for (const f of floaters) { f.life -= dt; f.y -= 34 * dt; }
     floaters = floaters.filter((f) => f.life > 0);
   }
@@ -1152,13 +1655,7 @@
       return img && img.width === 320 && img.height === 320;
     });
     const climbBack = AssetLib.images['grom_back'];
-    if (m.on === 'climb' && climbBack && climbBack.width > 0) {
-      // Purpose-made back view: chest faces the wall instead of the camera.
-      const GH = 205, gs = GH / climbBack.height;
-      ctx.rotate(Math.sin(m.animT * 1.5) * 0.045);
-      ctx.drawImage(climbBack, -120 * gs, -226 * gs + bob * 0.25,
-        climbBack.width * gs, GH);
-    } else if (gromAnim && partsReady) {
+    if (gromAnim && partsReady) {
       // Local attack clocks always begin at anticipation; damage is emitted by
       // updateAttack on the matching extension/contact frame.
       const GH = 205, gs = GH / 320;
@@ -1171,11 +1668,30 @@
         const sampled = track.find(e => e.frame === gf) || track[Math.round(gf / 2)];
         const base = sampled || track[0] || { rot: 0, x: 0, y: 0 };
         if (m.on === 'climb' && !m.attack) {
+          // Real climb cycle: alternating overhead arm reaches (one hand up
+          // while the other pulls down), opposing leg pumps, tail sway. The
+          // phase is m.animT, which only advances while actually climbing.
           const swing = Math.sin(m.animT * 1.5);
           const climbRot = {
-            arm_front: 0.55 * swing, arm_back: -0.55 * swing,
-            leg_front: -0.3 * swing, leg_back: 0.3 * swing,
+            arm_front: Math.PI + 0.6 * swing, arm_back: Math.PI - 0.6 * swing,
+            leg_front: -0.45 * swing, leg_back: 0.45 * swing,
+            torso: 0.05 * swing,
             tail: 0.18 * Math.sin(m.animT * 0.7),
+            head_jaw: 0.08 * Math.sin(m.animT * 1.5 + 1),
+          }[p.name] || 0;
+          return { rot: base.rot + climbRot, x: base.x, y: base.y };
+        }
+        if (m.on === 'topout' && !m.attack) {
+          // Top-out landing: crouch absorbs the hoist (legs bend — with the
+          // sole anchor that sinks the body), arms press down on the roof
+          // lip, then everything eases back to the standing pose.
+          const t = Math.min(1, (m.toT || 0) / (m.toDur || 0.42));
+          const crouch = t < 0.55 ? Math.sin(t / 0.55 * Math.PI / 2)
+            : Math.cos((t - 0.55) / 0.45 * Math.PI / 2);
+          const climbRot = {
+            arm_front: 0.55 * crouch, arm_back: -0.55 * crouch,
+            leg_front: -0.6 * crouch, leg_back: 0.6 * crouch,
+            tail: 0.2 * crouch,
           }[p.name] || 0;
           return { rot: base.rot + climbRot, x: base.x, y: base.y };
         }
@@ -1193,6 +1709,10 @@
       // The painted-sole anchor owns vertical placement; idle breathing moves
       // bones inside the clip, never the gameplay root.
       ctx.translate(-160 * gs, -soleY * gs);
+      if (m.on === 'climb' && !m.attack) {
+        // whole-body bob synced to the reach cycle (~5 screen px)
+        ctx.translate(0, -Math.abs(Math.sin(m.animT * 1.5)) * 8 * gs);
+      }
       for (const p of GROM_PARTS) {
         const img = AssetLib.images['grom_part_' + p.name];
         ctx.save();
@@ -1205,6 +1725,12 @@
         ctx.drawImage(img, 0, 0, 320 * gs, 320 * gs);
         ctx.restore();
       }
+    } else if (m.on === 'climb' && climbBack && climbBack.width > 0) {
+      // Fallback only: purpose-made back view when the rig/parts are missing.
+      const GH = 205, gs = GH / climbBack.height;
+      ctx.rotate(Math.sin(m.animT * 1.5) * 0.045);
+      ctx.drawImage(climbBack, -120 * gs, -226 * gs + bob * 0.25,
+        climbBack.width * gs, GH);
     } else if (gi) {
       const GH = 205, gs = GH / gi.height;
       ctx.drawImage(gi, -gi.width * gs / 2, -gi.height * (277 / 320) * gs + bob * 0.4, gi.width * gs, GH);
@@ -1218,12 +1744,21 @@
 
   function drawCarSprite(c, sx, sy, zoff) {
     const cell = c.info.cell;
-    const frame = c.vert ? 12 : 4; // rough heading choice from the 16-row sheet
+    let frame = c.vert ? 12 : 4; // rough heading choice from the 16-row sheet
+    let flip = false;
+    if (c.driving) {
+      // moving cars pick the row from their travel axis and mirror for the
+      // reverse direction, so they read as driving where they're going
+      const vert = Math.abs(c.dj) > Math.abs(c.di);
+      frame = vert ? 12 : 4;
+      flip = vert ? c.dj < 0 : c.di < 0;
+    }
     const f = frame % 16;
     const img = c.dead ? null : c.img;
     if (!img) return;
     ctx.save();
     ctx.translate(sx, sy - zoff);
+    if (flip) ctx.scale(-1, 1);
     const s = CAR_SCALE;
     ctx.drawImage(img, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
     if (c === police && !police.dead) {
@@ -1271,35 +1806,150 @@
   function windowScreenPos(b, w, facePx, camx, camy) {
     return window.UproarWindows.screenPos(b, w, camx, camy, iso);
   }
-  function drawDoors(b, bx, by) {
+  function drawDoors(b, bx, by, c2) {
+    c2 = c2 || ctx;
     for (const d of b.doors || []) {
       const ww = d.w, hh = d.h;
-      ctx.save();
-      ctx.translate(bx + d.dx, by + d.dy);
-      ctx.transform(1, d.shear, 0, 1, 0, 0);
-      ctx.beginPath();ctx.rect(-ww / 2, -hh / 2, ww, hh);ctx.clip();
-      ctx.fillStyle = '#10151b';
-      ctx.fillRect(-ww / 2, -hh / 2, ww, hh);
+      c2.save();
+      c2.translate(bx + d.dx, by + d.dy);
+      c2.transform(1, d.shear, 0, 1, 0, 0);
+      c2.beginPath();c2.rect(-ww / 2, -hh / 2, ww, hh);c2.clip();
+      c2.fillStyle = '#10151b';
+      c2.fillRect(-ww / 2, -hh / 2, ww, hh);
       const leaf = window.UproarWindows.doorLeafBox(d);
-      ctx.fillStyle = window.UproarWindows.hashId(d.id) % 2 ? '#4c392b' : '#354d58';
-      ctx.fillRect(leaf.x, leaf.y, leaf.w, leaf.h);
-      ctx.strokeStyle = 'rgba(190,205,190,0.65)';
-      ctx.strokeRect(leaf.x, leaf.y, leaf.w, leaf.h);
-      ctx.fillStyle = '#d7c36a';
-      ctx.fillRect(leaf.x + leaf.w * 0.72, leaf.y + leaf.h * 0.5, 1.5, 1.5);
-      ctx.restore();
-      ctx.save();
-      ctx.translate(bx + d.dx, by + d.dy);
-      ctx.transform(1, d.shear, 0, 1, 0, 0);
-      ctx.strokeStyle = 'rgba(15,13,18,0.85)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(-ww / 2, -hh / 2, ww, hh);
-      ctx.restore();
+      c2.fillStyle = window.UproarWindows.hashId(d.id) % 2 ? '#4c392b' : '#354d58';
+      c2.fillRect(leaf.x, leaf.y, leaf.w, leaf.h);
+      c2.strokeStyle = 'rgba(190,205,190,0.65)';
+      c2.strokeRect(leaf.x, leaf.y, leaf.w, leaf.h);
+      c2.fillStyle = '#d7c36a';
+      c2.fillRect(leaf.x + leaf.w * 0.72, leaf.y + leaf.h * 0.5, 1.5, 1.5);
+      c2.restore();
+      c2.save();
+      c2.translate(bx + d.dx, by + d.dy);
+      c2.transform(1, d.shear, 0, 1, 0, 0);
+      c2.strokeStyle = 'rgba(15,13,18,0.85)';
+      c2.lineWidth = 1;
+      c2.strokeRect(-ww / 2, -hh / 2, ww, hh);
+      c2.restore();
     }
   }
 
 
+  // Facade window set, parameterized by target context + anchor so both the
+  // live renderer and the one-shot collapse snapshot paint the exact same
+  // appearance. `frozen` bakes the fire flicker (collapse freezes animation).
+  function drawWindowSet(b, ax, ay, c2, frozen) {
+    // snapshot mode (frozen): coordinates relative to the SE anchor — pass the
+    // anchor's absolute screen pos as the "cam" so screenPos subtracts it.
+    const camx = frozen ? isoX(b.bx + b.fw, b.by + b.fh) : cam.x;
+    const camy = frozen ? isoY(b.bx + b.fw, b.by + b.fh) : cam.y;
+    const artSlots = b.windows.length && b.windows[0].dx !== undefined;
+    for (const [wi, w] of b.windows.entries()) {
+      if (w.none) continue;
+      const stableHash = window.UproarWindows.hashId(w.id || b.imgIndex + ':' + wi);
+      const pixIndex = WINDOW_PEDS.length ? stableHash % WINDOW_PEDS.length : -1;
+      const pixPed = pixIndex >= 0 ? AssetLib.images[WINDOW_PEDS[pixIndex]] : null;
+      const ped = pixPed && pixPed.width > 0 ? pixPed : AssetLib.images['ch_Idle_0_0'];
+      const p = artSlots ? { x: ax + w.dx, y: ay + w.dy } : windowScreenPos(b, w, 64, camx, camy);
+      const sc = artSlots ? 1 : Math.min(1.15, Math.max(0.7, b.s / 0.62 * 0.62 + 0.3));
+      const ww = artSlots ? (w.w || 14) : 12 * sc;
+      const hh = artSlots ? (w.h || 15) : 14 * sc;
+      const damage = 1 - b.hp / b.maxHp;
+      const fire = damage > 0.3 && stableHash % 3 === 0;
+      c2.save();
+      c2.translate(p.x, p.y);
+      c2.transform(1, artSlots ? w.shear : w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
+      c2.beginPath();c2.rect(-ww / 2, -hh / 2, ww, hh);c2.clip();
+      c2.fillStyle = w.occ && !w.eaten ? '#3b3227' : '#141a22';
+      c2.fillRect(-ww / 2, -hh / 2, ww, hh);
+      if (w.occ && !w.eaten && ped) {
+        const box = window.UproarWindows.occupantBox(w, ped, WINDOW_PED_HEIGHT, sc);
+        c2.drawImage(ped, box.x, box.y, box.w, box.h);
+      }
+      const sashH = hh * 0.56;
+      const openAmount = w.openAmount || 0;
+      const sashY = hh / 2 - sashH - openAmount * hh * 0.5;
+      c2.fillStyle = 'rgba(100,158,180,0.28)';
+      c2.fillRect(-ww / 2, -hh / 2, ww, hh - sashH);
+      c2.fillStyle = 'rgba(100,158,180,0.42)';
+      c2.fillRect(-ww / 2, sashY, ww, sashH);
+      c2.strokeStyle = 'rgba(190,220,220,0.55)';
+      c2.strokeRect(-ww / 2, sashY, ww, sashH);
+      c2.beginPath();
+      c2.moveTo(-ww * 0.3, sashY + sashH * 0.2);
+      c2.lineTo(ww * 0.15, sashY + sashH * 0.55);
+      c2.stroke();
+      if (fire) {
+        c2.fillStyle = frozen ? 'rgba(255,105,35,0.55)'
+          : `rgba(255,105,35,${0.5 + Math.sin(state.time * 11 + stableHash % 100) * 0.18})`;
+        c2.fillRect(-ww / 2, -hh / 2, ww, hh);
+      }
+      c2.restore();
+      c2.save();
+      c2.translate(p.x, p.y);
+      c2.transform(1, artSlots ? w.shear : w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
+      c2.strokeStyle = 'rgba(15,13,18,0.8)';
+      c2.lineWidth = 1;
+      c2.strokeRect(-ww / 2, -hh / 2, ww, hh);
+      c2.restore();
+    }
+  }
+
+  // crack overlay (same palette/motion as before, on any context)
+  function drawCracks(b, ax, ay, c2) {
+    const img = AssetLib.images[iso.buildingImageKey(b)];
+    if (!img) return;
+    const dmg = 1 - b.hp / b.maxHp;
+    c2.save();
+    c2.globalAlpha = Math.min(0.85, dmg + 0.2);
+    c2.strokeStyle = '#1d1d24';
+    c2.lineWidth = 2;
+    const cy = ay - img.height * b.s * 0.5;
+    for (let k = 0; k < 3 + dmg * 5; k++) {
+      c2.beginPath();
+      let px = ax + rndSeed(k * 7 + b.bx * 13, -img.width * 0.25, img.width * 0.25);
+      let py = cy + rndSeed(k * 31 + b.by * 7, -img.height * 0.3, 10);
+      c2.moveTo(px, py);
+      for (let seg = 0; seg < 3; seg++) {
+        px += rndSeed(k * 11 + seg * 5 + b.bx, -14, 14);
+        py += rndSeed(k * 17 + seg * 9 + b.by, 4, 16);
+        c2.lineTo(px, py);
+      }
+      c2.stroke();
+    }
+    c2.restore();
+  }
+
+  // climb-punch facade holes on any context
+  function drawHoles(b, ax, ay, c2) {
+    for (const h of (b.holes || [])) {
+      c2.save();
+      c2.translate(ax + h.x, ay + h.y);
+      c2.beginPath();
+      const N = 10;
+      for (let k = 0; k <= N; k++) {
+        const a = k / N * Math.PI * 2;
+        const rr = h.r * (0.8 + rndSeed(h.seed + k * 7, 0, 0.45));
+        const px = Math.cos(a) * rr, py = Math.sin(a) * rr * 0.85;
+        if (k === 0) c2.moveTo(px, py); else c2.lineTo(px, py);
+      }
+      c2.closePath();
+      c2.fillStyle = '#0d1117';
+      c2.fill();
+      c2.strokeStyle = '#2a303a';
+      c2.lineWidth = 2;
+      c2.stroke();
+      c2.fillStyle = '#3f4550';
+      for (let k = 0; k < 3; k++) {
+        const hx = rndSeed(h.seed + k * 41, -h.r * 0.7, h.r * 0.7);
+        c2.fillRect(hx, rndSeed(h.seed + k * 17, -h.r * 0.4, h.r * 0.45), 4 + (k % 3) * 2, 3 + (k % 2) * 2);
+      }
+      c2.restore();
+    }
+  }
+
   function drawBuilding(b) {
+    if (b.dead) { drawCollapsedBuilding(b); return; }
     const img = AssetLib.images[iso.buildingImageKey(b)];
     if (!img) return;
     const sx = b.cx - cam.x, sy = b.cy - cam.y;
@@ -1309,111 +1959,82 @@
     // anchor: bottom-center of sprite at the footprint diamond's bottom vertex
     const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
     const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
-    ctx.save();
-    if (b.dead) {
-      ctx.globalAlpha = Math.max(0, 1 - b.fallT / 1.2);
-      ctx.translate(bx, by);           // scale about the footprint's south corner
-      ctx.scale(1 + b.fallT * 0.25, 1 - Math.min(1, b.fallT) * 0.75);
-      ctx.translate(0, Math.min(1, b.fallT) * 90 / (1 + b.fallT * 0.25));
-    }
     ctx.drawImage(img, bx - img.width * s / 2, by - img.height * s, img.width * s, img.height * s);
-    ctx.restore();
     // Facade placeholders use the asset's own rectangle dimensions. Large
     // windows can hold people; small panes only light up with damage/fire.
-    if (b.windows && !b.dead) {
-      const artSlots = b.windows.length && b.windows[0].dx !== undefined;
-      for (const [wi, w] of b.windows.entries()) {
-        if (w.none) continue;
-        const stableHash = window.UproarWindows.hashId(w.id || b.imgIndex + ':' + wi);
-        const pixIndex = WINDOW_PEDS.length ? stableHash % WINDOW_PEDS.length : -1;
-        const pixPed = pixIndex >= 0 ? AssetLib.images[WINDOW_PEDS[pixIndex]] : null;
-        const ped = pixPed && pixPed.width > 0 ? pixPed : AssetLib.images['ch_Idle_0_0'];
-        const p = artSlots ? { x: bx + w.dx, y: by + w.dy } : windowScreenPos(b, w, 64, cam.x, cam.y);
-        const sc = artSlots ? 1 : Math.min(1.15, Math.max(0.7, b.s / 0.62 * 0.62 + 0.3));
-        const ww = artSlots ? (w.w || 14) : 12 * sc;
-        const hh = artSlots ? (w.h || 15) : 14 * sc;
-        const damage = 1 - b.hp / b.maxHp;
-        const fire = damage > 0.3 && stableHash % 3 === 0;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.transform(1, artSlots ? w.shear : w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
-        // Opaque recess hides the baked-in closed glass; all moving content is
-        // clipped to the aperture, and the fixed frame is restored last.
-        ctx.beginPath();ctx.rect(-ww / 2, -hh / 2, ww, hh);ctx.clip();
-        ctx.fillStyle = w.occ && !w.eaten ? '#3b3227' : '#141a22';
-        ctx.fillRect(-ww / 2, -hh / 2, ww, hh);
-        if (w.occ && !w.eaten && ped) {
-          const box = window.UproarWindows.occupantBox(w, ped, WINDOW_PED_HEIGHT, sc);
-          ctx.drawImage(ped, box.x, box.y, box.w, box.h);
-        }
-        const sashH = hh * 0.56;
-        const openAmount = w.openAmount || 0;
-        const sashY = hh / 2 - sashH - openAmount * hh * 0.5;
-        ctx.fillStyle = 'rgba(100,158,180,0.28)';
-        ctx.fillRect(-ww / 2, -hh / 2, ww, hh - sashH);
-        ctx.fillStyle = 'rgba(100,158,180,0.42)';
-        ctx.fillRect(-ww / 2, sashY, ww, sashH);
-        ctx.strokeStyle = 'rgba(190,220,220,0.55)';
-        ctx.strokeRect(-ww / 2, sashY, ww, sashH);
-        ctx.beginPath();
-        ctx.moveTo(-ww * 0.3, sashY + sashH * 0.2);
-        ctx.lineTo(ww * 0.15, sashY + sashH * 0.55);
-        ctx.stroke();
-        if (fire) {
-          ctx.fillStyle = `rgba(255,105,35,${0.5 + Math.sin(state.time * 11 + stableHash % 100) * 0.18})`;
-          ctx.fillRect(-ww / 2, -hh / 2, ww, hh);
-        }
-        ctx.restore();
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.transform(1, artSlots ? w.shear : w.face === 'S' ? 0.5 : -0.5, 0, 1, 0, 0);
-        ctx.strokeStyle = 'rgba(15,13,18,0.8)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(-ww / 2, -hh / 2, ww, hh);
-        ctx.restore();
-      }
-    }
-    drawDoors(b, bx, by);
+    if (b.windows) drawWindowSet(b, bx, by, ctx, false);
+    drawDoors(b, bx, by, ctx);
     // crackage overlay
-    if (!b.dead && b.hp < b.maxHp * 0.7) {
-      const dmg = 1 - b.hp / b.maxHp;
-      ctx.save();
-      ctx.globalAlpha = Math.min(0.85, dmg + 0.2);
-      ctx.strokeStyle = '#1d1d24';
-      ctx.lineWidth = 2;
-      const cy = by - img.height * s * 0.5;
-      for (let k = 0; k < 3 + dmg * 5; k++) {
-        ctx.beginPath();
-        let px = bx + rndSeed(k * 7 + b.bx * 13, -img.width * 0.25, img.width * 0.25);
-        let py = cy + rndSeed(k * 31 + b.by * 7, -img.height * 0.3, 10);
-        ctx.moveTo(px, py);
-        for (let seg = 0; seg < 3; seg++) {
-          px += rndSeed(k * 11 + seg * 5 + b.bx, -14, 14);
-          py += rndSeed(k * 17 + seg * 9 + b.by, 4, 16);
-          ctx.lineTo(px, py);
-        }
-        ctx.stroke();
+    if (b.hp < b.maxHp * 0.7) drawCracks(b, bx, by, ctx);
+    // climb-punch holes: persistent facade craters, same dark palette as the
+    // crack overlay; jagged silhouette via deterministic per-hole seed.
+    if (b.holes && b.holes.length) drawHoles(b, bx, by, ctx);
+  }
+
+  // ---------- pancake collapse rendering (docs/collapse-pancake.md) ----------
+  // The cached snapshot is sliced bottom-up: intact upper bands translate down
+  // rigidly and unscaled; only the failing band compresses; the roof cap rides
+  // the stack, then buries behind the rubble crest. Ground anchor is fixed,
+  // width is always 1.0, and nothing fades.
+  function drawCollapsedBuilding(b) {
+    const col = b.col;
+    const img = AssetLib.images[iso.buildingImageKey(b)];
+    if (!col || !img) return;                 // defensive: never a silent hole
+    const TL = window.UproarCollapse.TL;
+    const age = b.collapseAge || 0;
+    const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
+    const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
+    const cullX = col.snap.width + 200;
+    if (bx < -cullX || bx > canvas.width + cullX) return;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;        // crisp slices, no bright seams
+    if (age < TL.impactEnd) {
+      const fr = window.UproarCollapse.bandFrames(col.plan, age);
+      // one shared stack jitter (bounded 0-2 px) so the upper mass stays coherent
+      let jit = 0;
+      for (const f of fr.bands) if (Math.abs(f.jitter) > Math.abs(jit)) jit = f.jitter;
+      const dstX = Math.round(bx - col.snap.width / 2 + jit);
+      for (const f of fr.bands) {
+        const hDst = f.topR - f.bottomR;
+        if (hDst <= 0 || f.srcH <= 0) continue;
+        const srcY = col.ay - f.srcFromBottom - f.srcH;
+        ctx.drawImage(col.snap, 0, srcY, col.snap.width, f.srcH,
+          dstX, Math.round(by - f.topR), col.snap.width, hDst);
       }
-      ctx.restore();
-    }
-    // rubble pile after collapse
-    if (b.dead && b.fallT > 0.9) {
-      const center = buildingCenter(b);
-      const rx = center.x - cam.x, ry = center.y - cam.y;
-      ctx.save();
-      ctx.globalAlpha = Math.min(1, (b.fallT - 0.9) * 3);
-      ctx.fillStyle = '#5b5f66';
-      ctx.beginPath();
-      ctx.ellipse(rx, ry + 10, b.fw * TILE_W * 0.42, b.fh * TILE_H * 0.4, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#7d828a';
-      for (let k = 0; k < 7; k++) {
-        const px = rx + rndSeed(k * 3 + b.bx * 5, -b.fw * TILE_W * 0.3, b.fw * TILE_W * 0.3);
-        const py = ry + 4 + rndSeed(k * 9 + b.by * 3, -b.fh * TILE_H * 0.25, b.fh * TILE_H * 0.2);
-        ctx.fillRect(px, py, 10 + (k % 3) * 5, 6 + (k % 4) * 4);
+      // rigid roof cap — never scaled; buries behind the rubble crest
+      if (age >= TL.crushEnd - 0.001 || fr.stackH < col.plan.totalH) {
+        const drop = window.UproarCollapse.roofDrop(col.burialDist, age);
+        const capTop = by - fr.stackH - col.capH + drop;
+        if (capTop < by - col.rubbleCrest * 0.6)
+          ctx.drawImage(col.snap, 0, col.capSrcY, col.snap.width, col.capH,
+            dstX, Math.round(capTop), col.snap.width, Math.round(col.capH));
       }
-      ctx.restore();
     }
+    // rubble: generated once at collapse start, revealed as material fails
+    // (fully present before the final impact — never a post-vanish fade-in)
+    const reveal = Math.max(0, Math.min(1, (age - 0.18) / 0.30));
+    if (reveal > 0) drawRubble(b, bx, by, reveal);
+    ctx.restore();
+  }
+
+  function drawRubble(b, bx, by, reveal) {
+    const r = b.col.rubble;
+    ctx.save();
+    ctx.globalAlpha = reveal;
+    for (const ch of r.chunks) {              // rear-to-front, footprint-shaped
+      ctx.fillStyle = ch.color;
+      ctx.fillRect(Math.round(bx + ch.x - ch.w / 2), Math.round(by + ch.y - ch.h),
+        ch.w, ch.h);
+    }
+    // dark contact edge along the two visible front edges of the footprint
+    ctx.strokeStyle = '#23262c';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(bx - b.fw * HALF_W * 0.95, by - b.fw * HALF_H * 0.95);
+    ctx.lineTo(bx, by);
+    ctx.lineTo(bx + b.fh * HALF_W * 0.95, by - b.fh * HALF_H * 0.95);
+    ctx.stroke();
+    ctx.restore();
   }
 
   // deterministic pseudo-random so cracks don't flicker
@@ -1433,8 +2054,35 @@
     ctx.drawImage(p.img, sx - p.img.width / 2, sy - p.img.height, p.img.width, p.img.height);
   }
 
+  // collapse dust / debris chips draw at their GROUND depth (painter queue)
+  function drawParticle(p) {
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    if (p.kind === 'dust') {
+      const f = Math.min(1, p.t / p.life);
+      // discrete size steps (6-10 px growing to 16-28 px), never a smooth inflate
+      const wNow = p.w0 + (p.w1 - p.w0) * (Math.floor(f * 3) / 2);
+      const fade = f < 0.7 ? 1 : Math.max(0, 1 - (f - 0.7) / 0.3);
+      ctx.globalAlpha = p.alpha * fade;
+      ctx.drawImage(p.stamp, Math.round(p.x - cam.x - wNow / 2),
+        Math.round(p.y - cam.y - wNow / 2), Math.round(wNow), Math.round(wNow));
+    } else if (p.kind === 'chip') {
+      if (p.shadow && p.z > 3) {           // landing shadow: larger fragments only
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.beginPath();
+        ctx.ellipse(Math.round(p.gx - cam.x), Math.round(p.gy - cam.y), 4, 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.round(p.gx - cam.x - p.w / 2),
+        Math.round(p.gy - cam.y - p.z - p.h / 2), p.w, p.h);
+    }
+    ctx.restore();
+  }
+
   function drawParticles() {
     for (const p of particles) {
+      if (p.gy !== undefined) continue;    // collapse particles live in the ents queue
       ctx.globalAlpha = Math.min(1, p.life * 2);
       ctx.fillStyle = p.color;
       if (p.soft) {
@@ -1591,7 +2239,7 @@
         }
         updateCars(dt);
         updatePolice(dt);
-        for (const b of buildings) if (b.dead && b.fallT < 1.2) b.fallT += dt * 1.4;
+        for (const b of buildings) if (b.dead && b.collapsing) updateCollapse(b, dt);
         checkWin();
         // City victory takes precedence when one collapse satisfies both goals.
         if (state.mode === 'play' && state.killedBlock >= state.quota) blockCleared(false);
@@ -1646,24 +2294,28 @@
     for (const p of props) drawProp(p);
     // corpses under things
     for (const p of peds) if (p.state === 'dead') drawPed(p);
-    // rubble (ground layer)
-    for (const b of buildings) if (b.dead && b.fallT > 0.9) drawBuilding(b);
+    // rubble (ground layer): the collapse is over the building image is gone
+    // and only the rubble remains — drawn under everything at ground depth
+    for (const b of buildings) if (b.dead && (b.collapseAge || 0) >= 0.70) drawBuilding(b);
     // depth-sorted entities: buildings (alive), cars, peds, monster, police
     const ents = [];
     // buildings sort by their FRONT (south) footprint vertex — center depth
     // under-orders tall buildings, making things in front of them draw on top
     // (reads as if standing on the roof). bFront = isoY(bx+fw, by+fh).
     const bFront = (b) => (b.bx + b.fw + b.by + b.fh) * 32;
-    for (const b of buildings) if (!(b.dead && b.fallT > 0.9)) ents.push({ d: bFront(b), f: () => drawBuilding(b) });
+    for (const b of buildings) if (!(b.dead && (b.collapseAge || 0) >= 0.70)) ents.push({ d: bFront(b), f: () => drawBuilding(b) });
     for (const c of cars) {
       if (c.held || c.dead) continue;
       ents.push({ d: isoY(c.i, c.j), f: () => drawCarSprite(c, isoX(c.i, c.j) - cam.x, isoY(c.i, c.j) - cam.y, c.z) });
     }
     for (const p of peds) if (p.state !== 'dead' && p.state !== 'eaten') ents.push({ d: isoY(p.i, p.j), f: () => drawPed(p) });
+    // collapse dust / debris chips join the painter queue at their ground
+    // positions — front-edge dust occludes the rubble, rear dust hides behind it
+    for (const p of particles) if (p.gy !== undefined) ents.push({ d: p.gy, f: () => drawParticle(p) });
     // rigged civilian (forge pipeline)
     if (riggedPed && rigLoadedCiv && walkClipRaw) ents.push({ d: isoY(riggedPed.i, riggedPed.j) + 1, f: drawRiggedPed });
     if (police && !police.dead) ents.push({ d: isoY(police.i, police.j), f: () => drawCarSprite(police, isoX(police.i, police.j) - cam.x, isoY(police.i, police.j) - cam.y, 0) });
-    let md = (monster.on === 'roof' || monster.on === 'climb') && monster.b
+    let md = ((monster.on === 'roof' || monster.on === 'climb' || monster.on === 'topout' || monster.on === 'ride') && monster.b)
       ? Math.max(isoY(monster.i, monster.j) + 1, bFront(monster.b) + 2)
       : isoY(monster.i, monster.j) + 1;
     // a kaiju isn't hidden by buildings shorter than himself — small shops
@@ -1700,7 +2352,7 @@
 
   function monsterOccluded() {
     const m = monster;
-    if (m.on === 'climb' || m.on === 'roof') return false;
+    if (m.on === 'climb' || m.on === 'roof' || m.on === 'topout') return false;
     const md = isoY(m.i, m.j) + 1;
     const mx = isoX(m.i, m.j) - cam.x, my = isoY(m.i, m.j) - cam.y;
     const mw = 130, mhTop = 210;

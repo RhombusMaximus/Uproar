@@ -16,10 +16,25 @@ does not start half-off the roof. Normal roof movement can still walk off edges.
 landmarks using the footprint's normalized depth, rather than subtracting the
 same wall height from every ground-plane Y coordinate.
 
-Climbing uses `assets/monsters/grom_back.png`, a purpose-generated matching back
-view with GROM's chest toward the wall. It is despeckled by `tools/prep_assets.py`
-from `assets-src/pixellab/grom/back.png`; ground, roof and falling retain the
-articulated rig. The back pose has a small simulation-driven rocking motion.
+Climbing uses the articulated GROM rig (idle/walk/punch/kick bone clips) with a
+procedural climb pose layered on the idle clip: alternating overhead arm
+reaches phased by `m.animT` (which only advances while actually climbing),
+opposing leg pumps, a tail sway and a small whole-body bob. `startClimb` points
+the 8-way facing at the building center so the pose reads chest-to-the-wall.
+`assets/monsters/grom_back.png` is a loading fallback only.
+
+Reaching the roof lip no longer snaps: `startTopOut` runs a 0.42 s smoothstep
+hoist from the facade grip onto `clampRoofPoint`'s roof-plane target, with a
+small arc over the lip and a crouch/land pose (legs bend, arms press down)
+that eases back to standing. The hand-off matches `roofSurfaceY` exactly, so
+there is no vertical pop.
+
+Punching/kicking while climbing craters the facade: `punchFacadeHole` stores a
+jagged, seeded hole in facade-local coordinates at the impact point (debris
+particles fly, `damageBuilding` still owns all damage accounting, and occupied
+windows in reach still get smashed). Holes accumulate per building and are
+drawn in the same dark palette as the crack overlay until the building
+collapses.
 
 `UproarIso.buildingImageKey` also fixes small buildings rendering a same-index
 large-building asset; the renderer and occlusion checks now use the correct
