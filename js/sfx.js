@@ -54,6 +54,7 @@ window.SFX = (function () {
     grab:  () => { tone(330, 'triangle', 0.01, 0.08, 0.2); },
     whoosh: () => { noise(0.3, 0.03, 0.25, 800, 0.4); },
     splat: () => { noise(0.12, 0.004, 0.3, 350, 0.6); tone(90, 'sine', 0.005, 0.1, 0.2, 45); },
+    boom:  () => { noise(0.5, 0.005, 0.55, 160, 0.5); tone(90, 'sine', 0.004, 0.45, 0.6, 28); noise(0.18, 0.003, 0.3, 900, 0.8); },
     stomp: () => { tone(75, 'sine', 0.004, 0.09, 0.3, 40); },
     siren: () => { if (muted.v) return; const c = ensure(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.setValueAtTime(600, c.currentTime); o.frequency.linearRampToValueAtTime(900, c.currentTime + 0.4); o.frequency.linearRampToValueAtTime(600, c.currentTime + 0.8); g.gain.value = 0.05; g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.85); o.connect(g); g.connect(master); o.start(); o.stop(c.currentTime + 0.9); },
     roar: () => { noise(0.7, 0.08, 0.4, 220, 0.6); tone(120, 'sawtooth', 0.05, 0.6, 0.3, 60); setTimeout(() => tone(180, 'sawtooth', 0.05, 0.5, 0.2, 80), 140); },

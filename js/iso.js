@@ -132,6 +132,17 @@
     return z < Math.max(30, b.roofH);
   }
 
+  // Elevated-monster shadow geometry (pure math). h = GROM's height in px
+  // ABOVE the surface the shadow sits on (0 = standing on it, e.g. on a roof).
+  // Radii shrink and alpha softens with distance from that surface; at h=0 it
+  // is exactly the classic ground shadow (rx 50 / ry 18 / a 0.5), and the
+  // shadow fades out entirely by h >= 460 so a long fall never plants a
+  // hard black blob far below him.
+  function shadowShape(h) {
+    const t = Math.max(0, Math.min(1, (h || 0) / 460));
+    return { rx: 50 * (1 - 0.5 * t), ry: 18 * (1 - 0.5 * t), a: 0.5 * (1 - t) * (1 - t) };
+  }
+
   // Roof-landing check for a falling kaiju. The fall must CROSS the roof
   // plane from above (zPrev >= roofH >= z); the old "z <= roofH" gate was
   // instantly true for any fall that STARTED below the roofline — jumping
@@ -182,7 +193,8 @@
     weightedBuildingIndex: weightedBuildingIndex,
     dirFromVec: dirFromVec, screenDirToWorld: screenDirToWorld,
     thrownCarHits: thrownCarHits,
-    roofLandingHit: roofLandingHit, roofJumpDrift: roofJumpDrift,
+    roofLandingHit: roofLandingHit,
+    shadowShape: shadowShape, roofJumpDrift: roofJumpDrift,
     carRowForWorldDir: carRowForWorldDir
   };
 })();

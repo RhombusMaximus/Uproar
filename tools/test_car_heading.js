@@ -56,9 +56,32 @@ for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
 // ---- wiring guard: game.js consults the row chooser; no stale 12/4 picks ----
 const src = fs.readFileSync(path.join(ROOT, 'js', 'game.js'), 'utf8');
 ok(/iso\.carRowForWorldDir\(c\.di, c\.dj\)/.test(src), 'driving cars use carRowForWorldDir');
-ok(/iso\.carRowForWorldDir\(w\.i, w\.j\)/.test(src), 'police heading uses carRowForWorldDir');
+ok(/iso\.carRowForWorldDir\(police\.di, police\.dj\)/.test(src), 'police heading uses carRowForWorldDir on its world axis');
+ok(!/police\.dir/.test(src), 'police DIRS(screen-cardinal) heading removed — drives world axes');
 ok(!/frame = c\.vert \? 12 : 4/.test(src), 'stale parked-car row 12/4 removed');
 ok(!/flip = vert \? c\.dj < 0 : c\.di < 0/.test(src), 'stale driving mirror-flip removed');
+
+// ---- thrown-car heading: spin seed + landing alignment ----
+ok(/c\.spinRow = iso\.carRowForWorldDir\(fw\.i, fw\.j\)/.test(src),
+  'throwCar seeds the tumble at the launch heading');
+ok(/c\.flyT \+= dt/.test(src), 'flight time advances (tumble clock)');
+ok(/c\.spinRow !== undefined \? c\.spinRow : 4\) \+ Math\.floor\(\(c\.flyT \|\| 0\) \* 9\)/.test(src),
+  'flying cars spin forward through the 16 rows from the launch heading');
+ok((src.match(/c\.vert = Math\.abs\(c\.vy\) > Math\.abs\(c\.vx\)/g) || []).length === 2,
+  'wreck lands aligned with its final heading (both landing paths)');
+ok((src.match(/c\.wreckVx = c\.vx; c\.wreckVy = c\.vy;/g) || []).length === 2,
+  'landing stores the final throw heading (both landing paths)');
+ok(/c\.wreckVx !== undefined\) \{\s*\n\s*frame = iso\.carRowForWorldDir\(c\.wreckVx, c\.wreckVy\);\s*\n\s*rdi = c\.wreckVx; rdj = c\.wreckVy;/.test(src),
+  'landed wreck keeps its final throw heading (axis -> cache, diagonal -> exact row)');
+// spin rows stay legal for a ~0.43 s flight (z=60, 140 px/s) and long flights
+const spinRow = 5; // world +i launch
+for (const t of [0, 0.21, 0.43, 2.0]) {
+  const f = (spinRow + Math.floor(t * 9)) % 16;
+  ok(f >= 0 && f <= 15 && Number.isInteger(f), 'tumble row legal at t=' + t + 's (row ' + f + ')');
+}
+// police world-axis speed keeps the old 160/70 screen px/s pace
+ok(/const spw = speed \/ Math\.hypot\(64, 32\)/.test(src),
+  'police world-axis step is scaled to the old on-screen pace');
 
 if (fails) { console.error('FAIL car heading rows: ' + fails + ' checks failed'); process.exit(1); }
 console.log('PASS car sprite row selection for travel heading and wiring');

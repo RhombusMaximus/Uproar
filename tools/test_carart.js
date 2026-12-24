@@ -91,8 +91,12 @@ ok(/window\.UproarCarArt\.build\(AssetLib\.images, ASSET_MANIFEST\.cars\)/.test(
 ok(/UproarCarArt\.get\(c\.name, rdi, rdj\)/.test(src), 'drawCarSprite consults the rotated cache');
 ok(/UproarCarArt\.get\('PixelWheels_PoliceCar_Lights', rdi, rdj\)/.test(src),
   'police lights overlay drawn from its rotated cache');
-ok(/!c\.held && !c\.flying\) \{ rdi = Math\.sign\(c\.di\)/.test(src),
-  'held/flying cars keep the raw sheet draw');
+ok(/frame = iso\.carRowForWorldDir\(police\.di, police\.dj\);\s*\n\s*rdi = police\.di; rdj = police\.dj;/.test(src),
+  'police body rides the road-aligned rotated cache (world-axis heading)');
+ok(/const fw = facingWorld\(\);\s*\n\s*frame = iso\.carRowForWorldDir\(fw\.i, fw\.j\);\s*\n\s*rdi = fw\.i; rdj = fw\.j;/.test(src),
+  'held car orients to the throw direction (facing); cache only for exact axis facings');
+ok(/c\.spinRow !== undefined \? c\.spinRow : 4\) \+ Math\.floor\(\(c\.flyT \|\| 0\) \* 9\)/.test(src),
+  'flying cars tumble via raw-sheet rows (per-frame rows, no cache mismatch)');
 // index.html loads carart.js before game.js
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 ok(/<script src="js\/carart\.js"><\/script>[\s\S]*<script src="js\/game\.js"><\/script>/.test(html),

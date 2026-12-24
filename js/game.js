@@ -273,6 +273,7 @@
     monster = {
       i: mi, j: mj, dir: 0, animT: 0, state: 'idle',
       punchT: 0, kickT: 0, attack: null, held: null, eatT: 0, moving: false,
+      throwT: 0, throwReleased: true,   // throw windup clock (js/throwfx.js)
       // climbing / rooftop state
       on: 'ground',            // ground | climb | roof | fall
       z: 0,                    // elevation above ground, screen px
@@ -485,7 +486,7 @@
   }
 
   function setupPolice() {
-    police = { name: 'PixelWheels_PoliceCar', i: 3.5, j: 0.5, dir: 4, speed: 0, img: AssetLib.images['car_PixelWheels_PoliceCar'],
+    police = { name: 'PixelWheels_PoliceCar', i: 3.5, j: 0.5, di: 0, dj: 1, img: AssetLib.images['car_PixelWheels_PoliceCar'],
       lightsImg: AssetLib.images['car_PixelWheels_PoliceCar_Lights'],
       info: M.cars['PixelWheels_PoliceCar'], dead: false, respawn: 0 };
   }
@@ -643,6 +644,15 @@
     const m = monster;
     m.punchT = Math.max(0, m.punchT - dt);
     m.kickT = Math.max(0, m.kickT - dt);
+    // throw windup clock: the projectile launches on the release frame
+    if (m.throwT > 0) {
+      m.throwT = Math.max(0, m.throwT - dt);
+      if (!m.throwReleased && m.throwT <= window.UproarThrowFx.TL.follow) {
+        m.throwReleased = true;
+        throwCar();                 // whoosh + flight begin at the hurl frame
+        state.shake = Math.max(state.shake, 3);
+      }
+    }
     if (!m.attack) return;
     m.attack.t += dt;
     if (!m.attack.hit && m.attack.t >= m.attack.contact) {
@@ -1242,6 +1252,72 @@
     });
   }
 
+  // ---------- throw impact explosion (budget math in js/throwfx.js) ----------
+  // warm fire stamps: same stepped 3px cluster technique as DUST_STAMPS,
+  // fire palette — made once at boot, no gradients/blur, no new assets
+  const WARM_STAMPS = [];
+  function makeWarmStamps() {
+    const shades = ['#ffd166', '#ff9e00', '#c2542e']; // hot rim, mid flame, dark smoke core
+    for (let s = 0; s < 4; s++) {
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = 24;
+      const c2 = cv.getContext('2d');
+      for (let n = 0; n < 40; n++) {
+        const a = rndSeed(s * 97 + n * 11, 0, Math.PI * 2);
+        const d = Math.sqrt(rndSeed(s * 41 + n * 17, 0, 1)) * 10;
+        const bx = 12 + Math.cos(a) * d, by = 12 + Math.sin(a) * d;
+        c2.fillStyle = shades[d < 4.5 ? 2 : d < 8 ? 1 : 0];
+        c2.fillRect(Math.round(bx / 3) * 3, Math.round(by / 3) * 3, 3, 3);
+      }
+      WARM_STAMPS.push(cv);
+    }
+  }
+  makeWarmStamps();
+
+  // one warm fire puff — shares the global DUST_CAP budget like emitDust
+  function emitWarm(x, y, gy) {
+    if (dustLive >= DUST_CAP) return;
+    dustLive++;
+    particles.push({
+      kind: 'dust', stamp: WARM_STAMPS[(Math.random() * WARM_STAMPS.length) | 0],
+      x, y, gy, t: 0, life: rnd(0.3, 0.5),
+      w0: rnd(8, 12), w1: rnd(18, 26),
+      vx: rnd(-60, 60), vy: -rnd(30, 70), alpha: rnd(0.7, 0.9)
+    });
+  }
+
+  // arcade impact explosion at absolute screen (x, y) with ground depth gy.
+  // scale 1 = full building hit (flash + fire + smoke + directional chips +
+  // shockwave ring + boom), ~0.45 = ground/ped landing puff (small ring,
+  // splat cue). Occupied-window/story damage routes through damageBuilding —
+  // this is layered VFX only, never gameplay math.
+  function impactExplosion(x, y, gy, scale, hvx, hvy) {
+    const plan = window.UproarThrowFx.planImpact(scale);
+    const TFX = window.UproarThrowFx.TL;
+    const hl = Math.hypot(hvx || 0, hvy || 0) || 1;
+    const sdx = ((hvx || 0) - (hvy || 0)) * HALF_W / hl;   // iso-projected throw dir
+    const sdy = ((hvx || 0) + (hvy || 0)) * HALF_H / hl;
+    particles.push({ kind: 'flash', x, y, t: 0, life: TFX.flash, w: plan.flashW });
+    for (let n = 0; n < plan.fire; n++)
+      emitWarm(x + rnd(-14, 14), y - rnd(0, 22), gy);
+    for (let n = 0; n < plan.smoke; n++)
+      emitDust(x + rnd(-18, 18), y - rnd(0, 16), gy, true);
+    for (let n = 0; n < plan.chips; n++) {
+      const sp = rnd(60, 150), a = rnd(-0.7, 0.7);
+      particles.push({
+        x, y: y - rnd(0, 10), z: rnd(6, 26),
+        vx: sdx * sp * Math.cos(a) + rnd(-30, 30),
+        vy: sdy * sp * 0.3 - rnd(10, 60),
+        vz: rnd(80, 220), s: rnd(2, 5),
+        color: ['#ffd166', '#ff9e00', '#c2542e', '#8a8f98'][(Math.random() * 4) | 0],
+        life: rnd(0.5, 1.1)
+      });
+    }
+    particles.push({ kind: 'ring', gx: x, gy, t: 0, life: plan.ringDur, r1: plan.ringR });
+    state.shake = Math.max(state.shake, plan.shake);
+    SFX.play(plan.boom ? 'boom' : 'splat');
+  }
+
   // per-frame collapse advance: emissions, hazards, shake events.
   function updateCollapse(b, dt) {
     const col = b.col;
@@ -1346,7 +1422,15 @@
   function interact() {
     const m = monster;
     if (m.on !== 'ground') { addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 60, 'too high up', '#9aa0a6'); return; }
-    if (m.held) { throwCar(); return; }
+    if (m.held) {
+      // start the windup->hurl animation; the car launches on the release
+      // frame (updateMonster fires throwCar at TL.windup)
+      if (m.throwT <= 0) {
+        m.throwT = window.UproarThrowFx.TL.total;
+        m.throwReleased = false;
+      }
+      return;
+    }
     // grab nearest car
     let best = null, bd = 1.3;
     for (const c of cars) {
@@ -1394,6 +1478,9 @@
     const fl = Math.hypot(fw.i, fw.j) || 1;
     c.vx = fw.i / fl * 9; c.vy = fw.j / fl * 9;   // tiles/s along facing
     c.z = 60;
+    c.spinRow = iso.carRowForWorldDir(fw.i, fw.j); // tumble starts at the launch heading
+    c.flyT = 0;
+    c.trailT = 0;                                  // in-flight smoke trail clock
     state.shake = 4;
   }
 
@@ -1402,28 +1489,49 @@
       if (c.flying) {
         c.i += c.vx * dt; c.j += c.vy * dt;
         c.z -= 140 * dt;
+        c.flyT += dt;               // drives the in-flight tumble (drawCarSprite)
+        // in-flight trail: a small smoke puff at the tail every 50 ms so the
+        // arc reads (plain capped soft particles — no new particle class)
+        c.trailT -= dt;
+        if (c.trailT <= 0) {
+          c.trailT = 0.05;
+          puff(isoX(c.i, c.j), isoY(c.i, c.j) - c.z, 1, '#9aa0a6');
+        }
         // building hit: contact whenever the car is inside the footprint and
         // below the target's roofline (thrownCarHits — point-blank throws
         // connect immediately instead of sailing over tall facades)
         const b = buildingAt(Math.floor(c.i), Math.floor(c.j));
         if (b && !b.dead && iso.thrownCarHits(c.z, b)) {
           // the car damages the story its flight height actually intersects
-          damageBuilding(b, 130, isoX(c.i, c.j), isoY(c.i, c.j) - Math.max(20, c.z), c.z);
+          const impactZ = Math.max(20, c.z);       // flight height at contact
+          damageBuilding(b, 130, isoX(c.i, c.j), isoY(c.i, c.j) - impactZ, c.z);
           c.flying = false; c.z = 0;
+          c.vert = Math.abs(c.vy) > Math.abs(c.vx); // wreck lies along its final heading
+          c.wreckVx = c.vx; c.wreckVy = c.vy;
           state.shake = 8;
           addFloater(isoX(c.i, c.j), isoY(c.i, c.j) - 40, 'CRUNCH!', '#ff5f5f');
+          impactExplosion(isoX(c.i, c.j), isoY(c.i, c.j) - impactZ,
+            isoY(c.i, c.j), 1, c.vx, c.vy);
         }
         if (c.z <= 0) {
           c.z = 0; c.flying = false;
+          c.vert = Math.abs(c.vy) > Math.abs(c.vx); // wreck lies along its final heading
+          c.wreckVx = c.vx; c.wreckVy = c.vy;
           for (const p of peds) {
             if (p.state !== 'dead' && p.state !== 'eaten' && Math.hypot(p.i - c.i, p.j - c.j) < 0.5) squishPed(p, true);
           }
           puff(isoX(c.i, c.j), isoY(c.i, c.j), 12, '#8a8f98');
+          // ground/ped landing: small impact puff + small ring (throwfx scale)
+          impactExplosion(isoX(c.i, c.j), isoY(c.i, c.j) - 8, isoY(c.i, c.j), 0.45, c.vx, c.vy);
           state.shake = 5;
         }
         c.i = Math.max(0.2, Math.min(GRID_W - 0.2, c.i));
         c.j = Math.max(0.2, Math.min(GRID_H - 0.2, c.j));
       } else if (c.driving && !c.held) {
+        // turn crossfade bookkeeping (drawCarSprite fades the previous heading)
+        if (c.pdi === undefined) { c.pdi = c.di; c.pdj = c.dj; }
+        if (c.di !== c.pdi || c.dj !== c.pdj) { c.pdi = c.di; c.pdj = c.dj; c.turnT = 0.16; }
+        if (c.turnT > 0) c.turnT -= dt;
         // ambient traffic: drive tile-to-tile along the road grid
         const dm = Math.hypot(monster.i - c.i, monster.j - c.j);
         // GROM nearby: flee (speed up) and honk
@@ -1499,30 +1607,50 @@
     if (!p) return;
     if (p.dead) {
       p.respawn -= dt;
-      if (p.respawn <= 0) { p.dead = false; p.i = 0.5; p.j = (Math.random() * GRID_H) | 0; }
+      if (p.respawn <= 0) { p.dead = false; p.i = 3.5; p.j = (Math.random() * GRID_H) | 0; } // respawn ON the i=3 road column
       return;
     }
     const distMon = Math.hypot(monster.i - p.i, monster.j - p.j);
     const speed = distMon < 2.2 ? 70 : 160;
-    let ni = p.i, nj = p.j;
-    const d = DIRS[p.dir];
-    // world dir from screen dir
-    const w = worldStep(d[0], d[1], speed, dt);
-    ni += w.wi; nj += w.wj;
+    // The cruiser drives the WORLD AXES (the iso road strips), not the 8-way
+    // screen DIRS: a screen-cardinal step is a world DIAGONAL, which used to
+    // make the car cut across the road grid ~81° off the strip it was on
+    // (measured). One tile along an axis covers hypot(64,32) ≈ 71.55 screen
+    // px, so this keeps the old on-screen pace (160/70 px/s).
+    const spw = speed / Math.hypot(64, 32);
+    if (p.di === undefined) { p.di = 0; p.dj = 1; }
+    // turn crossfade bookkeeping (drawCarSprite fades the previous heading)
+    if (p.pdi === undefined) { p.pdi = p.di; p.pdj = p.dj; }
+    if (p.di !== p.pdi || p.dj !== p.pdj) { p.pdi = p.di; p.pdj = p.dj; p.turnT = 0.16; }
+    if (p.turnT > 0) p.turnT -= dt;
+    const nni = p.i + p.di * spw * dt, nnj = p.j + p.dj * spw * dt;
     // clamp to grid bounds so the police never wanders off the map
-    ni = Math.max(0.2, Math.min(GRID_W - 0.2, ni));
-    nj = Math.max(0.2, Math.min(GRID_H - 0.2, nj));
+    const ni = Math.max(0.2, Math.min(GRID_W - 0.2, nni));
+    const nj = Math.max(0.2, Math.min(GRID_H - 0.2, nnj));
+    const blocked = ni !== nni || nj !== nnj;
     const onRoad = isRoad(Math.floor(ni), Math.floor(nj));
-    if (onRoad) { p.i = ni; p.j = nj; }
+    if (onRoad && !blocked) { p.i = ni; p.j = nj; }
     else {
-      // intersection: pick new direction that keeps on road
+      // strip end / map edge: pick a new world-axis direction that stays on road
       const cands = [];
-      for (let k = 0; k < 4; k++) {
-        const dd = DIRS[[0, 2, 4, 6][k]];
-        const w = worldStep(dd[0], dd[1], 1, 1);
-        if (isRoad(Math.floor(p.i + w.wi), Math.floor(p.j + w.wj))) cands.push([0, 2, 4, 6][k]);
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const ci = Math.floor(p.i + di), cj = Math.floor(p.j + dj);
+        if (ci >= 0 && ci < GRID_W && cj >= 0 && cj < GRID_H && isRoad(ci, cj)) cands.push([di, dj]);
       }
-      p.dir = cands.length ? cands[(Math.random() * cands.length) | 0] : (p.dir + 4) % 8;
+      if (cands.length) {
+        const pick = cands[(Math.random() * cands.length) | 0];
+        p.di = pick[0]; p.dj = pick[1];
+      } else {
+        // off the road grid: drive on until a strip is reached
+        p.i = ni; p.j = nj;
+      }
+    }
+    // wander: sometimes turn at intersections (where both strip families cross)
+    const ti = Math.floor(p.i), tj = Math.floor(p.j);
+    if (ti % 4 === 3 && tj % 4 === 3 && Math.random() < 2.5 * dt) {
+      const perps = [[-p.dj, p.di], [p.dj, -p.di]];
+      const pick = perps[(Math.random() * 2) | 0];
+      p.di = pick[0]; p.dj = pick[1];
     }
     // siren damages the monster when very close (not while elevated)
     if (distMon < 1.6 && monster.z < 40) {
@@ -1640,6 +1768,8 @@
   }
   function updateParticles(dt) {
     for (const p of particles) {
+      if (p.kind === 'flash') { p.life -= dt; continue; }   // static 2-frame flash
+      if (p.kind === 'ring') { p.t += dt; p.life -= dt; continue; } // expanding shockwave
       if (p.kind === 'dust') {
         // collapse dust: lateral drift + apparent rise, no ballistic z
         p.t += dt;
@@ -1764,31 +1894,84 @@
     drawGromClimbPart(legF, piv.leg, A.hipR, legR, true, gsBack, k);
   }
 
-  function drawMonster() {
+  // Highest roof strictly below a falling GROM whose footprint contains him.
+  // That roof plane takes his shadow (and raises his painter depth so the
+  // shadow renders above the building sprite, not under it). Honors the
+  // origin-roof guard from the landing check: while he is still over the
+  // roof he jumped from, the shadow goes to the ground, matching where a
+  // re-landing would be refused.
+  function roofUnderMonster(m) {
+    if (m.on !== 'fall') return null;
+    let best = null;
+    for (const b of buildings) {
+      if (b.dead) continue;
+      if (m.fallFromB && b === m.fallFromB && !m.leftFallOrigin) continue;
+      if (b.roofH >= m.z) continue;                 // roof above him can't catch the shadow
+      if (m.i < b.bx - 0.45 || m.i > b.bx + b.fw + 0.45 ||
+          m.j < b.by - 0.45 || m.j > b.by + b.fh + 0.45) continue;
+      if (!best || b.roofH > best.roofH) best = b;
+    }
+    return best;
+  }
+
+  function drawMonster(withShadow) {
     const m = monster;
     const sx = isoX(m.i, m.j) - cam.x, sy = isoY(m.i, m.j) - cam.y;
     const bounce = m.moving ? Math.abs(Math.sin(m.animT)) * 5 : 0;
     const flip = m.dir >= 2 && m.dir <= 3 ? 1 : -1; // gator sprite faces LEFT natively
     ctx.save();
     ctx.translate(sx, sy);
-    // shadow stays on the ground under the monster (dark asphalt needs a strong mark)
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 50, 18, 0, 0, Math.PI * 2);
-    ctx.fill();
+    // Shadow sits on the surface GROM is above/standing on: the roof plane
+    // for roof/topout/ride and falls over roofs, the ground while climbing
+    // (or falling over open ground) — shrinking/softening with his height
+    // ABOVE that surface (see UproarIso.shadowShape). Drawn here, just
+    // before his body, his painter depth already sorts above his building
+    // in the elevated states, so it lands on the roof surface, not the
+    // ground far below. withShadow===false (ghost silhouette redraw when he
+    // is occluded behind a facade) skips it so the shadow never bleeds
+    // through the building that hides him.
+    const shB = (m.on === 'roof' || m.on === 'topout') && m.b ? m.b
+      : roofUnderMonster(m);
+    let shLift = 0, shH = m.z;            // default: ground plane, height = z
+    if (m.on === 'ride') {
+      shLift = m.z; shH = 0;              // collapse rider: shadow rides the sinking stack with him
+    } else if (shB) {
+      const shImg = AssetLib.images[iso.buildingImageKey(shB)];
+      if (shImg) {
+        shLift = sy - (iso.roofSurfaceY(shB, isoY(m.i, m.j), shImg) - cam.y);
+        shH = Math.max(0, m.z - shB.roofH);  // 0 while standing on the roof
+      }
+    }
+    if (withShadow !== false) {
+      const sh = iso.shadowShape(shH);
+      if (sh.a > 0.01) {
+        ctx.fillStyle = 'rgba(0,0,0,' + sh.a.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.ellipse(0, -shLift, sh.rx, sh.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
     let lift = m.z;
-    if (m.on === 'roof' && m.b) {
+    if ((m.on === 'roof' || m.on === 'ride') && m.b) {
       const roofImg = AssetLib.images[iso.buildingImageKey(m.b)];
       if (roofImg) {
         const roofY = iso.roofSurfaceY(m.b, isoY(m.i, m.j), roofImg) - cam.y;
         lift = sy - roofY;
       }
+      if (m.on === 'ride') lift = m.z;   // collapsing stack has no live roof plane
     }
     ctx.translate(0, -lift); // body planted on ground, facade, or roof plane
     const bob = -bounce;
     const swing = Math.sin(m.animT) * 8;
     ctx.scale(flip, 1);
     const legSw = m.moving ? swing : 0;
+    // throw windup/hurl (js/throwfx.js): anticipation lean back, then the
+    // forward swing — same transform feeds the whole-sprite fallback too
+    if (m.throwT > 0) {
+      const tp = window.UproarThrowFx.throwPose(window.UproarThrowFx.TL.total - m.throwT);
+      ctx.rotate(tp.lean);
+      ctx.translate(-tp.carBack * 0.6, tp.carDrop * 0.4);
+    }
     // gator body sprite (side profile, feet at y=0); pose anims if available
     const poseFor = (m.state === 'climb') ? 'climb'
       : (m.punchT > 0.15) ? 'punch'
@@ -1879,6 +2062,16 @@
           }[p.name] || 0;
           return { rot: base.rot + climbRot, x: base.x, y: base.y };
         }
+        if (m.throwT > 0) {
+          // throw windup->hurl arm swing layered onto the idle/walk clip
+          // (ground only — throwfx pose math, no new art)
+          const tp = window.UproarThrowFx.throwPose(window.UproarThrowFx.TL.total - m.throwT);
+          const throwRot = {
+            arm_front: tp.armFront, arm_back: tp.armBack,
+            torso: tp.lean * 0.4, tail: -tp.lean * 0.8
+          }[p.name] || 0;
+          return { rot: base.rot + throwRot, x: base.x, y: base.y };
+        }
         return base;
       };
       // Anchor the painted soles, not the transparent bottom of the 320px
@@ -1925,76 +2118,104 @@
     // facing (drawn outside the flip transform so it never mirrors)
     if (m.held) {
       const d = DIRS[m.dir] || [0, -1];
+      // during the windup the car hauls back with GROM's arm (throwfx pose)
+      let ox = 0, oy = 0;
+      if (m.throwT > 0) {
+        const tp = window.UproarThrowFx.throwPose(window.UproarThrowFx.TL.total - m.throwT);
+        ox = -d[0] * tp.carBack; oy = tp.carDrop;
+      }
       drawCarSprite(m.held,
-        sx + d[0] * 34,
-        sy - m.z - 148 + d[1] * 17 + Math.abs(Math.sin(m.animT)) * 4, 0);
+        sx + d[0] * 34 + ox,
+        sy - m.z - 148 + d[1] * 17 + Math.abs(Math.sin(m.animT)) * 4 + oy, 0);
     }
   }
 
 
-  function drawCarSprite(c, sx, sy, zoff) {
+  // Blit one car sprite (body + police lights overlay) at a sheet row / cache
+  // heading. f = raw-sheet row; rdi/rdj = world heading for the rotated cache
+  // (UproarCarArt.get recomputes the residual from the actual vector, so a
+  // non-axis heading yields null -> exact raw row). alpha < 1 for turn fades.
+  function blitCarSprite(c, sx, sy, zoff, f, rdi, rdj, alpha) {
     const cell = c.info.cell;
+    const img = c.dead ? null : c.img;
+    if (!img) return;
+    const rot = window.UproarCarArt
+      ? window.UproarCarArt.get(c.name, rdi, rdj) : null;
+    const s = CAR_SCALE;
+    const a = (alpha === undefined || alpha > 1) ? 1 : alpha;
+    ctx.save();
+    ctx.translate(sx, sy - zoff);
+    if (rot) {
+      // rotated cache: sprite centered in a padded square, drawn at the same
+      // on-screen scale as the raw cell (cell*s on-screen px per cell unit)
+      if (a < 1) ctx.globalAlpha = a;
+      ctx.drawImage(rot.canvas, -rot.out * s / 2, -rot.out * s / 2, rot.out * s, rot.out * s);
+    } else {
+      const fr = ((f % 16) + 16) % 16;
+      if (a < 1) ctx.globalAlpha = a;
+      ctx.drawImage(img, 0, fr * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
+    }
+    if (c === police && !police.dead) {
+      const li = police.lightsImg;
+      const lrot = rot ? window.UproarCarArt.get('PixelWheels_PoliceCar_Lights', rdi, rdj) : null;
+      const blink = Math.floor(state.time * 6) % 2 ? 0.9 : 0.2;
+      ctx.globalAlpha = blink * a;
+      if (li && lrot) {
+        ctx.drawImage(lrot.canvas, -lrot.out * s / 2, -lrot.out * s / 2, lrot.out * s, lrot.out * s);
+      } else if (li) {
+        const fr = ((f % 16) + 16) % 16;
+        ctx.drawImage(li, 0, fr * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  function drawCarSprite(c, sx, sy, zoff) {
     let frame;               // sheet row = travel heading (see carRowForWorldDir)
     let rdi = 0, rdj = 0;    // world heading for the road-aligned cache lookup
     if (c.driving) {
       // driving cars pick the exact 16-direction row for their travel axis
       frame = iso.carRowForWorldDir(c.di, c.dj);
       if (!c.held && !c.flying) { rdi = Math.sign(c.di); rdj = Math.sign(c.dj); }
-    } else if (c === police && police.dir !== undefined) {
-      // police walks the 8-way DIRS grid — convert its screen heading
-      const d = DIRS[police.dir];
-      const w = iso.screenDirToWorld(d[0], d[1]);
-      frame = iso.carRowForWorldDir(w.i, w.j);
-      rdi = Math.sign(Math.round(w.i)); rdj = Math.sign(Math.round(w.j));
+    } else if (c === police && police.di !== undefined) {
+      // police drives the WORLD AXES along the road strips like traffic: same
+      // road-aligned row + rotated cache (residual 4.065° baked in carart.js)
+      frame = iso.carRowForWorldDir(police.di, police.dj);
+      rdi = police.di; rdj = police.dj;
+    } else if (c.held) {
+      // held car points where the throw will go: GROM's facing world direction.
+      // DIRS facings land on exact 22.5° rows (raw sheet); get() only engages
+      // the rotated cache for an exact world-axis facing, so the raw vector is
+      // passed and the cache decision is made from the true residual.
+      const fw = facingWorld();
+      frame = iso.carRowForWorldDir(fw.i, fw.j);
+      rdi = fw.i; rdj = fw.j;
+    } else if (c.flying) {
+      // thrown car tumbles forward through the 16 rows from its launch heading
+      // (raw sheet — rows change every frame, the cache is per-heading)
+      frame = (c.spinRow !== undefined ? c.spinRow : 4) + Math.floor((c.flyT || 0) * 9);
     } else {
-      // parked cars align with the road strip they sit on
-      frame = c.vert ? 11 : 5;
-      if (c.vert) { rdi = 0; rdj = 1; } else { rdi = 1; rdj = 0; }
-    }
-    const f = frame % 16;
-    const img = c.dead ? null : c.img;
-    if (!img) return;
-    // road-aligned pre-rendered sprite (js/carart.js); null → raw sheet draw
-    const rot = window.UproarCarArt
-      ? window.UproarCarArt.get(c.name, rdi, rdj) : null;
-    const s = CAR_SCALE;
-    if (rot) {
-      // rotated cache: sprite centered in a padded square, draw at the same
-      // on-screen scale as the raw cell (cell*s on-screen px per cell unit)
-      ctx.save();
-      ctx.translate(sx, sy - zoff);
-      ctx.drawImage(rot.canvas, -rot.out * s / 2, -rot.out * s / 2, rot.out * s, rot.out * s);
-      if (c === police && !police.dead) {
-        const li = police.lightsImg;
-        const lrot = window.UproarCarArt.get('PixelWheels_PoliceCar_Lights', rdi, rdj);
-        if (li && lrot) {
-          const blink = Math.floor(state.time * 6) % 2 ? 0.9 : 0.2;
-          ctx.globalAlpha = blink;
-          ctx.drawImage(lrot.canvas, -lrot.out * s / 2, -lrot.out * s / 2, lrot.out * s, lrot.out * s);
-          ctx.globalAlpha = 1;
-        } else if (li) {
-          const blink = Math.floor(state.time * 6) % 2 ? 0.9 : 0.2;
-          ctx.globalAlpha = blink;
-          ctx.drawImage(li, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
-          ctx.globalAlpha = 1;
-        }
-      }
-      ctx.restore();
-      return;
-    }
-    ctx.save();
-    ctx.translate(sx, sy - zoff);
-    ctx.drawImage(img, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
-    if (c === police && !police.dead) {
-      const li = police.lightsImg;
-      if (li) {
-        const blink = Math.floor(state.time * 6) % 2 ? 0.9 : 0.2;
-        ctx.globalAlpha = blink;
-        ctx.drawImage(li, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
-        ctx.globalAlpha = 1;
+      // parked cars align with the road strip they sit on; a landed wreck
+      // keeps its FINAL THROW HEADING instead (axis headings hit the rotated
+      // cache, diagonal headings an exact raw row)
+      if (c.wreckVx !== undefined) {
+        frame = iso.carRowForWorldDir(c.wreckVx, c.wreckVy);
+        rdi = c.wreckVx; rdj = c.wreckVy;
+      } else {
+        frame = c.vert ? 11 : 5;
+        if (c.vert) { rdi = 0; rdj = 1; } else { rdi = 1; rdj = 0; }
       }
     }
-    ctx.restore();
+    // intersection/turn: brief crossfade from the previous cached heading so
+    // the 90° row snap reads as a turn (cheap: one extra cached drawImage)
+    const turning = !c.held && !c.flying && (c.turnT || 0) > 0 &&
+      c.pdi !== undefined && (c.pdi !== rdi || c.pdj !== rdj);
+    if (turning) {
+      blitCarSprite(c, sx, sy, zoff, iso.carRowForWorldDir(c.pdi, c.pdj), c.pdi, c.pdj,
+        0.65 * c.turnT / 0.16);
+    }
+    blitCarSprite(c, sx, sy, zoff, frame, rdi, rdj);
   }
 
   function drawPed(p) {
@@ -2385,6 +2606,17 @@
       ctx.fillStyle = p.color;
       ctx.fillRect(Math.round(p.gx - cam.x - p.w / 2),
         Math.round(p.gy - cam.y - p.z - p.h / 2), p.w, p.h);
+    } else if (p.kind === 'ring') {
+      // ground shockwave: expanding iso ellipse on the ground plane (0.25 s)
+      const rf = window.UproarThrowFx.ringFrame(p.t, p);
+      if (rf.alpha > 0) {
+        ctx.strokeStyle = 'rgba(255,240,200,' + rf.alpha.toFixed(3) + ')';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(Math.round(p.gx - cam.x), Math.round(p.gy - cam.y),
+          Math.round(rf.rx), Math.round(rf.ry), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     }
     ctx.restore();
   }
@@ -2392,6 +2624,16 @@
   function drawParticles() {
     for (const p of particles) {
       if (p.gy !== undefined) continue;    // collapse particles live in the ents queue
+      if (p.kind === 'flash') {
+        // impact flash: bright stepped square for ~2 frames, then gone
+        ctx.globalAlpha = Math.min(1, p.life * 12);
+        const w = p.w || 40;
+        ctx.fillStyle = '#fff6d8';
+        ctx.fillRect(p.x - cam.x - w / 2, p.y - cam.y - w / 2, w, w);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(p.x - cam.x - w / 4, p.y - cam.y - w / 4, w / 2, w / 2);
+        continue;
+      }
       ctx.globalAlpha = Math.min(1, p.life * 2);
       ctx.fillStyle = p.color;
       if (p.soft) {
@@ -2624,8 +2866,12 @@
     // rigged civilian (forge pipeline)
     if (riggedPed && rigLoadedCiv && walkClipRaw) ents.push({ d: isoY(riggedPed.i, riggedPed.j) + 1, f: drawRiggedPed });
     if (police && !police.dead) ents.push({ d: isoY(police.i, police.j), f: () => drawCarSprite(police, isoX(police.i, police.j) - cam.x, isoY(police.i, police.j) - cam.y, 0) });
-    let md = ((monster.on === 'roof' || monster.on === 'climb' || monster.on === 'topout' || monster.on === 'ride') && monster.b)
-      ? Math.max(isoY(monster.i, monster.j) + 1, bFront(monster.b) + 2)
+    // A falling GROM with a roof under him gets the same elevated depth so his
+    // roof shadow renders above that building's sprite (he is above its roof
+    // plane, so nothing on it can occlude him or the shadow).
+    const fallShB = roofUnderMonster(monster);
+    let md = (((monster.on === 'roof' || monster.on === 'climb' || monster.on === 'topout' || monster.on === 'ride') && monster.b) || fallShB)
+      ? Math.max(isoY(monster.i, monster.j) + 1, bFront(monster.b || fallShB) + 2)
       : isoY(monster.i, monster.j) + 1;
     // a kaiju isn't hidden by buildings shorter than himself — small shops
     // that overlap him on screen must draw BEFORE him (no floating read).
@@ -2660,7 +2906,7 @@
     // silhouette so the player never loses him (standard iso remedy)
     if (monsterOccluded()) {
       ctx.globalAlpha = 0.4;
-      drawMonster();
+      drawMonster(false);   // no shadow in the ghost pass — it must not bleed through the occluder
       ctx.globalAlpha = 1;
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2696,6 +2942,7 @@ const bw = img.width * b.s, bh = img.height * b.s;
   window.__uproar = { state, buildings, cars, peds, monster, police, particles, tiles, __ctx: ctx,
     get: () => ({ buildings, cars, peds, monster, police, particles, floaters, tiles, cam }),
     debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding,
+      impactExplosion, throwState: () => ({ throwT: monster && monster.throwT, released: monster && monster.throwReleased, held: !!(monster && monster.held) }),
       gromRig: () => ({ clips: Object.keys(GMROM_CLIPS), attack: monster && monster.attack,
         climbBones: GROM_CLIMB_BONES,
         climbBonesEnabled: (v) => { GROM_CLIMB_BONES = v; return GROM_CLIMB_BONES; },

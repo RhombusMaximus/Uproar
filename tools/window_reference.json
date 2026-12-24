@@ -13,11 +13,11 @@
     {
       "asset": "brownlight_master_2",
       "id": "brownlight_master_2:win-000",
-      "x": 80,
-      "y": 122,
-      "w": 33,
-      "h": 52,
-      "shear": 0.5
+      "x": 77,
+      "y": 117,
+      "w": 16,
+      "h": 44,
+      "shear": -0.5
     },
     {
       "asset": "brownold_master_1",
@@ -37,11 +37,20 @@
     {
       "asset": "brownlight_master_3",
       "id": "brownlight_master_3:win-000",
-      "x": 80,
-      "y": 122,
-      "w": 33,
-      "h": 52,
-      "shear": 0.5
+      "x": 77,
+      "y": 117,
+      "w": 16,
+      "h": 44,
+      "shear": -0.5
+    },
+    {
+      "asset": "brownlight_master_3",
+      "id": "brownlight_master_3:win-002",
+      "x": 77,
+      "y": 192,
+      "w": 16,
+      "h": 44,
+      "shear": -0.5
     },
     {
       "asset": "pinkhotel_master",
