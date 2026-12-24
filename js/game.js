@@ -2387,9 +2387,17 @@
       ? Math.max(isoY(monster.i, monster.j) + 1, bFront(monster.b) + 2)
       : isoY(monster.i, monster.j) + 1;
     // a kaiju isn't hidden by buildings shorter than himself — small shops
-    // that overlap him on screen must draw BEFORE him (no floating read)
+    // that overlap him on screen must draw BEFORE him (no floating read).
+    // Tall buildings used to be skipped entirely, which painted the facade
+    // over him even when he stood IN FRONT of it: the front-corner sort key
+    // under-orders his point depth along most of a wide building's south/east
+    // face. A tall building only occludes him when he is NOT in its front
+    // zone (behind/beside it); in front, it must draw before him like the
+    // small shops. Climb/roof/topout positions stay inside the footprint, so
+    // the roof occlusion hand-off (md = bFront + 2) is untouched.
     for (const b of buildings) {
-      if (b.dead || b.roofH > 150) continue;
+      if (b.dead) continue;
+      if (b.roofH > 150 && !iso.inFrontOfBuilding(b, monster.i, monster.j)) continue;
       const img = AssetLib.images[iso.buildingImageKey(b)];
       if (!img) continue;
       const bx2 = isoX(b.bx + b.fw, b.by + b.fh) - cam.x, by2 = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
@@ -2426,6 +2434,10 @@
     const mw = 130, mhTop = 210;
     for (const b of buildings) {
       if (b.dead || b.roofH > 150 || (b.bx + b.fw + b.by + b.fh) * 32 <= md) continue;
+      // he stands IN FRONT of this facade: he draws over it (the render loop
+      // raises his sort key past it), so it must not count as an occluder or
+      // the ghost silhouette would double-draw him on top of his own body
+      if (iso.inFrontOfBuilding(b, m.i, m.j)) continue;
       const img = AssetLib.images[iso.buildingImageKey(b)];
       if (!img) continue;
       const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;

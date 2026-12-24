@@ -83,6 +83,21 @@
     };
   }
 
+  // Ground entity standing in front of a building: outside the footprint and
+  // past one of the two visible front faces (south /j+/, east /i+/). The
+  // painter queue sorts buildings by their FRONT (SE) corner depth, so any
+  // entity in this zone with a smaller (i+j) than the corner would otherwise
+  // be painted BEHIND a facade it is clearly standing in front of (the front
+  // band of a wide building is mostly under-ordered by a point-vs-corner key).
+  // The small body-radius margins cover the sprite's corner spill when an
+  // entity hugs the SW / NE edge of the facade. Points inside the footprint
+  // (climb/roof/topout positions) are never "in front" of their own building.
+  function inFrontOfBuilding(b, i, j) {
+    const bodyR = 0.9;                       // ~60px on-screen body radius, in tiles
+    return (i >= b.bx - bodyR && j >= b.by + b.fh) ||
+           (j >= b.by - bodyR && i >= b.bx + b.fw);
+  }
+
   function buildingImageKey(b) {
     return (b.small ? 'sbld_' : 'bld_') + b.imgIndex;
   }
@@ -161,6 +176,7 @@
     isoX: isoX, isoY: isoY,
     screenToIso: screenToIso, worldStep: worldStep,
     clampRoofPoint: clampRoofPoint,
+    inFrontOfBuilding: inFrontOfBuilding,
     buildingImageKey: buildingImageKey,
     roofSurfaceY: roofSurfaceY,
     weightedBuildingIndex: weightedBuildingIndex,
