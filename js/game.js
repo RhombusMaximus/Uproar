@@ -10,6 +10,8 @@
   const goText = document.getElementById('goText');
   let rigVisible = false;
   const GMROM_CLIPS = {};
+  // articulated limb composite during climb/topout (toggle for A/B testing)
+  let GROM_CLIMB_BONES = true;
   const GROM_PARTS = [
     { name: 'backing', bone: null, pivot: null },
     { name: 'tail', bone: 'Tail 1', pivot: [214, 224] },
@@ -362,6 +364,9 @@
       const doors = (info.doors || []).map(sl => window.UproarWindows.fromSource(sl, img, s, Math.random));
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
         fallT: 0, roofH, roofFrontY: info.roofFrontY, windows, doors,
+        // story-banded structural damage (js/stories.js): N stories derived
+        // from the walkable facade height; per-story damage pools.
+        stories: window.UproarStories.initStories(roofH),
         // canonical anchor: the bottom/front vertex (SE corner) — same point the
         // draw/rubble/occlusion systems already use. Keeping cx/cy here means
         // hit math, particle spawn, rubble ellipse, and culling all line up
@@ -480,7 +485,7 @@
   }
 
   function setupPolice() {
-    police = { i: 3.5, j: 0.5, dir: 4, speed: 0, img: AssetLib.images['car_PixelWheels_PoliceCar'],
+    police = { name: 'PixelWheels_PoliceCar', i: 3.5, j: 0.5, dir: 4, speed: 0, img: AssetLib.images['car_PixelWheels_PoliceCar'],
       lightsImg: AssetLib.images['car_PixelWheels_PoliceCar_Lights'],
       info: M.cars['PixelWheels_PoliceCar'], dead: false, respawn: 0 };
   }
@@ -875,7 +880,8 @@
       const b = m.b;
       if (b && !b.dead) {
         const center = buildingCenter(b);
-        damageBuilding(b, Math.round(dmg * 1.3), center.x + rnd(-30, 30), center.y + rnd(-20, 20));
+        // roof punch-down lands on the top story (height context: the roofline)
+        damageBuilding(b, Math.round(dmg * 1.3), center.x + rnd(-30, 30), center.y + rnd(-20, 20), b.roofH);
         puff(center.x + rnd(-40, 40), center.y - b.roofH * 0.4, 12, '#c9a17b');
         addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.z - 50, kind === 'kick' ? 'KICK DOWN!' : 'SMASH DOWN!', '#ff5f5f');
       } else {
@@ -891,7 +897,10 @@
         // impact point at hand (punch) / foot (kick) height on the facade
         const hx = isoX(m.i, m.j);
         const hy = isoY(m.i, m.j) - m.z - (kind === 'kick' ? 60 : 130);
-        damageBuilding(b, Math.round(dmg * 0.9), hx, hy);
+        // impact height on the facade = climb height + the same hand/foot
+        // offset used for the visual impact point (kick low, punch high)
+        const impactZ = m.z + (kind === 'kick' ? 60 : 130);
+        damageBuilding(b, Math.round(dmg * 0.9), hx, hy, impactZ);
         punchFacadeHole(b, hx, hy, kind === 'kick' ? 26 : 18);
         // smash an occupied window at his hands if one is in reach
         if (b.windows) {
@@ -950,7 +959,11 @@
       }
     }
     if (bestB) {
-      damageBuilding(bestB, dmg, isoX(hx, hy), isoY(hx, hy) + 20);
+      // ground attacks carry an impact height: the strong KICK swings low and
+      // threatens the foundation (story 0), the faster PUNCH lands at GROM's
+      // raised-fist height (story 1 on any building with 2+ stories).
+      damageBuilding(bestB, dmg, isoX(hx, hy), isoY(hx, hy) + 20,
+        kind === 'kick' ? 12 : 40);
       hit = true;
     } else {
       // punching a mid-collapse building: the animation connects (a few chips
@@ -994,10 +1007,16 @@
   function punchFacadeHole(b, px, py, r) {
     b.holes = b.holes || [];
     if (b.holes.length >= 48) return;
+    // attribute the hole to its story band (facade-local y is negative upward)
+    let story = 0;
+    if (b.stories && b.roofH) {
+      const n = b.stories.length, h = b.roofH / n;
+      story = Math.max(0, Math.min(n - 1, Math.floor(-(py - isoY(b.bx + b.fw, b.by + b.fh)) / h)));
+    }
     b.holes.push({
       x: px - isoX(b.bx + b.fw, b.by + b.fh),
       y: py - isoY(b.bx + b.fw, b.by + b.fh),
-      r, seed: (b.holes.length * 137 + 13) % 997
+      r, seed: (b.holes.length * 137 + 13) % 997, story
     });
     for (let n = 0; n < 12; n++) {
       debris(px + rnd(-r * 0.6, r * 0.6), py + rnd(-r * 0.6, r * 0.6),
@@ -1006,7 +1025,7 @@
     SFX.play('crack');
   }
 
-  function damageBuilding(b, dmg, px, py) {
+  function damageBuilding(b, dmg, px, py, impactZ) {
     if (b.dead) return;   // collapse committed: no further damage or score
     b.hp -= dmg;
     state.score += dmg * (state.bonus || 1);
@@ -1015,7 +1034,42 @@
     puff(px, py, 8, '#ffffff');                 // contact flash
     SFX.play('hit'); if (Math.random() < 0.6) SFX.play('crack');
     for (let n = 0; n < 10; n++) debris(px + rnd(-20, 20), py - rnd(10, 60), '#c9a17b');
+    // story-banded damage (prototype): only when the caller carries an impact
+    // height. Legacy call sites (impactZ undefined) keep the exact old path —
+    // total HP and score only, no story accounting.
+    if (impactZ !== undefined && b.stories) applyStoryHit(b, dmg, impactZ);
     if (b.hp <= 0 && !b.dead) collapseBuilding(b);
+  }
+
+  // ---------- story-banded structural consequences (js/stories.js) ----------
+  // Accumulates the hit on the story the impact height lands in; story
+  // damage can bleed total HP, destroy a story, and — for the bottom story —
+  // trigger an immediate foundation-failure collapse. Score events keep
+  // their existing values: bleed/sever HP loss is structural, not score.
+  function applyStoryHit(b, dmg, impactZ) {
+    const ST = window.UproarStories;
+    const out = ST.hitStory(b.stories, dmg, b.maxHp, impactZ);
+    const center = buildingCenter(b);
+    if (out.bleed) b.hp -= out.bleed;
+    if (out.destroyed) {
+      // heavy-damage burst inside the destroyed story's facade band
+      const band = ST.storyBand(b.roofH, out.story);
+      const byy = isoY(b.bx + b.fw, b.by + b.fh) - (band.lo + band.hi) / 2;
+      puff(center.x + rnd(-30, 30), byy, 16, '#c9a17b');
+      SFX.play('crack'); SFX.play('stomp');
+      if (out.foundation) {
+        addFloater(center.x, center.y - 60, 'FOUNDATION FAILURE!', '#ffd166');
+        b.hp = 0;                                // pancake via the normal path
+      } else {
+        addFloater(center.x, byy - 30, 'FLOOR ' + (out.story + 1) + ' DOWN!', '#ff5f5f');
+        b.hp -= out.severBleed;                  // weakened: upper structure strains
+        // effective height shrinks — but never while GROM is attached to this
+        // building (roof/climb states assume a stable roofH; prototype scope).
+        const m = monster;
+        if (!(m && m.b === b && (m.on === 'roof' || m.on === 'climb' || m.on === 'topout')))
+          b.roofH = Math.max(ST.STORY_PX, b.roofH - out.severDrop);
+      }
+    }
   }
 
   // ---------- pancake collapse (docs/collapse-pancake.md) ----------
@@ -1076,6 +1130,7 @@
     if (b.windows) drawWindowSet(b, ax, ay, c2, true);   // frozen (baked-in)
     drawDoors(b, ax, ay, c2);
     if (b.hp < b.maxHp * 0.7) drawCracks(b, ax, ay, c2);
+    drawStoryDamage(b, ax, ay, c2);   // bake per-story damage into the snapshot
     if (b.holes && b.holes.length) drawHoles(b, ax, ay, c2);
     // per-type roof geometry: the cap is everything above the measured front
     // roof corner, so band 0 never cuts through the roof silhouette.
@@ -1352,7 +1407,8 @@
         // connect immediately instead of sailing over tall facades)
         const b = buildingAt(Math.floor(c.i), Math.floor(c.j));
         if (b && !b.dead && iso.thrownCarHits(c.z, b)) {
-          damageBuilding(b, 130, isoX(c.i, c.j), isoY(c.i, c.j) - Math.max(20, c.z));
+          // the car damages the story its flight height actually intersects
+          damageBuilding(b, 130, isoX(c.i, c.j), isoY(c.i, c.j) - Math.max(20, c.z), c.z);
           c.flying = false; c.z = 0;
           state.shake = 8;
           addFloater(isoX(c.i, c.j), isoY(c.i, c.j) - 40, 'CRUNCH!', '#ff5f5f');
@@ -1628,6 +1684,86 @@
     ctx.drawImage(t.img, sx - HALF_W, sy - 32);
   }
 
+  // ---------- articulated climb composite (bones on the wall) ----------
+  // The rig parts (assets/monsters/parts/) are SIDE-VIEW art; grom_back is a
+  // purpose-made BACK view. A true articulated back view is impossible without
+  // new art, so the climb pose composites the articulated limbs OVER the
+  // back-view body: arm/leg/tail parts are pivoted at the back sprite's
+  // shoulder/hip/tail anchors (mirror for viewer-right limbs) and rotated by
+  // the forge 'climb' clip (tools/rigforge/character/grom/build/climb_clip.json)
+  // — alternating arm-over-head reaches, opposing leg pumps, tail sway.
+  // Anchors are grom_back sprite pixels (256-canvas; drawn at (-120,-226)).
+  const CLIMB_BONES_ANCHORS = {
+    shoulderL: [60, 124], shoulderR: [180, 124],
+    hipL: [99, 196], hipR: [163, 196], tail: [120, 224]
+  };
+  function sampleGromTrack(anim, boneName, frame) {
+    const track = anim && anim.bones && anim.bones[boneName];
+    if (!track || !track.length) return { rot: 0, x: 0, y: 0 };
+    let before = track[0], after = track[track.length - 1];
+    for (const k of track) {
+      if (k.frame <= frame) before = k;
+      if (k.frame > frame) { after = k; break; }
+    }
+    const span = (after.frame - before.frame) || 1;
+    const t = Math.max(0, Math.min(1, (frame - before.frame) / span));
+    return { rot: before.rot + (after.rot - before.rot) * t,
+             x: before.x + (after.x - before.x) * t,
+             y: before.y + (after.y - before.y) * t };
+  }
+  // draw one rig part over/behind the back-view body; gsBack = 205/256 scale,
+  // k = part-canvas scale (205/320). rot 0 = limb hanging at rest.
+  function drawGromClimbPart(img, piv, anchor, rot, mirror, gsBack, k) {
+    if (!img || !img.width) return;
+    ctx.save();
+    ctx.translate((anchor[0] - 120) * gsBack, (anchor[1] - 226) * gsBack);
+    if (mirror) ctx.scale(-1, 1);
+    ctx.rotate(rot);
+    ctx.drawImage(img, -piv[0] * k, -piv[1] * k, 320 * k, 320 * k);
+    ctx.restore();
+  }
+  // composite the articulated climb pose around the back-view body;
+  // layer 'tail' draws behind the body, layer 'limbs' (arms/legs) over it
+  function drawClimbBones(m, phase, layer) {
+    const clip = GMROM_CLIPS.climb;
+    const anim = clip && clip.animations && clip.animations.climb;
+    const armF = AssetLib.images['grom_part_arm_front'];
+    const legF = AssetLib.images['grom_part_leg_front'];
+    const tailP = AssetLib.images['grom_part_tail'];
+    if (!anim || !armF || !legF || !tailP) return;
+    const gsBack = 205 / 256, k = 205 / 320;
+    const end = anim.end || 24;
+    // reach phase: same cadence as the approved sway cycle (m.animT * 1.5)
+    const frame = m.on === 'topout' ? end * 0.25
+      : (m.animT * 1.5 / (Math.PI * 2)) * end;
+    const f = ((frame % end) + end) % end;
+    const attacking = m.on === 'climb' && m.attack;
+    // top-out press: the reach cycle eases down as the crouch absorbs the hoist
+    const ease = m.on === 'topout' ? 1 - 0.85 * phase : 1;
+    let armL = sampleGromTrack(anim, 'Arm L', f).rot;
+    let armR = sampleGromTrack(anim, 'Arm R', f).rot;
+    let legL = sampleGromTrack(anim, 'Leg L1', f).rot;
+    let legR = sampleGromTrack(anim, 'Leg R1', f).rot;
+    let tailS = sampleGromTrack(anim, 'Tail 1', f).rot;
+    if (attacking) { armL = 0.25; armR = 0.25; legL = 0; legR = 0; tailS = 0; }
+    else {
+      armL *= ease; armR *= ease; legL *= ease; legR *= ease;
+      if (m.on === 'topout') { armL += 0.15 * phase; armR += 0.15 * phase; }
+    }
+    const A = CLIMB_BONES_ANCHORS, piv = { arm: [130, 165], leg: [160, 238], tail: [214, 224] };
+    if (layer === 'tail') {
+      // tail hangs down the facade BEHIND the back-view body, swaying
+      drawGromClimbPart(tailP, piv.tail, A.tail, Math.PI + tailS * ease, false, gsBack, k);
+      return;
+    }
+    if (layer !== 'limbs') return;
+    // arms and legs over the body — mirrored for the viewer-right pair
+    drawGromClimbPart(armF, piv.arm, A.shoulderL, armL, false, gsBack, k);
+    drawGromClimbPart(armF, piv.arm, A.shoulderR, armR, true, gsBack, k);
+    drawGromClimbPart(legF, piv.leg, A.hipL, legL, false, gsBack, k);
+    drawGromClimbPart(legF, piv.leg, A.hipR, legR, true, gsBack, k);
+  }
+
   function drawMonster() {
     const m = monster;
     const sx = isoX(m.i, m.j) - cam.x, sy = isoY(m.i, m.j) - cam.y;
@@ -1674,6 +1810,7 @@
       // back view — the articulated side-view rig would snap him around to
       // face the camera mid-climb, breaking the chest-to-wall read.
       const GH = 205, gs = GH / climbBack.height;
+      let crouch = 0; // top-out crouch phase, feeds the articulated press pose
       if (m.on === 'climb') {
         if (m.attack) {
           // wall-smash lunge: ramp up to the contact frame, recoil after
@@ -1692,12 +1829,16 @@
       } else {
         // top-out: crouch dip through the hoist, easing back to standing
         const tt = Math.min(1, (m.toT || 0) / (m.toDur || 0.42));
-        const crouch = tt < 0.55 ? Math.sin(tt / 0.55 * Math.PI / 2)
+        crouch = tt < 0.55 ? Math.sin(tt / 0.55 * Math.PI / 2)
           : Math.cos((tt - 0.55) / 0.45 * Math.PI / 2);
         ctx.translate(0, crouch * 6);
       }
+      // articulated limbs (bones on the wall): tail behind the back-view
+      // body, arms/legs composited over it — see drawClimbBones.
+      if (GROM_CLIMB_BONES) drawClimbBones(m, crouch, 'tail');
       ctx.drawImage(climbBack, -120 * gs, -226 * gs + bob * 0.25,
         climbBack.width * gs, GH);
+      if (GROM_CLIMB_BONES) drawClimbBones(m, crouch, 'limbs');
     } else if (gromAnim && partsReady) {
       // Local attack clocks always begin at anticipation; damage is emitted by
       // updateAttack on the matching extension/contact frame.
@@ -1794,24 +1935,55 @@
   function drawCarSprite(c, sx, sy, zoff) {
     const cell = c.info.cell;
     let frame;               // sheet row = travel heading (see carRowForWorldDir)
+    let rdi = 0, rdj = 0;    // world heading for the road-aligned cache lookup
     if (c.driving) {
       // driving cars pick the exact 16-direction row for their travel axis
       frame = iso.carRowForWorldDir(c.di, c.dj);
+      if (!c.held && !c.flying) { rdi = Math.sign(c.di); rdj = Math.sign(c.dj); }
     } else if (c === police && police.dir !== undefined) {
       // police walks the 8-way DIRS grid — convert its screen heading
       const d = DIRS[police.dir];
       const w = iso.screenDirToWorld(d[0], d[1]);
       frame = iso.carRowForWorldDir(w.i, w.j);
+      rdi = Math.sign(Math.round(w.i)); rdj = Math.sign(Math.round(w.j));
     } else {
       // parked cars align with the road strip they sit on
       frame = c.vert ? 11 : 5;
+      if (c.vert) { rdi = 0; rdj = 1; } else { rdi = 1; rdj = 0; }
     }
     const f = frame % 16;
     const img = c.dead ? null : c.img;
     if (!img) return;
+    // road-aligned pre-rendered sprite (js/carart.js); null → raw sheet draw
+    const rot = window.UproarCarArt
+      ? window.UproarCarArt.get(c.name, rdi, rdj) : null;
+    const s = CAR_SCALE;
+    if (rot) {
+      // rotated cache: sprite centered in a padded square, draw at the same
+      // on-screen scale as the raw cell (cell*s on-screen px per cell unit)
+      ctx.save();
+      ctx.translate(sx, sy - zoff);
+      ctx.drawImage(rot.canvas, -rot.out * s / 2, -rot.out * s / 2, rot.out * s, rot.out * s);
+      if (c === police && !police.dead) {
+        const li = police.lightsImg;
+        const lrot = window.UproarCarArt.get('PixelWheels_PoliceCar_Lights', rdi, rdj);
+        if (li && lrot) {
+          const blink = Math.floor(state.time * 6) % 2 ? 0.9 : 0.2;
+          ctx.globalAlpha = blink;
+          ctx.drawImage(lrot.canvas, -lrot.out * s / 2, -lrot.out * s / 2, lrot.out * s, lrot.out * s);
+          ctx.globalAlpha = 1;
+        } else if (li) {
+          const blink = Math.floor(state.time * 6) % 2 ? 0.9 : 0.2;
+          ctx.globalAlpha = blink;
+          ctx.drawImage(li, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
+          ctx.globalAlpha = 1;
+        }
+      }
+      ctx.restore();
+      return;
+    }
     ctx.save();
     ctx.translate(sx, sy - zoff);
-    const s = CAR_SCALE;
     ctx.drawImage(img, 0, f * cell, cell, cell, -cell * s / 2, -cell * s / 2, cell * s, cell * s);
     if (c === police && !police.dead) {
       const li = police.lightsImg;
@@ -1972,6 +2144,73 @@
     c2.restore();
   }
 
+  // story-banded damage overlay: cracks clipped to each damaged story's
+  // facade band, plus a heavy rubble-notch state for fully destroyed stories.
+  // Works on any context (live renderer and the collapse snapshot).
+  function drawStoryDamage(b, ax, ay, c2) {
+    if (!b.stories || !b.roofH) return;
+    const n = b.stories.length, h = b.roofH / n;
+    const img = AssetLib.images[iso.buildingImageKey(b)];
+    if (!img) return;
+    const cw = img.width * b.s;
+    c2.save();
+    // stay on the facade (same clip idea as drawHoles)
+    c2.beginPath();
+    c2.rect(ax - cw / 2, ay - img.height * b.s, cw, img.height * b.s);
+    c2.clip();
+    for (let k = 0; k < n; k++) {
+      const st = b.stories[k];
+      if (st.frac >= 1 && !st.dead) continue;
+      const yLo = ay - (k + 1) * h, yHi = ay - k * h;   // screen band (y up = minus)
+      c2.save();
+      c2.beginPath();
+      c2.rect(ax - cw / 2, yLo, cw, h);
+      c2.clip();
+      const dmg = 1 - st.frac;
+      if (st.dead) {
+        // heavy damage state: dense dark cracks + rubble notch blobs
+        c2.globalAlpha = 0.85;
+        c2.strokeStyle = '#15151c';
+        c2.lineWidth = 3;
+        for (let s2 = 0; s2 < 8; s2++) {
+          c2.beginPath();
+          let px = ax + rndSeed(k * 101 + s2 * 13 + b.bx * 7, -cw * 0.3, cw * 0.3);
+          let py = yLo + rndSeed(k * 57 + s2 * 29 + b.by * 7, 4, h - 4);
+          c2.moveTo(px, py);
+          for (let seg = 0; seg < 3; seg++) {
+            px += rndSeed(k * 11 + s2 * 5 + seg + b.bx, -16, 16);
+            py += rndSeed(k * 17 + s2 * 9 + seg + b.by, 4, 14);
+            c2.lineTo(px, py);
+          }
+          c2.stroke();
+        }
+        c2.fillStyle = '#1a1a22';
+        for (let d = 0; d < 5; d++)
+          c2.fillRect(ax + rndSeed(k * 71 + d * 31 + b.bx, -cw * 0.28, cw * 0.28),
+            yHi - rndSeed(k * 43 + d * 19 + b.by, 2, h * 0.45), 10 + d * 3, 4 + (d % 3) * 2);
+      } else {
+        c2.globalAlpha = Math.min(0.85, dmg + 0.2);
+        c2.strokeStyle = '#1d1d24';
+        c2.lineWidth = 2;
+        const count = 2 + Math.floor(dmg * 4);
+        for (let s2 = 0; s2 < count; s2++) {
+          c2.beginPath();
+          let px = ax + rndSeed(k * 91 + s2 * 13 + b.bx * 7, -cw * 0.25, cw * 0.25);
+          let py = yLo + rndSeed(k * 37 + s2 * 29 + b.by * 7, 2, h - 6);
+          c2.moveTo(px, py);
+          for (let seg = 0; seg < 3; seg++) {
+            px += rndSeed(k * 13 + s2 * 5 + seg + b.bx, -14, 14);
+            py += rndSeed(k * 19 + s2 * 9 + seg + b.by, 3, 12);
+            c2.lineTo(px, py);
+          }
+          c2.stroke();
+        }
+      }
+      c2.restore();
+    }
+    c2.restore();
+  }
+
   // climb-punch facade holes on any context
   function drawHoles(b, ax, ay, c2) {
     const holes = b.holes || [];
@@ -2034,6 +2273,8 @@
     drawDoors(b, bx, by, ctx);
     // crackage overlay
     if (b.hp < b.maxHp * 0.7) drawCracks(b, bx, by, ctx);
+    // story-banded cracks/heavy damage (prototype per-floor structural state)
+    drawStoryDamage(b, bx, by, ctx);
     // climb-punch holes: persistent facade craters, same dark palette as the
     // crack overlay; jagged silhouette via deterministic per-hole seed.
     if (b.holes && b.holes.length) drawHoles(b, bx, by, ctx);
@@ -2456,6 +2697,8 @@ const bw = img.width * b.s, bh = img.height * b.s;
     get: () => ({ buildings, cars, peds, monster, police, particles, floaters, tiles, cam }),
     debug: { nextBlock, blockCleared, damageBuilding, collapseBuilding,
       gromRig: () => ({ clips: Object.keys(GMROM_CLIPS), attack: monster && monster.attack,
+        climbBones: GROM_CLIMB_BONES,
+        climbBonesEnabled: (v) => { GROM_CLIMB_BONES = v; return GROM_CLIMB_BONES; },
         parts: GROM_PARTS.map(p => ({
         name: p.name, loaded: !!(AssetLib.images['grom_part_' + p.name] || {}).width })) }) }, keys, mode: () => state.mode };
 
@@ -2511,7 +2754,7 @@ const bw = img.width * b.s, bh = img.height * b.s;
   });
 
   // ---------- boot ----------
-  for (const clip of ['idle', 'walk', 'punch', 'kick']) {
+  for (const clip of ['idle', 'walk', 'punch', 'kick', 'climb']) {
     const url = 'tools/rigforge/character/grom/build/' +
       (clip === 'idle' ? 'rig.json' : clip + '_clip.json');
     safeFetch(url, (t) => { GMROM_CLIPS[clip] = JSON.parse(t); },
@@ -2521,6 +2764,8 @@ const bw = img.width * b.s, bh = img.height * b.s;
   document.getElementById('hint').textContent = 'UPROAR MVP';
   AssetLib.load(AssetLib.buildImageList(), () => {
     console.log('[uproar] assets loaded:', Object.keys(AssetLib.images).length, 'failed:', Object.values(AssetLib.images).filter((i) => !i.width).length);
+    // bake road-aligned rotated car sprites once (residual 26.565°-22.5° per axis)
+    if (window.UproarCarArt) window.UproarCarArt.build(AssetLib.images, ASSET_MANIFEST.cars);
     genWorld(); // pre-generate so the title screen shows the city behind the overlay
     overlay.style.background = 'rgba(10,8,20,0.55)';
     document.getElementById('loadProgress').value = 100;
