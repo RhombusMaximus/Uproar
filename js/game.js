@@ -58,6 +58,10 @@
   }
 
   const M = window.ASSET_MANIFEST;
+  // voxel prototype (js/voxel.js): index of brownold_master_1 in the big
+  // building list — the first placed big building is forced to this asset.
+  const VOX_IDX = (M.buildings || []).findIndex(x => /brownold_master_1/.test(x.file));
+  let voxForceOnce = false;
 
   // ---------- state ----------
   const state = {
@@ -112,6 +116,11 @@
 
   function genWorld() {
     tiles = [];
+    // voxel prototype: force the FIRST big building of each city to be the
+    // brownold_master_1 asset so the ply2d building always exists (the natural
+    // weighted pick does not guarantee a placement). Geometric fitting, HP,
+    // windows and doors are all computed from that asset exactly as usual.
+    voxForceOnce = VOX_IDX >= 0;
     for (let j = 0; j < GRID_H; j++) {
       for (let i = 0; i < GRID_W; i++) {
         let img;
@@ -179,6 +188,18 @@
       }
     }
     state.buildingsTotal = buildings.length;
+
+    // voxel prototype (js/voxel.js): render the FIRST brownold_master_1
+    // placement from its carved ply2d volume. HTTP only — on file:// the
+    // module refuses to load and the normal sprite path is used.
+    window.UproarVoxel.init();
+    for (const b of buildings) {
+      const info = (b.small ? M.smallBuildings : M.buildings)[b.imgIndex];
+      if (!b.small && info && /brownold_master_1/.test(info.file)) {
+        window.UproarVoxel.tagCandidate(b);
+        break;
+      }
+    }
 
     // ground under buildings — family-matched (grey brick w/ grey, tan w/ tan):
     //   tan families (beige/pink/motel): lot_0 pure tan pad, lot_1-3 accents
@@ -325,8 +346,9 @@
     if (!list.length) return null;
     const key = small ? 'sbld_' : 'bld_';
     const idx = small ? ((Math.random() * list.length) | 0) : iso.weightedBuildingIndex(list, Math.random);
+    const wantVox = !small && voxForceOnce;   // voxel prototype: force brownold_master_1
     for (let t = 0; t < 6; t++) {
-      const cand = (idx + t) % list.length;
+      const cand = wantVox ? VOX_IDX : (idx + t) % list.length;
       let ok = true;
       if (avoid) for (const o of avoid) if (o && rectOverlap(bx, by, fw, fh, o)) ok = false;
       if (!ok) continue;
@@ -363,6 +385,7 @@
               windows.push({ face, row, col, floors, occ: Math.random() < 0.42, eaten: false });
       }
       const doors = (info.doors || []).map(sl => window.UproarWindows.fromSource(sl, img, s, Math.random));
+      if (wantVox) voxForceOnce = false;       // consumed only on a real placement
       return { imgIndex: cand, small: !!small, s, bx, by, fw, fh, hp, maxHp: hp, dead: false,
         fallT: 0, roofH, roofFrontY: info.roofFrontY, windows, doors,
         // story-banded structural damage (js/stories.js): N stories derived
@@ -1095,27 +1118,48 @@
     if (b.dead) return;                       // collapse is committed once
     const m = monster;
     b.dead = true;
-    b.collapsing = true;
+    // voxel prototype (js/voxel.js): shatter into volume chunks instead of the
+    // band-pancake. No collapse snapshot/plan — the timeline is just rubble
+    // reveal + ballistic chunks, so b.collapsing stays false (updateCollapse
+    // is the pancake driver) and b.collapseAge advances via the voxelShatter
+    // branch in the update loop.
+    const isVox = !!(b.voxel && b.voxel.canvas && window.UproarVoxel.ready);
+    b.collapsing = !isVox;
+    b.voxelShatter = isVox;
     b.collapseAge = 0;
     b.fallT = 0;
     state.score += 500 * (state.bonus || 1);
     state.killedBlock = (state.killedBlock || 0) + 1;
-    state.shake = 3;                          // small onset jolt (2-3 px)
+    state.shake = isVox ? 6 : 3;              // shatter hits harder than a crush onset
     SFX.play('collapse'); SFX.play('roar');
-    buildCollapseSnapshot(b);                 // cache appearance once
-    genCollapseRubble(b);                     // rubble exists from the start
+    if (isVox) {
+      b.col = { pal: window.UproarVoxel.palette() }; // rubble colors = real voxel palette
+      genCollapseRubble(b);                         // rubble exists from the start
+      window.UproarVoxel.shatter(b, (c) => particles.push(c), rnd);
+      const vx = isoX(b.bx + b.fw / 2, b.by + b.fh / 2), vy = isoY(b.bx + b.fw, b.by + b.fh);
+      for (let n = 0; n < 8; n++) emitDust(vx + rnd(-60, 60), vy - rnd(0, 8), vy, true);
+    } else {
+      buildCollapseSnapshot(b);                 // cache appearance once
+      genCollapseRubble(b);                     // rubble exists from the start
+    }
     const center = buildingCenter(b);
     addFloater(center.x, center.y - 80, '+500 CRUNCH!', '#ffd166');
     // monster rides the collapse down (roof riders only; climbers are already
     // on the moving facade and drop with it). Preserve the attachment offset;
     // support height then follows the same band-stack displacement as the roof.
     if (m.on === 'roof' && m.b === b) {
+      if (b.voxelShatter) {                  // shatter has no roof plane to ride
+        m.b = null;
+        startFall(120, 0, 0);
+        addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - 40, 'RIDE IT DOWN!', '#ffd166');
+      } else {
       const roofImg = AssetLib.images[iso.buildingImageKey(b)];
       m.rideZ0 = roofImg ? isoY(m.i, m.j) - iso.roofSurfaceY(b, isoY(m.i, m.j), roofImg)
         : m.b.roofH;
       m.on = 'ride';
       m.rideB = b;
       addFloater(isoX(m.i, m.j), isoY(m.i, m.j) - m.rideZ0 - 40, 'RIDE IT DOWN!', '#ffd166');
+      }
     } else if ((m.on === 'climb' || m.on === 'topout') && m.b === b) {
       m.b = null;
       startFall(60, 0, 0);
@@ -2487,7 +2531,14 @@
     // anchor: bottom-center of sprite at the footprint diamond's bottom vertex
     const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
     const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
-    ctx.drawImage(img, bx - img.width * s / 2, by - img.height * s, img.width * s, img.height * s);
+    // voxel prototype (js/voxel.js): the baked ply2d frame replaces the sprite
+    if (b.voxel && b.voxel.canvas) {
+      const v = b.voxel;
+      ctx.drawImage(v.canvas, v.dx - cam.x, v.dy - cam.y,
+        v.canvas.width * v.k, v.canvas.height * v.k);
+    } else {
+      ctx.drawImage(img, bx - img.width * s / 2, by - img.height * s, img.width * s, img.height * s);
+    }
     // Facade placeholders use the asset's own rectangle dimensions. Large
     // windows can hold people; small panes only light up with damage/fire.
     if (b.windows) drawWindowSet(b, bx, by, ctx, false);
@@ -2510,10 +2561,17 @@
     const col = b.col;
     const img = AssetLib.images[iso.buildingImageKey(b)];
     if (!col || !img) return;                 // defensive: never a silent hole
-    const TL = window.UproarCollapse.TL;
-    const age = b.collapseAge || 0;
     const bx = isoX(b.bx + b.fw, b.by + b.fh) - cam.x;
     const by = isoY(b.bx + b.fw, b.by + b.fh) - cam.y;
+    // voxel shatter (js/voxel.js): no bands, no roof cap — the building was
+    // emitted as ballistic chunks at collapse; only the rubble pile remains.
+    if (b.voxelShatter) {
+      const reveal = Math.max(0, Math.min(1, ((b.collapseAge || 0) - 0.04) / 0.24));
+      if (reveal > 0) drawRubble(b, bx, by, reveal);
+      return;
+    }
+    const TL = window.UproarCollapse.TL;
+    const age = b.collapseAge || 0;
     const cullX = col.snap.width + 200;
     if (bx < -cullX || bx > canvas.width + cullX) return;
     ctx.save();
@@ -2791,6 +2849,8 @@
         updateCars(dt);
         updatePolice(dt);
         for (const b of buildings) if (b.dead && b.collapsing) updateCollapse(b, dt);
+        for (const b of buildings) if (b.dead && b.voxelShatter)
+          b.collapseAge = Math.min(1.5, (b.collapseAge || 0) + dt);   // shatter timeline (walkable at 0.70)
         checkWin();
         // City victory takes precedence when one collapse satisfies both goals.
         if (state.mode === 'play' && state.killedBlock >= state.quota) blockCleared(false);
@@ -3014,6 +3074,12 @@ const bw = img.width * b.s, bh = img.height * b.s;
     // bake road-aligned rotated car sprites once (residual 26.565°-22.5° per axis)
     if (window.UproarCarArt) window.UproarCarArt.build(AssetLib.images, ASSET_MANIFEST.cars);
     genWorld(); // pre-generate so the title screen shows the city behind the overlay
+    // QA/debug hook for the voxel prototype verification (drives damageBuilding
+    // + reads live state from tooling; not used by gameplay code).
+    window.UproarVoxelHook = {
+      damage: damageBuilding, buildings: () => buildings,
+      monster: () => monster, cam: () => cam
+    };
     overlay.style.background = 'rgba(10,8,20,0.55)';
     document.getElementById('loadProgress').value = 100;
     document.getElementById('loadStatus').textContent = '100% · city ready';
