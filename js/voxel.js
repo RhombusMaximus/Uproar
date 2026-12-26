@@ -61,7 +61,7 @@
         import('../vendor/ply2d/math.js'),
         import('../vendor/ply2d/importers/index.js')
       ]);
-      const vol = await loadVolume('assets/voxel/brownold_4view.stack.json');
+      const vol = await loadVolume(new URL('assets/voxel/brownold_4view.stack.json', location.href).href);
       const M = rotZXY(YAW, 0, 0);
       const stage = createStage(AW, AH);
       stage.clearFull(0);
